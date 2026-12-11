@@ -81,7 +81,22 @@ npm test
 npm run build
 ```
 
-`npm run test:e2e` (Playwright) exists but is **not** a release gate, and its visual snapshots are stale since Phase 2.
+`npm run test:a11y` runs the full-route Playwright/axe suite: 17 public routes
+in light, dark, and high-contrast themes, after full-page scrolling. It has its
+own CI workflow. `npm run test:e2e` runs the wider Playwright suite.
+
+### Performance and real-user INP
+
+`lighthouserc.json` targets Performance/Accessibility/Best Practices/SEO ≥ 95,
+LCP < 2.0s, TBT < 200ms, and CLS < 0.05. CI performs three runs per audited
+route so assertions use the median rather than one noisy runner sample.
+
+Real-user INP is collected by `web-vitals` through `onINP` and posted to
+`/api/vitals`. The payload contains only a metric ID, name, value, rating,
+route path, and timestamp — no interaction target, form value, or other PII.
+Field INP becomes meaningful only after real visitor traffic reaches a
+production deployment with analytics storage configured. It cannot be claimed
+from Lighthouse lab data.
 
 ## API contract
 
