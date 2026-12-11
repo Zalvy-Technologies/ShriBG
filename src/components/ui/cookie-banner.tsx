@@ -64,7 +64,7 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
         <button
           onClick={acceptEssential}
           aria-label="Dismiss cookie notice"
-          className="text-foreground-subtle hover:text-foreground rounded-md p-1 transition-colors"
+          className="text-foreground-decorative hover:text-foreground rounded-md p-1 transition-colors"
         >
           <X className="size-4" />
         </button>

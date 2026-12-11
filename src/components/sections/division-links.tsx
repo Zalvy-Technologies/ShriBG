@@ -83,7 +83,7 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
                         icon={ArrowRight}
                         size="xs"
                         aria-hidden
-                        className="text-foreground-subtle transition-transform duration-300 group-hover:translate-x-0.5"
+                        className="text-foreground-decorative transition-transform duration-300 group-hover:translate-x-0.5"
                       />
                     </span>
                     <span className="text-foreground text-[1.0625rem] font-medium tracking-[-0.01em]">

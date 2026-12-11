@@ -235,7 +235,7 @@ export default function CompaniesPage() {
                       icon={ArrowRight}
                       size="xs"
                       aria-hidden
-                      className="text-foreground-subtle hidden lg:block"
+                      className="text-foreground-decorative hidden lg:block"
                     />
                   ) : null}
                 </span>
