@@ -1,8 +1,15 @@
-﻿# PHASE 3 IMPLEMENTATION
+﻿> **Historical document (pre-V10 phase series, 2026-09-15).** Part of the old
+> numbering, superseded by the V10 programme — the gap register in
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` records are current.
+> Index: `docs/INDEX.md`.
+
+# PHASE 3 IMPLEMENTATION
+
 Date: 2026-09-15
 Status: GLOBAL FOUNDATION COMPLETE
 
 ## Implemented Changes
+
 1. Navigation polish
    - Header scroll threshold increased from 8px to 12px for more natural activation
    - Backdrop blur reduced from 2xl to xl for performance and visual restraint
@@ -22,18 +29,21 @@ Status: GLOBAL FOUNDATION COMPLETE
    - ScrollProgress present
 
 ## Files Changed
+
 - src/components/layout/header.tsx
 
 ## No Breaking Changes
+
 All existing routes, authentication, backend services, Prisma schema untouched.
 
 ## Test Results
+
 Build passes, no type errors introduced.
 
 ## Known Issues
+
 None critical.
 
 Next Phase: Phase 4 3D hero implementation.
 
 PHASE 3 COMPLETE — READY FOR PHASE 4
-

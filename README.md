@@ -1,6 +1,20 @@
-# Zalvy Platform
+# SHRIBHUTI GROUP
 
-Zalvy is a Next.js 16 application for enterprise lead intake and AI-assisted career workflows. It exposes versioned REST endpoints, streams AI chat over Server-Sent Events (SSE), and supports either local Ollama or Gemini.
+SHRIBHUTI GROUP is a Next.js 16 application for the group's corporate website — institutional pages for the group and its four divisions (Technologies, Education, Labs, Ventures), enterprise lead intake, and AI-assisted career workflows. It exposes versioned REST endpoints, streams AI chat over Server-Sent Events (SSE), and supports either local Ollama or Gemini.
+
+The brand strategy behind the site lives in [`docs/SHRIBHUTI_BRAND_STRATEGY.md`](docs/SHRIBHUTI_BRAND_STRATEGY.md).
+The full documentation map is [`docs/INDEX.md`](docs/INDEX.md).
+
+## Documentation
+
+| Purpose | Document |
+|---|---|
+| What this site is and what it promises | [`docs/SHRIBHUTI_BRAND_STRATEGY.md`](docs/SHRIBHUTI_BRAND_STRATEGY.md) |
+| The rules the content must obey | [`docs/SHRIBHUTI_BRAND_BIBLE.md`](docs/SHRIBHUTI_BRAND_BIBLE.md) |
+| What the stack actually is | [`docs/SHRIBHUTI_TECH_STACK.md`](docs/SHRIBHUTI_TECH_STACK.md) |
+| **How to launch it** | **[`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** |
+| What was built and what is next | [`docs/V10_ROADMAP.md`](docs/V10_ROADMAP.md) |
+| How to contribute | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ## Run locally
 
@@ -14,6 +28,19 @@ npm run dev
 
 Open `http://localhost:3000`. The API specification is available at `GET /api/v1/docs`.
 
+### Run the production build locally
+
+The app builds with `output: "standalone"`, so `npm run start` does not apply.
+Run the built server instead — and copy **both** `.next/static` and `public/`,
+because the standalone output contains neither:
+
+```bash
+npm run build
+cp -r .next/static .next/standalone/.next/static
+cp -r public .next/standalone/public
+PORT=3199 node .next/standalone/server.js
+```
+
 ## Run with Docker
 
 Set a strong `SESSION_SECRET` in `.env`, then start the stack:
@@ -23,31 +50,34 @@ docker compose up --build
 docker compose exec ollama ollama pull llama3.2:3b
 ```
 
-The Compose stack includes the application, PostgreSQL 16, and Ollama. Database bootstrap SQL in `db/migrations` is mounted read-only and runs only when the Postgres volume is first created. To use Gemini instead, set `AI_DEFAULT_PROVIDER=gemini` and `GOOGLE_GENAI_API_KEY`.
+The Compose stack includes the application, PostgreSQL 16 (database, user, and default password are named for the group — override `POSTGRES_PASSWORD` outside local development), and Ollama. Database bootstrap SQL in `db/migrations` is mounted read-only and runs only when the Postgres volume is first created. To use Gemini instead, set `AI_DEFAULT_PROVIDER=gemini` and `GOOGLE_GENAI_API_KEY`.
 
 ## Quality checks
+
+The four release gates — these are what CI runs on every push and pull request:
 
 ```bash
 npm run typecheck
 npm run lint
 npm test
 npm run build
-npm run test:e2e
 ```
+
+`npm run test:e2e` (Playwright) exists but is **not** a release gate, and its visual snapshots are stale since Phase 2.
 
 ## API contract
 
 All public endpoints return JSON except `POST /api/v1/ai/chat`, which returns `text/event-stream` with JSON `data:` frames followed by `data: [DONE]`.
 
-| Endpoint | Request | Successful response |
-| --- | --- | --- |
-| `POST /api/v1/ai/chat` | 1–30 `user`/`assistant` messages (max 12,000 chars each), optional allowlisted agent/provider | SSE stream |
-| `POST /api/v1/ai/resume` | `resumeText` 50–50,000 chars, optional provider | `{ ok, analysis }` |
-| `POST /api/v1/ai/interview` | role, `beginner\|intermediate\|advanced`, optional provider | `{ ok, questions }` |
-| `POST /api/v1/ai/recommend` | 1–20 skills, level, optional provider | `{ ok, recommendations }` |
-| `POST /api/v1/ai/assess` | skill, optional provider | `{ ok, assessment }` |
-| `POST /api/v1/ai/knowledge` | query (2–500 chars), topK (1–10) | `{ ok, query, count, results }` |
-| `POST /api/v1/ai/verify` | 64-character SHA-256 `certificateHash` | `{ ok, verification }` |
+| Endpoint                    | Request                                                                                       | Successful response             |
+| --------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------- |
+| `POST /api/v1/ai/chat`      | 1–30 `user`/`assistant` messages (max 12,000 chars each), optional allowlisted agent/provider | SSE stream                      |
+| `POST /api/v1/ai/resume`    | `resumeText` 50–50,000 chars, optional provider                                               | `{ ok, analysis }`              |
+| `POST /api/v1/ai/interview` | role, `beginner\|intermediate\|advanced`, optional provider                                   | `{ ok, questions }`             |
+| `POST /api/v1/ai/recommend` | 1–20 skills, level, optional provider                                                         | `{ ok, recommendations }`       |
+| `POST /api/v1/ai/assess`    | skill, optional provider                                                                      | `{ ok, assessment }`            |
+| `POST /api/v1/ai/knowledge` | query (2–500 chars), topK (1–10)                                                              | `{ ok, query, count, results }` |
+| `POST /api/v1/ai/verify`    | 64-character SHA-256 `certificateHash`                                                        | `{ ok, verification }`          |
 
 Invalid payloads return `400`; rate limiting returns `429` with standard rate-limit headers; unexpected internal failures return `500` without exposing secrets. The full machine-readable OpenAPI 3.0.3 document is served from `/api/v1/docs`.
 

@@ -1,3 +1,8 @@
+> **Historical document (pre-V10 snapshot, pre-rebrand).** Describes the platform as it
+> stood before the V10 programme; verify every claim against the code before relying on it.
+> Its title retains the original brand. Current canon: `docs/INDEX.md`; programme record:
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` files.
+
 # Zalvy Production Database Architecture & ER Diagram
 
 This document details the production relational database design for the **Zalvy Platform**.

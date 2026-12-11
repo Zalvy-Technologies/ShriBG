@@ -1,36 +1,49 @@
-﻿# GROWTH MEASUREMENT PLAN
+﻿> **Historical document (pre-V10 snapshot, 2026-09-15).** Describes the product as it
+> stood before the V10 programme; verify every claim against the code before relying on it.
+> Current canon: `docs/INDEX.md`; programme record: `docs/V10_PHASE1_WEBSITE_AUDIT.md` and
+> the `V10_PHASE*` files.
+
+# GROWTH MEASUREMENT PLAN
+
 Date: 2026-09-15
 
 ## North Star
+
 Product engagement and conversion to contact/demo
 
 ## KPIs
 
 ### Acquisition
+
 Visitors
 Sessions
 Top landing pages
 Traffic source
 
 ### Activation
+
 Product page views
 CTA clicks
 Contact started
 
 ### Conversion
+
 Contact submitted
 Contact success rate
 Login success
 
 ### Technical Health
+
 Core Web Vitals
 Error rate
 AI request health
 
 ## Primary Funnel
+
 Landing -> Product discovery -> CTA interaction -> Contact -> Conversion
 
 ## Dashboard Metrics
+
 Visitors
 Sessions
 Top landing pages
@@ -46,11 +59,13 @@ Core Web Vitals
 AI request health
 
 ## Privacy
+
 No PII collected
 Consent respected
 Minimal events
 
 ## Future
+
 A/B testing readiness documented
 Do not launch experiments now
 

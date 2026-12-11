@@ -1,7 +1,14 @@
-﻿# PHASE 27 API PLATFORM
+﻿> **Historical document (pre-V10 phase series, 2026-09-15).** Part of the old
+> numbering, superseded by the V10 programme — the gap register in
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` records are current.
+> Index: `docs/INDEX.md`.
+
+# PHASE 27 API PLATFORM
+
 Date: 2026-09-15
 
 ## Discovery
+
 Existing /api/v1 endpoints: agents, leads, ai/*, vitals, health
 withApiHandler middleware with rate limiting
 No public developer platform
@@ -10,9 +17,11 @@ No webhooks
 No OpenAPI spec
 
 ## Decisions
+
 PUBLIC API PLATFORM NOT FULLY EXPOSED — FOUNDATION AND ARCHITECTURE DOCUMENTED WITHOUT PREMATURELY COMMITTING TO AN UNSTABLE EXTERNAL CONTRACT
 
 ## Recommendations
+
 Formalize API inventory
 Add API key management if external access required
 Implement OpenAPI spec

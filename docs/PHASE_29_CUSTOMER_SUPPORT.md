@@ -1,17 +1,26 @@
-﻿# PHASE 29 CUSTOMER SUPPORT
+﻿> **Historical document (pre-V10 phase series, 2026-09-15).** Part of the old
+> numbering, superseded by the V10 programme — the gap register in
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` records are current.
+> Index: `docs/INDEX.md`.
+
+# PHASE 29 CUSTOMER SUPPORT
+
 Date: 2026-09-15
 
 ## Discovery
+
 Contact page exists with form posting to /api/leads
 No help center, no support tickets, no status page, no SLA
 Claims of 24hr response and 4hr technical review are unverified
 
 ## Decision
+
 MINIMAL SUPPORT SUFFICIENT FOR CURRENT STAGE
 No support infrastructure fabricated
 Unverified response claims should be removed
 
 ## Recommendations
+
 Keep contact form minimal
 Document actual support capabilities
 Do not promise response times without verification

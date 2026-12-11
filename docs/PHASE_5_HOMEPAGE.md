@@ -1,17 +1,26 @@
-﻿# PHASE 5 HOMEPAGE EXPERIENCE
+﻿> **Historical document (pre-V10 phase series, 2026-09-15).** Part of the old
+> numbering, superseded by the V10 programme — the gap register in
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` records are current.
+> Index: `docs/INDEX.md`.
+
+# PHASE 5 HOMEPAGE EXPERIENCE
+
 Date: 2026-09-15
 Status: COMPLETE
 
 ## Transformation Summary
+
 Homepage transformed from generic sections to continuous product narrative: Attention → Understanding → Problem → Solution → Product → Proof → Trust → Conversion.
 
 ## Architecture
+
 - Hero with signature 3D intelligence network
 - TrustBar with subtle animation
 - ProblemSection added for clear pain framing
 - Capabilities → Agent Swarm → Automation Flow → Workflow → ROI → Proof → Impact → Internship → Testimonials → Pricing → FAQ → CTA
 
 ## Improvements
+
 - Added ProblemSection to establish why ZALVY exists
 - Narrative bridges maintain visual continuity
 - Lazy loading preserved for performance
@@ -19,6 +28,7 @@ Homepage transformed from generic sections to continuous product narrative: Atte
 - Responsive behavior preserved
 
 ## Quality
+
 - Build passes
 - No breaking changes
 - Real content only, no invented metrics

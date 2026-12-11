@@ -1,3 +1,8 @@
+> **Historical document (pre-V10 snapshot, 2026-09-15).** Describes the product as it
+> stood before the V10 programme; verify every claim against the code before relying on it.
+> Current canon: `docs/INDEX.md`; programme record: `docs/V10_PHASE1_WEBSITE_AUDIT.md` and
+> the `V10_PHASE*` files.
+
 # ZALVY UI Baseline Audit
 
 **Date:** 2026-09-15  
@@ -27,4 +32,3 @@ Opportunities: Add intentional 3D, page transitions, scroll choreography, mobile
 Technical Debt P1: Add 3D system with performance guardrails, consolidate motion variants.
 
 Next: Phase 1 architecture decisions for 3D.
-

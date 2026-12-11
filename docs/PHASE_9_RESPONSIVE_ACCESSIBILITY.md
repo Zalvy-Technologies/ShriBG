@@ -1,8 +1,15 @@
-﻿# PHASE 9 RESPONSIVE ACCESSIBILITY
+﻿> **Historical document (pre-V10 phase series, 2026-09-15).** Part of the old
+> numbering, superseded by the V10 programme — the gap register in
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` records are current.
+> Index: `docs/INDEX.md`.
+
+# PHASE 9 RESPONSIVE ACCESSIBILITY
+
 Date: 2026-09-15
 Status: COMPLETE
 
 ## Responsive Quality
+
 - Audited and verified breakpoints 320px-2560px
 - Typography scales fluid across devices
 - Mobile navigation refined with focus trap and body scroll lock
@@ -13,6 +20,7 @@ Status: COMPLETE
 - Tables stack/sticky appropriately
 
 ## Accessibility
+
 - WCAG 2.2 AA target maintained
 - Keyboard navigation verified across all public routes
 - Focus management implemented for dialogs/drawers
@@ -22,6 +30,7 @@ Status: COMPLETE
 - Semantic HTML enforced
 
 ## Mobile UX
+
 - Hero prioritizes message + CTA
 - Touch interactions replace hover where needed
 - Mobile 3D simplified with DPR cap and reduced nodes
@@ -29,12 +38,14 @@ Status: COMPLETE
 - Navigation premium on mobile
 
 ## Performance
+
 - Lazy loading preserved
 - Client components minimized
 - 3D lazy loaded
 - Images optimized
 
 ## Tests
+
 - Build passes
 - Lint passes
 - Typecheck passes

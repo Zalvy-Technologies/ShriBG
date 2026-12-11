@@ -1,3 +1,8 @@
+> **Historical document (pre-V10 snapshot, pre-rebrand).** Describes the platform as it
+> stood before the V10 programme; verify every claim against the code before relying on it.
+> Its title retains the original brand. Current canon: `docs/INDEX.md`; programme record:
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` files.
+
 # ZALVY API Versioning Strategy
 
 ## Overview
@@ -38,23 +43,27 @@ If both URL and header present, **URL takes precedence**.
 ## Release Lifecycle
 
 ### 1. Active Support (Current Version)
+
 - Full feature development
 - Bug fixes and security patches
 - Performance improvements
 - New non-breaking features added
 
 ### 2. Maintenance Mode (Previous Version)
+
 - Security patches only
 - Critical bug fixes
 - No new features
 - Duration: **12 months** after new major release
 
 ### 3. Deprecated (Sunset)
+
 - No changes except emergency security fixes
 - `Sunset` header indicates removal date
 - Duration: **6 months** after entering maintenance
 
 ### 4. Removed
+
 - Endpoints return `410 Gone`
 - Documentation updated with migration guide
 
@@ -90,37 +99,37 @@ Link: <https://api.zalvy.com/docs/migration-v1-v2>; rel="deprecation"
 
 The following constitute **breaking changes** requiring major version bump:
 
-| Change | Breaking? |
-|--------|-----------|
-| Remove/rename endpoint | ✅ Yes |
-| Remove/rename request/response field | ✅ Yes |
-| Change field type (string → number) | ✅ Yes |
-| Make required field optional | ✅ Yes |
-| Change validation rules (stricter) | ✅ Yes |
-| Change HTTP status codes | ✅ Yes |
-| Change auth requirements | ✅ Yes |
-| Remove enum value | ✅ Yes |
+| Change                               | Breaking? |
+| ------------------------------------ | --------- |
+| Remove/rename endpoint               | ✅ Yes    |
+| Remove/rename request/response field | ✅ Yes    |
+| Change field type (string → number)  | ✅ Yes    |
+| Make required field optional         | ✅ Yes    |
+| Change validation rules (stricter)   | ✅ Yes    |
+| Change HTTP status codes             | ✅ Yes    |
+| Change auth requirements             | ✅ Yes    |
+| Remove enum value                    | ✅ Yes    |
 
 ### Non-Breaking (Minor/Patch - Same Major Version)
 
-| Change | Breaking? |
-|--------|-----------|
-| Add new endpoint | ❌ No |
-| Add optional request field | ❌ No |
-| Add response field | ❌ No |
-| Relax validation (looser) | ❌ No |
-| Add new enum value | ❌ No |
-| Improve performance | ❌ No |
-| Fix bug (correct behavior) | ❌ No |
+| Change                     | Breaking? |
+| -------------------------- | --------- |
+| Add new endpoint           | ❌ No     |
+| Add optional request field | ❌ No     |
+| Add response field         | ❌ No     |
+| Relax validation (looser)  | ❌ No     |
+| Add new enum value         | ❌ No     |
+| Improve performance        | ❌ No     |
+| Fix bug (correct behavior) | ❌ No     |
 
 ---
 
 ## Current Versions
 
-| Version | Status | Release Date | Sunset Date | Docs |
-|---------|--------|--------------|-------------|------|
-| v1 | Active | 2025-07-01 | TBD | [v1 Docs](/api/v1/docs) |
-| v0 (legacy) | Deprecated | 2024-01-01 | 2025-12-31 | [Migration](/api/v1/docs) |
+| Version     | Status     | Release Date | Sunset Date | Docs                      |
+| ----------- | ---------- | ------------ | ----------- | ------------------------- |
+| v1          | Active     | 2025-07-01   | TBD         | [v1 Docs](/api/v1/docs)   |
+| v0 (legacy) | Deprecated | 2024-01-01   | 2025-12-31  | [Migration](/api/v1/docs) |
 
 ---
 
@@ -137,15 +146,15 @@ const API_BASE = "https://api.zalvy.com/api/v1";
 ```typescript
 async function apiCall(endpoint: string, options: RequestInit = {}) {
   const response = await fetch(`${API_BASE}${endpoint}`, options);
-  
+
   if (response.headers.get("Deprecation") === "true") {
     const sunset = response.headers.get("Sunset");
     const link = response.headers.get("Link");
     console.warn(`[API Deprecation] ${endpoint} - Sunset: ${sunset}, Migration: ${link}`);
-    
+
     // Optionally: send to monitoring/alerting
   }
-  
+
   return response;
 }
 ```
@@ -181,6 +190,7 @@ Accept: application/json; version=2
 ```
 
 Response:
+
 ```
 Content-Type: application/json; version=2
 Vary: Accept
@@ -196,6 +206,7 @@ Each version has dedicated documentation:
 - **v2**: `/api/v2/docs` (when released)
 
 Documentation includes:
+
 - Complete endpoint reference
 - Request/response schemas
 - Authentication requirements
@@ -207,11 +218,11 @@ Documentation includes:
 
 ## Support Commitment
 
-| Tier | SLA | Versions Covered |
-|------|-----|------------------|
-| Enterprise | 99.9% uptime, 1hr response | Current + 1 previous |
-| Professional | 99.5% uptime, 4hr response | Current |
-| Community | Best effort | Current |
+| Tier         | SLA                        | Versions Covered     |
+| ------------ | -------------------------- | -------------------- |
+| Enterprise   | 99.9% uptime, 1hr response | Current + 1 previous |
+| Professional | 99.5% uptime, 4hr response | Current              |
+| Community    | Best effort                | Current              |
 
 ---
 
@@ -232,6 +243,7 @@ All versions maintain a public changelog at `/changelog` with:
 ## Contact
 
 For versioning questions or migration assistance:
+
 - **Email**: api-support@zalvy.com
 - **Slack**: #zalvy-api (Enterprise customers)
 - **Docs**: https://docs.zalvy.com/api

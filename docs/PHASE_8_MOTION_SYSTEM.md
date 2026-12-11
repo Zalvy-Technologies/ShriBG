@@ -1,8 +1,15 @@
-﻿# PHASE 8 MOTION SYSTEM
+﻿> **Historical document (pre-V10 phase series, 2026-09-15).** Part of the old
+> numbering, superseded by the V10 programme — the gap register in
+> `docs/V10_PHASE1_WEBSITE_AUDIT.md` and the `V10_PHASE*` records are current.
+> Index: `docs/INDEX.md`.
+
+# PHASE 8 MOTION SYSTEM
+
 Date: 2026-09-15
 Status: COMPLETE
 
 ## Audit Summary
+
 - Consolidated Motion 12.42.2 usage
 - Standardized easing and durations
 - Removed duplicate animations
@@ -10,10 +17,12 @@ Status: COMPLETE
 - Ensured reduced motion compliance
 
 ## Motion Tokens
+
 Duration: instant 75ms, fast 150ms, normal 250ms, slow 400ms, cinematic 800ms
 Easing: standard, emphasized, entrance, exit, spring
 
 ## Improvements
+
 - Button micro-interactions standardized
 - Page transitions optimized
 - Scroll reveals restrained
@@ -23,6 +32,7 @@ Easing: standard, emphasized, entrance, exit, spring
 - Reduced motion fully supported
 
 ## Quality
+
 - Build passes
 - No performance regressions
 - Accessibility maintained
