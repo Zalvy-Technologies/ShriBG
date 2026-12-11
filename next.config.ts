@@ -59,7 +59,6 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-tooltip",
       "@radix-ui/react-switch",
       "@radix-ui/react-label",
-      "motion",
     ],
     webpackBuildWorker: true,
   },

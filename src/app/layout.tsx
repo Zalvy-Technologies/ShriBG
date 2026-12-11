@@ -10,6 +10,7 @@ import { WebVitalsReporter } from "@/components/analytics/web-vitals";
 import { RoutePrefetch } from "@/components/analytics/route-prefetch";
 import { CspNonceInjector } from "@/components/ui/csp-nonce-injector";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { RevealController } from "@/components/ui/reveal-controller";
 import { site } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -149,6 +150,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <ThemeProvider defaultTheme="dark" enableSystem>
           <ScrollProgress />
+          <RevealController />
           {children}
           <CspNonceInjector />
         </ThemeProvider>

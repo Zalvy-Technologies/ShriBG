@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { DEFAULT_CONTACT_HREF } from "@/config/funnel";
 import { Button } from "@/components/ui/button";
@@ -11,8 +10,6 @@ import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Logo } from "@/components/layout/logo";
-
-const EASE = [0.2, 0, 0, 1] as const;
 
 const DIVISIONS = [
   { index: "01", name: "Technologies", href: "/technology" },
@@ -41,24 +38,38 @@ const PROOF_STATS = [
  * nothing loops. `prefers-reduced-motion` collapses all of it to static.
  */
 export function Hero() {
-  const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const yContent = useTransform(scrollYProgress, [0, 1], [0, 36]);
-  const yPlate = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const opacityBg = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-  const line = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { y: "112%" },
-          animate: { y: "0%" },
-          transition: { delay, duration: 0.95, ease: EASE },
-        };
+  useEffect(() => {
+    const section = ref.current;
+    if (
+      !section ||
+      typeof window.matchMedia !== "function" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const distance = Math.max(section.offsetHeight, 1);
+        const progress = Math.min(Math.max(-rect.top / distance, 0), 1);
+        section.style.setProperty("--hero-content-y", `${String(progress * 36)}px`);
+        section.style.setProperty("--hero-plate-y", `${String(progress * 64)}px`);
+        section.style.setProperty("--hero-bg-opacity", String(1 - Math.min(progress / 0.7, 1)));
+      });
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
 
   return (
     <section
@@ -67,10 +78,9 @@ export function Hero() {
       className="relative isolate flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden"
     >
       {/* ─── Atmosphere — gallery light from above, one cool edge ─── */}
-      <motion.div
+      <div
         aria-hidden
-        style={reduce ? undefined : { opacity: opacityBg }}
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="hero-atmosphere pointer-events-none absolute inset-0 -z-10"
       >
         <div className="absolute inset-0 bg-[var(--token-gradient-canvas)] opacity-70" />
 
@@ -92,69 +102,59 @@ export function Hero() {
 
         {/* One restrained signal: electric blue, right horizon */}
         <div className="absolute top-[6%] right-[-6%] hidden h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.05),transparent_72%)] lg:block" />
-      </motion.div>
+      </div>
 
       <Container className="relative w-full py-20 sm:py-24 lg:py-28">
-        <motion.div
-          style={reduce ? undefined : { y: yContent }}
-          className="grid grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-14"
+        <div
+          className="hero-content grid grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-14"
         >
           {/* ─── Left — the statement ─── */}
           <div className="col-span-12 flex flex-col gap-7 lg:col-span-7 xl:col-span-7">
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE }}
-              className="flex items-center gap-3"
+            <div
+              className="hero-enter flex items-center gap-3"
             >
               <span className="h-px w-8 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
               <span className="t-overline text-foreground-muted text-[0.6875rem]">
                 Shribhuti Group
               </span>
-            </motion.div>
+            </div>
 
             <h1
               id="hero-headline"
               className="text-foreground t-display-1 flex flex-col gap-[0.06em] leading-[0.94] font-[560] tracking-[-0.045em]"
             >
               <span className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className="block font-[300] tracking-[-0.04em]"
-                  {...line(0.1)}
-                  {...(reduce ? { initial: false as const } : {})}
+                <span
+                  className="hero-line block font-[300] tracking-[-0.04em]"
+                  style={{ animationDelay: "100ms" }}
                 >
                   Building What
-                </motion.span>
+                </span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className="block font-[600]"
-                  {...line(0.24)}
-                  {...(reduce ? { initial: false as const } : {})}
+                <span
+                  className="hero-line block font-[600]"
+                  style={{ animationDelay: "240ms" }}
                 >
                   Comes{" "}
                   <em className="font-serif text-[1.06em] font-normal tracking-[-0.02em] italic">
                     Next.
                   </em>
-                </motion.span>
+                </span>
               </span>
             </h1>
 
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
-              className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]"
+            <p
+              className="hero-enter t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]"
+              style={{ animationDelay: "500ms" }}
             >
               Four divisions, one engineering standard — the systems, talent, and companies that
               follow, built to outlast the engagement that created them.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ delay: 0.62, duration: 0.6, ease: EASE }}
-              className="flex flex-col gap-3 pt-1 sm:flex-row"
+            <div
+              className="hero-enter flex flex-col gap-3 pt-1 sm:flex-row"
+              style={{ animationDelay: "620ms" }}
             >
               <MagneticButton>
                 <Button
@@ -185,29 +185,23 @@ export function Hero() {
               >
                 <Link href={DEFAULT_CONTACT_HREF}>Partner With Us</Link>
               </Button>
-            </motion.div>
+            </div>
           </div>
 
           {/* ─── Right — the group plate ─── */}
-          <motion.div
-            style={reduce ? undefined : { y: yPlate }}
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.9, ease: EASE }}
-            className="col-span-12 hidden will-change-transform lg:col-span-5 lg:block"
-          >
-            <GroupPlate />
-          </motion.div>
-        </motion.div>
+          <div className="hero-plate col-span-12 hidden lg:col-span-5 lg:block">
+            <div className="hero-enter h-full" style={{ animationDelay: "350ms" }}>
+              <GroupPlate />
+            </div>
+          </div>
+        </div>
       </Container>
 
       {/* ─── Division strip — the group shape, stated quietly ─── */}
-      <motion.nav
+      <nav
         aria-label="Divisions"
-        initial={reduce ? false : { opacity: 0 }}
-        animate={reduce ? undefined : { opacity: 1 }}
-        transition={{ delay: 1.05, duration: 0.8, ease: EASE }}
-        className="absolute inset-x-0 bottom-0"
+        className="hero-enter absolute inset-x-0 bottom-0"
+        style={{ animationDelay: "1050ms" }}
       >
         <div className="border-hairline border-t">
           <Container>
@@ -233,7 +227,7 @@ export function Hero() {
             </ul>
           </Container>
         </div>
-      </motion.nav>
+      </nav>
     </section>
   );
 }

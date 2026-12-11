@@ -71,7 +71,7 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
       </div>
 
       <p className="text-body-sm text-foreground-muted mb-6 leading-relaxed">
-        We use essential cookies to maintain security and measure platform telemetry. Read our{" "}
+        Essential cookies support security and privacy-respecting telemetry. Read our{" "}
         <Link href="/legal/privacy" className="text-accent hover:text-iris underline">
           Privacy Policy
         </Link>
