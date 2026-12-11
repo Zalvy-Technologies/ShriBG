@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { site } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 import { graphSchema, organizationSchema, websiteSchema } from "@/lib/json-ld";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Hero } from "@/components/sections/hero";
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: site.url,
+    url: SITE_URL,
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,

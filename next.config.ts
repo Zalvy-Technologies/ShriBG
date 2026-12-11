@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { validateEnv } from "./src/lib/env";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,6 +12,10 @@ import { fileURLToPath } from "node:url";
  * Middleware also injects CSRF tokens, rate limits, and security headers.
  */
 const isVercel = Boolean(process.env.VERCEL);
+
+// Fail the build immediately if SITE_URL or another required environment value
+// is malformed. `.env.production` supplies the non-secret deployment origin.
+validateEnv();
 
 const nextConfig: NextConfig = {
   // Produces a minimal self-contained server used by the production Docker image.

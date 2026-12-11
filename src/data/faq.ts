@@ -41,7 +41,7 @@ export const CONTACT_FAQ: FaqItem[] = [
   {
     question: "Can I verify a credential the group has issued?",
     answer:
-      "Yes. Every credential can be checked at shribhuti.com/verify — no account, and no request to the issuing team.",
+      "Yes. Every credential can be checked at the public verification page — no account, and no request to the issuing team.",
   },
 ];
 
@@ -60,7 +60,7 @@ export const EDUCATION_FAQ: FaqItem[] = [
   {
     question: "What leaves with the participant?",
     answer:
-      "A verified portfolio of shipped work, a credential anyone can check at shribhuti.com/verify, and career support grounded in demonstrated ability.",
+      "A verified portfolio of shipped work, a credential anyone can check at the public verification page, and career support grounded in demonstrated ability.",
   },
   {
     question: "Which tracks are covered?",

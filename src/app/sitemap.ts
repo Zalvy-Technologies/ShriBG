@@ -1,11 +1,11 @@
 ﻿import type { MetadataRoute } from "next";
 
-import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 import { INSIGHTS } from "@/data/insights";
 
 /**
- * SHRIBHUTI GROUP sitemap — submitted to search engines via
- * `https://shribhuti.com/sitemap.xml`.
+ * SHRIBHUTI GROUP sitemap — submitted to search engines as
+ * `${SITE_URL}/sitemap.xml`.
  *
  * Covers the public institutional surface only: the group, its four
  * divisions, the insights hub and its essays, contact, and legal. Utility
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return entries.map((entry) => ({
-    url: `${site.url}${entry.path}`,
+    url: absoluteUrl(entry.path),
     lastModified: now,
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,

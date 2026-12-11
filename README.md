@@ -28,6 +28,24 @@ npm run dev
 
 Open `http://localhost:3000`. The API specification is available at `GET /api/v1/docs`.
 
+### Canonical deployment origin
+
+`SITE_URL` is the only source for absolute first-party URLs in metadata,
+canonicals, Open Graph, JSON-LD, sitemap, robots, email, and certificates.
+`src/lib/env.ts` validates it when the configuration loads; the build fails on
+a missing or malformed value.
+
+Production reads the non-secret `.env.production` file. To switch from the
+current Vercel origin to `shribhuti.com` (or any other host):
+
+1. Point the new domain at the deployment and confirm HTTPS works.
+2. Change only `SITE_URL` in `.env.production` to the new HTTPS origin, with no
+   path or trailing slash.
+3. Commit and redeploy. Do not edit individual metadata or sitemap files.
+
+For local development, copy `.env.example` to `.env` and set `SITE_URL` to the
+origin you want generated URLs to use. `NEXT_PUBLIC_SITE_URL` is not used.
+
 ### Run the production build locally
 
 The app builds with `output: "standalone"`, so `npm run start` does not apply.

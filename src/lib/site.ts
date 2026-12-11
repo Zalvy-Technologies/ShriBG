@@ -8,7 +8,6 @@ export const site = {
   tagline: "Building What Comes Next.",
   description:
     "Shribhuti Group is a technology-driven business group building intelligent technology, practical talent, and scalable ventures — across Shribhuti Technologies, Education, Labs, and Ventures.",
-  url: "https://shribhuti.com",
   locale: "en_US",
   themeColor: "#06070b",
   themeColorLight: "#fafaf9",
