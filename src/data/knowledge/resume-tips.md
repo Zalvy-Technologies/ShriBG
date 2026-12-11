@@ -11,6 +11,6 @@ To maximize ATS pass rates and impress senior technical screeners, structure you
    - **Backend & AI**: Node.js, Python, PostgreSQL, Prisma, LLMs, Gemini, Ollama, Vector Databases, RAG.
 4. **Project Highlights**: Include GitHub links, live demo URLs, and architectural highlights for all key projects.
 
-## Zalvy Resume Analyzer Integration
+## Shribhuti Resume Analyzer Integration
 
-Upload your resume directly to Zalvy Copilot (`/admin/ai` or floating widget) to receive instant ATS scoring, keyword extraction, and structural improvement tips.
+Upload your resume directly to Shribhuti Copilot (`/admin/ai` or floating widget) to receive instant ATS scoring, keyword extraction, and structural improvement tips.

@@ -27,7 +27,9 @@ export default defineConfig({
   webServer: {
     // Production build + standalone server: deterministic and fast, unlike
     // `next dev`, whose on-demand compiles make hydration timing unreliable.
-    command: process.env.CI ? "node scripts/e2e-server.mjs" : "npm run build && node scripts/e2e-server.mjs",
+    command: process.env.CI
+      ? "node scripts/e2e-server.mjs"
+      : "npm run build && node scripts/e2e-server.mjs",
     url: "http://localhost:3000",
     reuseExistingServer: true,
     timeout: 120_000,

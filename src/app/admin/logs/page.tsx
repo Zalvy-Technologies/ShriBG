@@ -34,7 +34,7 @@ const mockLogs: LogEntry[] = [
     timestamp: "2026-07-23 08:10:11.890",
     level: "INFO",
     source: "auth/session",
-    message: "User alex.drake@zalvy.internal authenticated via OAuth 2.0",
+    message: "User alex.drake@shribhuti.internal authenticated via OAuth 2.0",
   },
   {
     id: "LOG-504",
@@ -57,25 +57,25 @@ export default function AdminLogsPage() {
     switch (level) {
       case "ERROR":
         return (
-          <span className="rounded border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-500">
+          <span className="rounded border border-danger/20 bg-danger/10 px-2 py-0.5 font-mono text-[10px] font-bold text-danger">
             ERROR
           </span>
         );
       case "WARN":
         return (
-          <span className="rounded border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-500">
+          <span className="rounded border border-warning/20 bg-warning/10 px-2 py-0.5 font-mono text-[10px] font-bold text-warning">
             WARN
           </span>
         );
       case "INFO":
         return (
-          <span className="rounded border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-cyan-500">
+          <span className="rounded border border-info/20 bg-info/10 px-2 py-0.5 font-mono text-[10px] font-bold text-info">
             INFO
           </span>
         );
       default:
         return (
-          <span className="rounded bg-slate-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-400">
+          <span className="rounded bg-surface-overlay px-2 py-0.5 font-mono text-[10px] font-bold text-foreground-subtle">
             DEBUG
           </span>
         );
@@ -86,20 +86,20 @@ export default function AdminLogsPage() {
     <div className="animate-in fade-in space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             System Logs & Execution Stream
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-foreground-subtle">
             Inspect live system output, runtime errors, and stack trace logs.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <button className="flex items-center gap-1.5 rounded-xl bg-surface-overlay px-3 py-2 text-xs font-semibold text-foreground-muted">
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Live Stream</span>
           </button>
-          <button className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/20">
+          <button className="flex items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-accent-foreground shadow-md shadow-accent/20">
             <Download className="h-3.5 w-3.5" />
             <span>Export Log File</span>
           </button>
@@ -115,8 +115,8 @@ export default function AdminLogsPage() {
             }}
             className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
               selectedLevel === level
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
-                : "border border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+                ? "bg-accent text-accent-foreground shadow-md shadow-accent/20"
+                : "border border-border bg-surface text-foreground"
             }`}
           >
             {level}
@@ -124,22 +124,22 @@ export default function AdminLogsPage() {
         ))}
       </div>
 
-      <div className="custom-scrollbar space-y-2 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-slate-300">
+      <div className="custom-scrollbar space-y-2 overflow-x-auto rounded-2xl border border-border bg-surface-raised p-4 font-mono text-xs text-foreground-subtle">
         {filteredLogs.map((log) => (
           <div
             key={log.id}
-            className="flex items-start gap-3 rounded-lg p-2 transition-colors hover:bg-slate-900"
+            className="flex items-start gap-3 rounded-lg p-2 transition-colors hover:bg-surface-overlay"
           >
-            <span className="flex-shrink-0 text-[11px] text-slate-500">{log.timestamp}</span>
+            <span className="flex-shrink-0 text-[11px] text-foreground-subtle">{log.timestamp}</span>
             <div className="flex-shrink-0">{getLevelBadge(log.level)}</div>
-            <span className="flex-shrink-0 font-semibold text-indigo-400">[{log.source}]</span>
-            <span className="flex-1 text-slate-200">{log.message}</span>
+            <span className="flex-shrink-0 font-semibold text-iris">[{log.source}]</span>
+            <span className="flex-1 text-foreground">{log.message}</span>
             {log.stackTrace && (
               <button
                 onClick={() => {
                   setActiveTrace(log);
                 }}
-                className="flex flex-shrink-0 items-center gap-1 text-[10px] text-amber-400 hover:underline"
+                className="flex flex-shrink-0 items-center gap-1 text-[10px] text-warning hover:underline"
               >
                 <Eye className="h-3 w-3" /> Stack Trace
               </button>
@@ -149,25 +149,25 @@ export default function AdminLogsPage() {
       </div>
 
       {activeTrace && (
-        <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-2xl space-y-4 rounded-3xl border border-slate-800 bg-slate-900 p-6 font-mono text-xs shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="flex items-center gap-2 font-bold text-slate-200">
-                <AlertTriangle className="h-4 w-4 text-rose-500" />
+        <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-surface-overlay/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-2xl space-y-4 rounded-3xl border border-border bg-surface-raised p-6 font-mono text-xs shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h3 className="flex items-center gap-2 font-bold text-foreground">
+                <AlertTriangle className="h-4 w-4 text-danger" />
                 <span>Stack Trace Inspector - {activeTrace.id}</span>
               </h3>
               <button
                 onClick={() => {
                   setActiveTrace(null);
                 }}
-                className="text-slate-400 hover:text-white"
+                className="text-foreground-subtle hover:text-foreground"
               >
                 Close
               </button>
             </div>
 
-            <p className="font-semibold text-rose-400">{activeTrace.message}</p>
-            <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 text-slate-400">
+            <p className="font-semibold text-danger">{activeTrace.message}</p>
+            <pre className="overflow-x-auto rounded-xl bg-surface-raised p-4 text-foreground-subtle">
               {activeTrace.stackTrace}
             </pre>
           </div>

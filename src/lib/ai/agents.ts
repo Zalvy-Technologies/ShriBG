@@ -1,5 +1,5 @@
 /**
- * ZALVY — Multi-Agent Registry & Architecture.
+ * Shribhuti — Multi-Agent Registry & Architecture.
  *
  * Central registry managing all domain-specific AI agents, their configurations,
  * capabilities, and prompt binding.
@@ -20,11 +20,11 @@ export class AgentRegistry {
   private registerDefaultAgents(): void {
     const defaultList: AIAgent[] = [
       {
-        id: "zalvy-assistant",
-        name: "Zalvy Copilot",
+        id: "shribhuti-assistant",
+        name: "Shribhuti Copilot",
         description: "General AI assistant for platform guidance, FAQs, and navigation.",
         iconName: "Bot",
-        systemPrompt: AGENT_SYSTEM_PROMPTS["zalvy-assistant"],
+        systemPrompt: AGENT_SYSTEM_PROMPTS["shribhuti-assistant"],
         temperature: 0.7,
         capabilities: ["Platform FAQs", "Navigation", "General Career Support"],
       },
@@ -67,16 +67,16 @@ export class AgentRegistry {
       {
         id: "certificate-verifier",
         name: "Credential Integrity Guard",
-        description: "Cryptographic certificate validation and hash verification assistant.",
+        description: "Certificate lookup and hash format verification assistant.",
         iconName: "ShieldCheck",
         systemPrompt: AGENT_SYSTEM_PROMPTS["certificate-verifier"],
         temperature: 0.2,
-        capabilities: ["SHA-256 Check", "Authenticity Proof", "Credential Insights"],
+        capabilities: ["SHA-256 Format Check", "Verification Lookup", "Credential Insights"],
       },
       {
         id: "knowledge-base",
         name: "Knowledge Navigator",
-        description: "RAG-powered answers grounded in official Zalvy documentation.",
+        description: "RAG-powered answers grounded in official Shribhuti documentation.",
         iconName: "BookOpen",
         systemPrompt: AGENT_SYSTEM_PROMPTS["knowledge-base"],
         temperature: 0.3,

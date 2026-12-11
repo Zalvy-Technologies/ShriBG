@@ -1,33 +1,34 @@
 /**
- * ZALVY site-wide metadata & brand facts.
+ * SHRIBHUTI GROUP — site-wide metadata & brand facts.
  * Single source of truth for SEO, Open Graph, Schema.org, and footer references.
  */
 export const site = {
-  name: "ZALVY",
-  legalName: "Zalvy Technologies",
-  tagline: "Building Intelligent Systems. Empowering Future Talent.",
+  name: "SHRIBHUTI GROUP",
+  legalName: "Shribhuti Group",
+  tagline: "Building What Comes Next.",
   description:
-    "ZALVY engineers AI agents, enterprise automation, and developer tooling — and trains the engineers who build what's next. Trusted by startups, enterprises, and the people who power them.",
-  url: "https://zalvy.com",
+    "Shribhuti Group is a technology-driven business group building intelligent technology, practical talent, and scalable ventures — across Shribhuti Technologies, Education, Labs, and Ventures.",
+  url: "https://shribhuti.com",
   locale: "en_US",
-  themeColor: "#07090d",
-  themeColorLight: "#fcfbf8",
+  themeColor: "#06070b",
+  themeColorLight: "#fafaf9",
+  founder: "Manikanta Suryasai Sunkara",
+  founded: 2024,
   contact: {
-    email: "zalvyofficial@gmail.com",
-    enterprise: "enterprise@zalvy.com",
-    internships: "careers@zalvy.com",
+    email: "hello@shribhuti.com",
+    enterprise: "partners@shribhuti.com",
+    education: "talent@shribhuti.com",
     phone: "+91 7893356284",
   },
   social: {
-    x: "https://x.com/zalvyhq",
-    linkedin: "https://www.linkedin.com/company/zalvy",
-    github: "https://github.com/zalvy",
-    youtube: "https://www.youtube.com/@zalvyhq",
-    instagram: "https://www.instagram.com/zalvyhq/",
+    x: "https://x.com/shribhuti",
+    linkedin: "https://www.linkedin.com/company/shribhuti",
+    github: "https://github.com/shribhuti",
+    youtube: "https://www.youtube.com/@shribhuti",
+    instagram: "https://www.instagram.com/shribhuti/",
   },
-  founded: 2024,
-  ogImage: "/og/zalvy-og.png",
-  twitterHandle: "@zalvyhq",
+  ogImage: "/og/shribhuti-og.png",
+  twitterHandle: "@shribhuti",
 } as const;
 
 export type Site = typeof site;

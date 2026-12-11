@@ -1,0 +1,155 @@
+// @vitest-environment jsdom
+/**
+ * Phase 13 QA sweep — regression net for the defects the full-site sweep found.
+ *
+ * The browser sweep (real Chromium, standalone build) found four issues that the
+ * jsdom axe suite cannot see, because jsdom computes no rendered text and no
+ * layout:
+ *
+ *  1. `label-content-name-mismatch` on the header/footer logo links — the
+ *     wordmark rendered as one run-together token ("SHRIBHUTIGROUP") that could
+ *     not match the link's accessible name.
+ *  2. `label-content-name-mismatch` on the hero "group plate" link — an
+ *     `aria-label` that omitted the plate's visible proof text.
+ *  3. `list` / `listitem` on `/education` and `/labs` — a `Reveal` wrapper
+ *     (`<div>`) sat between `<ul>` and its `<li>` children.
+ *  4. Run-together read-out text ("Shribhuti GroupEST. 2024", "04 Divisions01
+ *     Engineering standard") — adjacent spans with no whitespace between them.
+ *
+ * These are asserted structurally here (DOM shape + text content), because the
+ * browser sweep is the layer that can actually see them.
+ */
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+
+import { Logo } from "@/components/layout/logo";
+import { Hero } from "@/components/sections/hero";
+import { Link } from "@/components/ui/link";
+
+/**
+ * `Reveal` observes its element with IntersectionObserver; jsdom ships none.
+ * The stub resolves every observation as visible, which is what the reveal
+ * animation assumes in a real browser.
+ */
+class StubIntersectionObserver implements IntersectionObserver {
+  readonly root: Element | null = null;
+  readonly rootMargin: string = "";
+  readonly thresholds: readonly number[] = [];
+  constructor(private readonly callback: IntersectionObserverCallback) {}
+  observe(target: Element): void {
+    this.callback(
+      [{ isIntersecting: true, target } as unknown as IntersectionObserverEntry],
+      this,
+    );
+  }
+  unobserve(): void {
+    /* no bookkeeping needed by the stub */
+  }
+  disconnect(): void {
+    /* no bookkeeping needed by the stub */
+  }
+  takeRecords(): IntersectionObserverEntry[] {
+    return [];
+  }
+}
+
+if (typeof globalThis.IntersectionObserver !== "function") {
+  globalThis.IntersectionObserver = StubIntersectionObserver;
+}
+
+/** Collapsed text of an element, as a screen reader would encounter it. */
+function textOf(el: Element): string {
+  return el.textContent.replace(/\s+/g, " ").trim();
+}
+
+/** The plate is the only `/companies` link with the lookbook-cover geometry. */
+function plateLink(): HTMLAnchorElement {
+  const plate = document.querySelector<HTMLAnchorElement>('a[href="/companies"].aspect-\\[4\\/5\\]');
+  if (!plate) throw new Error("group plate missing");
+  return plate;
+}
+
+describe("wordmark lockup (Phase 13 F-1)", () => {
+  it("keeps the two wordmark lines as separate words", () => {
+    const { container } = render(<Logo />);
+    const wordmark = container.querySelector("span.flex.flex-col");
+    if (!wordmark) throw new Error("wordmark missing");
+    // "SHRIBHUTI" and "GROUP" must not read as one token.
+    expect(textOf(wordmark)).toBe("SHRIBHUTI GROUP");
+  });
+
+  it("renders the wordmark with a space between the lines", () => {
+    const { container } = render(<Logo />);
+    const wordmark = container.querySelector("span.flex.flex-col");
+    if (!wordmark) throw new Error("wordmark missing");
+    // The separator is a whitespace text node, not an element.
+    const hasSpaceNode = Array.from(wordmark.childNodes).some(
+      (node) => node.nodeType === 3 && (node.nodeValue ?? "").trim() === "",
+    );
+    expect(hasSpaceNode).toBe(true);
+  });
+});
+
+describe("hero group plate (Phase 13 F-2/F-4)", () => {
+  it("has no aria-label that overrides its visible text", () => {
+    render(<Hero />);
+    // An aria-label here would have to repeat every visible token; the name
+    // comes from content instead, prefixed with the destination.
+    expect(plateLink().getAttribute("aria-label")).toBeNull();
+  });
+
+  it("states the destination before the plate's own contents", () => {
+    render(<Hero />);
+    expect(textOf(plateLink())).toMatch(/^Our Companies — Shribhuti Group EST\. 2024/);
+  });
+
+  it("separates the proof rows so they do not run together", () => {
+    render(<Hero />);
+    const name = textOf(plateLink());
+    expect(name).toContain("04 Divisions 01 Engineering standard 100% Credentials verifiable");
+    expect(name).not.toContain("Divisions01");
+    expect(name).not.toContain("GroupEST");
+  });
+});
+
+describe("list structure (Phase 13 F-3)", () => {
+  it("keeps every <li> a direct child of its list", async () => {
+    const { default: EducationPage } = await import("@/app/(marketing)/education/page");
+    const { container } = render(<EducationPage />);
+    const lists = Array.from(container.querySelectorAll("ul, ol")).filter((ul) =>
+      ul.querySelector("li"),
+    );
+    expect(lists.length).toBeGreaterThan(0);
+    for (const list of lists) {
+      const items = list.querySelectorAll("li");
+      const direct = list.querySelectorAll(":scope > li");
+      expect(direct.length).toBe(items.length);
+    }
+  });
+
+  it("keeps every <li> a direct child of its list on /labs", async () => {
+    const { default: LabsPage } = await import("@/app/(marketing)/labs/page");
+    const { container } = render(<LabsPage />);
+    const lists = Array.from(container.querySelectorAll("ul, ol")).filter((ul) =>
+      ul.querySelector("li"),
+    );
+    expect(lists.length).toBeGreaterThan(0);
+    for (const list of lists) {
+      const items = list.querySelectorAll("li");
+      const direct = list.querySelectorAll(":scope > li");
+      expect(direct.length).toBe(items.length);
+    }
+  });
+});
+
+describe("screen reader surface (Phase 13)", () => {
+  it("exposes the logo link with a name containing the visible wordmark", () => {
+    render(
+      <Link href="/">
+        <Logo />
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: /SHRIBHUTI GROUP/i });
+    expect(link).toBeTruthy();
+  });
+});

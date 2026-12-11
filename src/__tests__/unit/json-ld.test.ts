@@ -3,10 +3,10 @@ import {
   organizationSchema,
   websiteSchema,
   breadcrumbSchema,
-  productSchema,
   serviceSchema,
   faqSchema,
   jobPostingSchema,
+  blogSchema,
   graphSchema,
 } from "@/lib/json-ld";
 import { site } from "@/lib/site";
@@ -19,11 +19,11 @@ describe("JSON-LD schema generators", () => {
     expect(schema.url).toBe(site.url);
   });
 
-  it("generates correct WebSite schema with search action", () => {
+  it("generates correct WebSite schema", () => {
     const schema = websiteSchema();
     expect(schema["@type"]).toBe("WebSite");
     expect(schema.url).toBe(site.url);
-    expect(schema.potentialAction).toBeDefined();
+    expect(schema.publisher).toBeDefined();
   });
 
   it("generates correct BreadcrumbList schema", () => {
@@ -37,19 +37,8 @@ describe("JSON-LD schema generators", () => {
     expect((schema.itemListElement as unknown[]).length).toBe(2);
   });
 
-  it("generates SoftwareApplication schema for product", () => {
-    const schema = productSchema({
-      slug: "agents",
-      name: "Autonomous Agents",
-      description: "Enterprise multi-agent system",
-      lowPriceUsd: 49,
-    });
-    expect(schema["@type"]).toBe("SoftwareApplication");
-    expect(schema.name).toBe("Autonomous Agents");
-  });
-
   it("generates FAQPage schema", () => {
-    const faqs = [{ question: "What is ZALVY?", answer: "An AI technology company." }];
+    const faqs = [{ question: "What is SHRIBHUTI?", answer: "An AI technology company." }];
     const schema = faqSchema(faqs);
     expect(schema["@type"]).toBe("FAQPage");
   });
@@ -65,6 +54,18 @@ describe("JSON-LD schema generators", () => {
     expect(schema.name).toBe("Engineering Studio");
   });
 
+  it("anchors Service schema to an explicit capability path", () => {
+    const schema = serviceSchema({
+      slug: "technology",
+      path: "/technology#ai-systems",
+      name: "AI Systems",
+      description: "Agents, retrieval, and decision support.",
+      serviceType: "AI Systems",
+    });
+    expect(schema.url).toBe("https://shribhuti.com/technology#ai-systems");
+    expect(schema["@id"]).toBe("https://shribhuti.com/technology#ai-systems#service");
+  });
+
   it("generates JobPosting schema for careers", () => {
     const schema = jobPostingSchema({
       id: "agent-eng",
@@ -76,6 +77,24 @@ describe("JSON-LD schema generators", () => {
     });
     expect(schema["@type"]).toBe("JobPosting");
     expect(schema.title).toBe("Agent Systems Engineer");
+  });
+
+  it("generates BlogPosting graph with organization authors", () => {
+    const schema = blogSchema([
+      {
+        headline: "Capability Compounds",
+        description: "Why the group exists as a group.",
+        url: "https://shribhuti.com/insights/capability-compounds",
+        datePublished: "2026-11-18",
+        author: { name: "Shribhuti Group", type: "Organization" },
+        image: "https://shribhuti.com/og.png",
+      },
+    ]);
+    const posts = schema["@graph"] as Record<string, unknown>[];
+    expect(posts).toHaveLength(1);
+    const [post] = posts;
+    expect(post?.["@type"]).toBe("BlogPosting");
+    expect(post?.author).toEqual({ "@type": "Organization", name: "Shribhuti Group" });
   });
 
   it("merges multiple schemas into a unified @graph array", () => {

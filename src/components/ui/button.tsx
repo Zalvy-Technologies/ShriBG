@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
 /**
- * Button visual recipe — authored against ZALVY tokens; matches Linear-grade
+ * Button visual recipe — authored against SHRIBHUTI tokens; matches Linear-grade
  * surface controlled by precisely one token-per-axis (bg/fg/border/shadow).
  */
 const buttonVariants = cva(
@@ -29,12 +29,12 @@ const buttonVariants = cva(
           "shadow-[0_0_0_1px_rgb(var(--token-accent)/0.2),0_4px_16px_-2px_rgb(var(--token-accent)/0.25)]",
           "hover:shadow-[0_0_0_1px_rgb(var(--token-accent)/0.3),0_8px_24px_-4px_rgb(var(--token-accent)/0.35)]",
           "hover:brightness-[1.06] active:brightness-[0.97]",
-          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/12 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200",
+          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/12 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
         ].join(" "),
         secondary: [
           "text-foreground surface-raised bg-surface",
           "border-border-strong border",
-          "hover:bg-surface-overlay hover:border-strong",
+          "hover:bg-surface-overlay hover:border-border-strong",
           "shadow-sm hover:shadow-md",
         ].join(" "),
         gradient: [
@@ -94,7 +94,7 @@ export interface ButtonProps
 }
 
 /**
- * ZALVY `Button` — accessible, polymorphic, variant-driven.
+ * SHRIBHUTI `Button` — accessible, polymorphic, variant-driven.
  *
  * - Renders a native `<button>` by default; with `asChild` it forwards classes
  *   through Radix Slot so callers can attach this style to a Next `<Link>`,
@@ -129,7 +129,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const classes = cn(
     buttonVariants({ variant, size, fullWidth }),
-    pulse && "a-pulse-ring [animation:zalvy-pulse-ring_1.8s_cubic-bezier(0.4,0,0.6,1)_infinite]",
+    pulse && "a-pulse-ring [animation:shribhuti-pulse-ring_1.8s_cubic-bezier(0.4,0,0.6,1)_infinite]",
     className,
   );
 

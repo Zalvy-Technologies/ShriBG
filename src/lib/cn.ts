@@ -1,8 +1,8 @@
-﻿import { clsx, type ClassValue } from "clsx";
+import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 /**
- * `cn` — ZALVY's single class-name combiner.
+ * `cn` — SHRIBHUTI's single class-name combiner.
  *
  * Combines the ergonomic conditional API of `clsx` with the deduplication and
  * conflict-resolution of `tailwind-merge`, so callers can compose Tailwind

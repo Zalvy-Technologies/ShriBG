@@ -16,7 +16,8 @@ async function handlePostRecommend(request: NextRequest): Promise<NextResponse> 
   }
 
   const parsedRequest = recommendRequestSchema.safeParse(body);
-  if (!parsedRequest.success) return NextResponse.json({ error: "Invalid recommendation request." }, { status: 400 });
+  if (!parsedRequest.success)
+    return NextResponse.json({ error: "Invalid recommendation request." }, { status: 400 });
   const { level, provider: providerType } = parsedRequest.data;
   const skills = parsedRequest.data.skills.join(", ");
   const provider = getAIProvider(providerType);

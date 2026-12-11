@@ -29,12 +29,17 @@ export default function NotFound() {
           </p>
         </div>
 
-        <Button asChild variant="primary" size="lg">
-          <Link href="/">
-            <Icon icon={ArrowLeft} size="sm" aria-hidden />
-            Return home
-          </Link>
-        </Button>
+        <div className="flex flex-col items-center gap-3 sm:flex-row">
+          <Button asChild variant="primary" size="lg">
+            <Link href="/">
+              <Icon icon={ArrowLeft} size="sm" aria-hidden />
+              Return home
+            </Link>
+          </Button>
+          <Button asChild variant="secondary" size="lg">
+            <Link href="/companies">Explore Our Companies</Link>
+          </Button>
+        </div>
       </Container>
     </main>
   );

@@ -1,12 +1,12 @@
 import { type AnchorHTMLAttributes, type ReactNode, forwardRef } from "react";
-import NextLink, { type LinkProps } from "next/link";
+import NextLink, { type LinkProps as NextLinkProps } from "next/link";
 
 import { cn } from "@/lib/cn";
 
-export interface LinkPropsZalvy
+export interface LinkProps
   extends
     Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">,
-    Pick<LinkProps, "href" | "prefetch" | "scroll" | "shallow" | "passHref" | "replace"> {
+    Pick<NextLinkProps, "href" | "prefetch" | "scroll" | "shallow" | "passHref" | "replace"> {
   children: ReactNode;
   /** Render anchor with `target="_blank"` + safe `rel` defaults. */
   external?: boolean;
@@ -17,7 +17,7 @@ export interface LinkPropsZalvy
 }
 
 /**
- * `Link` — ZALVY's typed router-aware anchor.
+ * `Link` — Shribhuti's typed router-aware anchor.
  *
  * Wraps `next/link` so internal navigation keeps client transitions while
  * callers can still opt into real `<a target="_blank">` semantics for external
@@ -27,7 +27,7 @@ export interface LinkPropsZalvy
  *
  * Always call this component instead of `<a>` in marketing contexts.
  */
-export const Link = forwardRef<HTMLAnchorElement, LinkPropsZalvy>(function Link(
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   { children, href, external, className, silentFocus = false, asChild = false, ...rest },
   ref,
 ) {

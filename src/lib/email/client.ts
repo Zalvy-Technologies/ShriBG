@@ -12,8 +12,8 @@ function getResend(): Resend {
   return resendInstance;
 }
 
-export const EMAIL_FROM = process.env.EMAIL_FROM || "ZALVY <noreply@zalvy.com>";
-export const EMAIL_REPLY_TO = process.env.EMAIL_REPLY_TO || "hello@zalvy.com";
+export const EMAIL_FROM = process.env.EMAIL_FROM || "Shribhuti <noreply@shribhuti.com>";
+export const EMAIL_REPLY_TO = process.env.EMAIL_REPLY_TO || "hello@shribhuti.com";
 
 export interface EmailOptions {
   to: string | string[];
@@ -23,7 +23,9 @@ export interface EmailOptions {
   replyTo?: string;
 }
 
-export async function sendEmail(options: EmailOptions): Promise<{ success: boolean; id?: string; error?: string }> {
+export async function sendEmail(
+  options: EmailOptions,
+): Promise<{ success: boolean; id?: string; error?: string }> {
   if (!process.env.RESEND_API_KEY) {
     console.warn("[Email] RESEND_API_KEY not configured, skipping email send");
     return { success: false, error: "RESEND_API_KEY not configured" };

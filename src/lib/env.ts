@@ -1,5 +1,5 @@
 /**
- * ZALVY — Runtime Environment Variable Validation.
+ * SHRIBHUTI — Runtime Environment Variable Validation.
  *
  * Validates process.env schema at runtime to guarantee required keys and flags
  * are configured prior to handling requests.
@@ -34,8 +34,9 @@ export function validateEnv(): EnvSchema {
       : process.env.NODE_ENV === "test"
         ? "test"
         : "development";
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? "https://zalvy.com";
-  const sessionSecret = process.env.SESSION_SECRET ?? "default-dev-secret-zalvy-32-chars-key!";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? "https://shribhuti.com";
+  const sessionSecret = process.env.SESSION_SECRET ?? "default-dev-secret-shribhuti-32-chars-key!";
   const enableRateLimiting = parseBoolean(process.env.ENABLE_RATE_LIMITING, true);
   const googleGenAiApiKey = process.env.GOOGLE_GENAI_API_KEY ?? process.env.GEMINI_API_KEY;
   const ollamaBaseUrl = process.env.OLLAMA_BASE_URL ?? "http://localhost:11434";

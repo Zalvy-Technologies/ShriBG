@@ -1,5 +1,5 @@
 /**
- * ZALVY — Enterprise API Controller Middleware Wrapper.
+ * SHRIBHUTI — Enterprise API Controller Middleware Wrapper.
  *
  * Higher-order controller wrapper (`withApiHandler`) providing:
  *  - Automated rate limiting and RFC header injection.
@@ -41,7 +41,10 @@ async function validateRequestBody(request: Request): Promise<unknown> {
     return request.json();
   }
 
-  if (contentType.includes("multipart/form-data") || contentType.includes("application/x-www-form-urlencoded")) {
+  if (
+    contentType.includes("multipart/form-data") ||
+    contentType.includes("application/x-www-form-urlencoded")
+  ) {
     return request.formData().then((formData) => {
       const obj: Record<string, unknown> = {};
       for (const [key, value] of formData.entries()) {
@@ -125,9 +128,11 @@ export function withApiHandler(
 
     // 3. CSRF Validation (if required)
     if (options.requireCsrf) {
-      const { CSRF_COOKIE_NAME, CSRF_HEADER_NAME, verifyCsrfToken } = await import("@/lib/security/csrf");
+      const { CSRF_COOKIE_NAME, CSRF_HEADER_NAME, verifyCsrfToken } =
+        await import("@/lib/security/csrf");
       const cookieToken = request.cookies.get(CSRF_COOKIE_NAME)?.value;
-      const headerToken = request.headers.get(CSRF_HEADER_NAME) ?? request.headers.get("x-xsrf-token");
+      const headerToken =
+        request.headers.get(CSRF_HEADER_NAME) ?? request.headers.get("x-xsrf-token");
 
       if (!cookieToken || !headerToken || !verifyCsrfToken(cookieToken, headerToken)) {
         logAuditEvent({

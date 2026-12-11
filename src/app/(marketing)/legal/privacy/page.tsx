@@ -31,19 +31,19 @@ export default function PrivacyPage() {
       </Container>
 
       <Section id="content" rhythm="default">
-        <div className="prose prose-zinc dark:prose-invert t-body t-muted max-w-[42rem] space-y-6 leading-relaxed">
+        <div className="t-body t-muted max-w-[42rem] space-y-6 leading-relaxed">
           <h1 className="t-h2 text-foreground">Privacy Policy</h1>
           <p className="t-caption t-subtle">Last updated: July 2026</p>
 
           <h2 className="t-h3 text-foreground mt-10">1. Introduction</h2>
           <p>
-            {site.legalName} (&ldquo;ZALVY,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
+            {site.legalName} (&ldquo;Shribhuti,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
             &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy Policy explains
             how we collect, use, disclose, and safeguard your information when you visit our website
-            zalvy.com, use our platform services, or interact with us through other channels.
+            shribhuti.com, use our platform services, or interact with us through other channels.
           </p>
           <p>
-            By using the ZALVY platform or website, you agree to the collection and use of
+            By using the Shribhuti platform or website, you agree to the collection and use of
             information in accordance with this policy. If you do not agree with this policy, please
             do not use our services.
           </p>
@@ -65,8 +65,8 @@ export default function PrivacyPage() {
           </p>
           <h3 className="t-h4 text-foreground mt-6">2.3 Information We Do Not Collect</h3>
           <p>
-            ZALVY does not sell personal data. We do not use data from customer workspaces to train
-            shared models. We do not aggregate customer data across workspaces for any purpose
+            Shribhuti does not sell personal data. We do not use data from customer workspaces to
+            train shared models. We do not aggregate customer data across workspaces for any purpose
             beyond the operation of the platform itself. We do not install tracking pixels from
             third-party advertising networks on our marketing website.
           </p>
@@ -103,11 +103,11 @@ export default function PrivacyPage() {
 
           <h2 className="t-h3 text-foreground mt-10">5. Data Protection</h2>
           <p>
-            ZALVY implements and maintains industry-standard security measures designed to protect
-            information from unauthorized access, use, alteration, and disclosure. All traffic is
-            encrypted via TLS 1.3; stored data is encrypted at rest using AES-256. Access to user
-            data is restricted to authorised engineers through access controls and audit logging.
-            External audits be SOC 2 Type II performed annually.
+            Shribhuti implements and maintains industry-standard security measures designed to
+            protect information from unauthorized access, use, alteration, and disclosure. All
+            traffic is encrypted via TLS 1.3; stored data is encrypted at rest using AES-256. Access
+            to user data is restricted to authorised engineers through access controls and audit
+            logging. External audits be SOC 2 Type II performed annually.
           </p>
 
           <h2 className="t-h3 text-foreground mt-10">6. Your Rights</h2>

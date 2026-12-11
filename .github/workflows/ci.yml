@@ -1,0 +1,40 @@
+# SHRIBHUTI GROUP — CI gates (Phase 10, G8).
+#
+# The four release gates run on every push and pull request, in the same order
+# they run locally: typecheck → lint → test → build. A change that fails any
+# gate cannot merge green.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint (max-warnings=0)
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

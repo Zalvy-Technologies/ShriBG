@@ -1,5 +1,5 @@
 /**
- * ZALVY — AI Agent Service Layer.
+ * SHRIBHUTI — AI Agent Service Layer.
  *
  * Handles agent deployment orchestration, status caching, and telemetry updates.
  *

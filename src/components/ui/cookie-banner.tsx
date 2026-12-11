@@ -16,7 +16,7 @@ export interface CookieBannerProps {
  * Implements accessible dialog role, focus handling, and persistence.
  * Uses client-side mounted check to avoid hydration mismatch.
  */
-export function CookieBanner({ storageKey = "zalvy-cookie-consent" }: CookieBannerProps) {
+export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: CookieBannerProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
 

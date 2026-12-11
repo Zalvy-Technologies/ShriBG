@@ -1,5 +1,5 @@
 /**
- * ZALVY — Enterprise Caching Layer.
+ * SHRIBHUTI — Enterprise Caching Layer.
  *
  * Provides a unified caching abstraction (ICacheProvider) ready for Redis,
  * Memcached, or Edge KV stores. Includes an in-memory implementation with TTL support.
@@ -94,7 +94,7 @@ export class RedisCacheProvider implements ICacheProvider {
   private readonly token: string;
   private readonly keyPrefix: string;
 
-  constructor(baseUrl: string, token: string, keyPrefix = "zalvy:cache:") {
+  constructor(baseUrl: string, token: string, keyPrefix = "shribhuti:cache:") {
     this.baseUrl = baseUrl.replace(/\/$/, "");
     this.token = token;
     this.keyPrefix = keyPrefix;

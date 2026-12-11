@@ -9,13 +9,14 @@ const VIEWPORTS = [
 
 const PAGES = [
   { path: "/", name: "home" },
-  { path: "/platform", name: "platform" },
-  { path: "/contact", name: "contact" },
   { path: "/about", name: "about" },
+  { path: "/companies", name: "companies" },
+  { path: "/technology", name: "technology" },
+  { path: "/education", name: "education" },
+  { path: "/labs", name: "labs" },
+  { path: "/ventures", name: "ventures" },
+  { path: "/contact", name: "contact" },
   { path: "/verify", name: "verify" },
-  { path: "/services", name: "services" },
-  { path: "/blog", name: "blog" },
-  { path: "/careers/internship", name: "internship" },
 ];
 
 const SCREENSHOT_OPTIONS = {
@@ -41,9 +42,7 @@ async function settlePage(page: Page, path: string) {
   await page.waitForTimeout(1000);
 
   // Scroll to bottom to trigger lazy sections.
-  await page
-    .evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-    .catch(() => {});
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)).catch(() => {});
 
   // Wait until all LazySection skeletons have been replaced (no aria-busy).
   // Pages without lazy sections resolve immediately.
@@ -56,9 +55,7 @@ async function settlePage(page: Page, path: string) {
   await page.waitForTimeout(600);
 
   // Scroll back to top for the screenshot.
-  await page
-    .evaluate(() => window.scrollTo(0, 0))
-    .catch(() => {});
+  await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
 
   await page.waitForTimeout(400);
 
@@ -77,7 +74,10 @@ test.describe("Visual Regression Tests", () => {
         await pageObj.setViewportSize({ width: viewport.width, height: viewport.height });
         await settlePage(pageObj, page.path);
 
-        await expect(pageObj).toHaveScreenshot(`${page.name}-${viewport.name}.png`, SCREENSHOT_OPTIONS);
+        await expect(pageObj).toHaveScreenshot(
+          `${page.name}-${viewport.name}.png`,
+          SCREENSHOT_OPTIONS,
+        );
       });
     }
   }
@@ -125,7 +125,7 @@ test.describe("Visual Regression Tests", () => {
       }
 
       // Secondary button
-      const secondaryBtn = page.locator('a[href="/platform"] >> button').first();
+      const secondaryBtn = page.locator('a[href="/companies"] >> button').first();
       if (await secondaryBtn.count()) {
         await expect(secondaryBtn).toHaveScreenshot("button-secondary.png", {
           threshold: 0.1,
@@ -135,7 +135,7 @@ test.describe("Visual Regression Tests", () => {
     });
 
     test("glass card states", async ({ page }) => {
-      await settlePage(page, "/platform");
+      await settlePage(page, "/companies");
 
       const cards = page.locator('[class*="glass"]').first();
       if (await cards.count()) {

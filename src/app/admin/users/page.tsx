@@ -45,7 +45,7 @@ const mockUsers: UserRecord[] = [
   {
     id: "USR-804",
     name: "Alex Drake",
-    email: "alex.drake@zalvy.internal",
+    email: "alex.drake@shribhuti.internal",
     role: "ADMIN",
     status: "ACTIVE",
     lastLogin: "2026-07-23 08:10",
@@ -84,12 +84,12 @@ export default function AdminUsersPage() {
       sortable: true,
       cell: (row) => (
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-500/10 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-iris/10 text-xs font-bold text-iris">
             {row.name.substring(0, 2).toUpperCase()}
           </div>
           <div>
-            <span className="block font-semibold text-slate-900 dark:text-white">{row.name}</span>
-            <span className="text-[11px] text-slate-400">{row.email}</span>
+            <span className="block font-semibold text-foreground">{row.name}</span>
+            <span className="text-[11px] text-foreground-subtle">{row.email}</span>
           </div>
         </div>
       ),
@@ -102,10 +102,10 @@ export default function AdminUsersPage() {
         <span
           className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
             row.role === "ADMIN"
-              ? "border border-purple-500/20 bg-purple-500/10 text-purple-600"
+              ? "border border-iris/20 bg-iris/10 text-iris"
               : row.role === "COMPANY_MEMBER"
-                ? "border border-cyan-500/20 bg-cyan-500/10 text-cyan-600"
-                : "border border-slate-500/20 bg-slate-500/10 text-slate-600"
+                ? "border border-info/20 bg-info/10 text-info"
+                : "border border-border bg-surface-overlay text-foreground-muted"
           }`}
         >
           {row.role}
@@ -120,8 +120,8 @@ export default function AdminUsersPage() {
         <span
           className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
             row.status === "ACTIVE"
-              ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
-              : "border border-rose-500/20 bg-rose-500/10 text-rose-600"
+              ? "border border-success/20 bg-success/10 text-success"
+              : "border border-danger/20 bg-danger/10 text-danger"
           }`}
         >
           {row.status}
@@ -132,7 +132,7 @@ export default function AdminUsersPage() {
       header: "Last Active",
       accessorKey: "lastLogin",
       sortable: true,
-      cell: (row) => <span className="text-slate-500 dark:text-slate-400">{row.lastLogin}</span>,
+      cell: (row) => <span className="text-foreground-subtle">{row.lastLogin}</span>,
     },
     {
       header: "Actions",
@@ -143,7 +143,7 @@ export default function AdminUsersPage() {
               triggerNotification(`Password reset link dispatched to ${row.email}`);
             }}
             title="Send Password Reset"
-            className="rounded-lg bg-slate-100 p-1.5 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="rounded-lg bg-surface-overlay p-1.5 text-foreground-muted hover:bg-border"
           >
             <KeyRound className="h-3.5 w-3.5" />
           </button>
@@ -154,8 +154,8 @@ export default function AdminUsersPage() {
             }}
             className={`rounded-xl px-3 py-1 text-xs font-semibold transition-colors ${
               row.status === "ACTIVE"
-                ? "bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-950/40"
-                : "bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-950/40"
+                ? "bg-danger/10 text-danger hover:bg-danger/20"
+                : "bg-success/10 text-success hover:bg-success/20"
             }`}
           >
             {row.status === "ACTIVE" ? "Suspend" : "Activate"}
@@ -168,16 +168,16 @@ export default function AdminUsersPage() {
   return (
     <div className="animate-in fade-in space-y-6">
       {notification && (
-        <div className="animate-in fade-in rounded-xl bg-indigo-600 p-3 text-center text-xs font-semibold text-white shadow-lg">
+        <div className="animate-in fade-in rounded-xl bg-accent p-3 text-center text-xs font-semibold text-accent-foreground shadow-lg">
           {notification}
         </div>
       )}
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           User Directory & Governance
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-foreground-subtle">
           Manage user roles, account active statuses, and credential reset triggers.
         </p>
       </div>
@@ -186,7 +186,7 @@ export default function AdminUsersPage() {
         data={users}
         columns={columns}
         searchPlaceholder="Search users by name or email..."
-        exportFilename="zalvy-user-directory"
+        exportFilename="shribhuti-user-directory"
       />
     </div>
   );

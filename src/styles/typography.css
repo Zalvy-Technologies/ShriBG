@@ -8,6 +8,15 @@
     "cv11" on,
     "ss01" on,
     "ss03" on;
+  /* Anchor targets (capability slugs, section ids) must clear the fixed header. */
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+}
+
+/* Smooth in-page navigation — opt-in only for users who allow motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html) {
+    scroll-behavior: smooth;
+  }
 }
 
 :root {
@@ -151,7 +160,11 @@ dt {
   content: "";
   width: 1.75rem;
   height: 1px;
-  background: linear-gradient(90deg, rgb(var(--token-accent) / 0.6), rgb(var(--token-foreground-subtle) / 0.6));
+  background: linear-gradient(
+    90deg,
+    rgb(var(--token-accent) / 0.6),
+    rgb(var(--token-foreground-subtle) / 0.6)
+  );
   display: inline-block;
 }
 

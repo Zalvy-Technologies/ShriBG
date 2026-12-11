@@ -1,5 +1,5 @@
 /**
- * ZALVY — AI Provider Abstraction Interface.
+ * Shribhuti — AI Provider Abstraction Interface.
  *
  * Provider-agnostic contract for LLM backends (Gemini, Ollama, OpenAI, Anthropic).
  * Allows dynamic runtime swapping of models and execution backends.

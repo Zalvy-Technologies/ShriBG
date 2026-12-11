@@ -1,10 +1,12 @@
 /**
- * ZALVY — CSRF Protection Utility.
+ * SHRIBHUTI GROUP — CSRF Protection Utility.
  *
  * Implements Double-Submit Cookie CSRF mitigation for state-mutating requests (POST, PUT, DELETE, PATCH).
  *
  * How it works:
- *  1. Server sets a cryptographically random token in an HttpOnly / SameSite=Strict cookie (`zalvy-csrf-token`).
+ *  1. Server sets a cryptographically random token in a SameSite=Strict cookie
+ *     (`shribhuti-csrf-token`) — JS-readable, because the double-submit echo
+ *     requires it (see `csrf-client.ts` for the client half).
  *  2. Safe requests (GET/HEAD/OPTIONS) pass through and ensure the cookie is present.
  *  3. Form submissions and API requests include the matching token in header `x-csrf-token` or payload `_csrf`.
  *  4. Middleware / API routes compare the cookie token against the request token.
@@ -12,7 +14,7 @@
  * @module lib/security/csrf
  */
 
-export const CSRF_COOKIE_NAME = "zalvy-csrf-token";
+export const CSRF_COOKIE_NAME = "shribhuti-csrf-token";
 export const CSRF_HEADER_NAME = "x-csrf-token";
 
 /**

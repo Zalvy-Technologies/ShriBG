@@ -1,16 +1,16 @@
 /**
- * ZALVY theme contract + helpers.
+ * SHRIBHUTI GROUP theme contract + helpers.
  *
  * The theme is persisted in localStorage and toggled at the document level via
  * a `data-theme` attribute consumed by tokens.css. The provider runs both
  * on the server (where defaults are computed) and on the client (where the
- * toggle is fully interactive). A pre-hydration inline script (in layout.tsx)
+ * toggle is fully interactive). A pre-hydration external script (theme-init.js)
  * applies the saved theme before paint to prevent FOUC.
  */
 export const THEMES = ["dark", "light", "high-contrast", "system"] as const;
 export type Theme = (typeof THEMES)[number];
 
-export const THEME_STORAGE_KEY = "zalvy-theme";
+export const THEME_STORAGE_KEY = "shribhuti-theme";
 
 /**
  * Resolve the user's effective theme — `system` becomes a concrete dark/light

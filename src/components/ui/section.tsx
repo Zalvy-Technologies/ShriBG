@@ -67,12 +67,16 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
             )}
           >
             {eyebrow ? (
-              <span className="t-eyebrow tracking-[0.18em] text-[0.6875rem]" data-eyebrow>
+              <span className="t-eyebrow text-[0.6875rem] tracking-[0.18em]" data-eyebrow>
                 {eyebrow}
               </span>
             ) : null}
-            {title ? <h2 className="t-h2 text-foreground is-balanced tracking-[-0.025em]">{title}</h2> : null}
-            {description ? <p className="t-body-lg t-muted max-w-[36rem] leading-relaxed">{description}</p> : null}
+            {title ? (
+              <h2 className="t-h2 text-foreground is-balanced tracking-[-0.025em]">{title}</h2>
+            ) : null}
+            {description ? (
+              <p className="t-body-lg t-muted max-w-[36rem] leading-relaxed">{description}</p>
+            ) : null}
           </header>
         ) : null}
         {children}

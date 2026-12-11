@@ -1,6 +1,12 @@
 ﻿"use client";
 
-import React, { type CSSProperties, type ElementType, type ReactNode, useEffect, useRef } from "react";
+import React, {
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from "react";
 
 export interface RevealProps {
   as?: ElementType;
@@ -52,7 +58,7 @@ export function Reveal({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.dataset.reveal = "in";
-            el.style.animationName = `zalvy-${animation}`;
+            el.style.animationName = `shribhuti-${animation}`;
             if (once) observer.unobserve(entry.target);
           } else if (!once) {
             el.dataset.reveal = "out";
@@ -73,10 +79,14 @@ export function Reveal({
     ["--reveal-delay" as string]: `${String(delay)}ms`,
   };
 
-  return React.createElement(Comp, {
-    ref,
-    id,
-    className,
-    style,
-  }, children);
+  return React.createElement(
+    Comp,
+    {
+      ref,
+      id,
+      className,
+      style,
+    },
+    children,
+  );
 }

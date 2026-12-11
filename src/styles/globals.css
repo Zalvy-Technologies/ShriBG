@@ -1,4 +1,11 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
+
+/* The site's theme contract is `data-theme` on <html> (dark | light |
+ * high-contrast, set by theme-init.js before paint and ThemeProvider after).
+ * Tailwind's default `dark:` variant tracks `prefers-color-scheme` instead,
+ * which made every `dark:` utility follow the OS while the site followed the
+ * toggle — two theme systems disagreeing on one page. Rebind it. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @import "./tokens.css";
 @import "./base.css";
@@ -6,7 +13,7 @@
 @import "./motion.css";
 
 /*
- * ZALVY — Global stylesheet entry.
+ * SHRIBHUTI GROUP — Global stylesheet entry.
  *
  * Import order is intentional:
  *  1. Tailwind v4 primitives (preflight + @theme generation).

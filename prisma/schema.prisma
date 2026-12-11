@@ -1,5 +1,5 @@
 // =============================================================================
-// Zalvy Platform - Enterprise Production Prisma Schema
+// SHRIBHUTI GROUP - Production Prisma Schema
 // File: prisma/schema.prisma
 // =============================================================================
 
@@ -501,4 +501,25 @@ model Lead {
   @@index([status])
   @@index([createdAt])
   @@map("leads")
+}
+
+// -----------------------------------------------------------------------------
+// ANALYTICS — first-party, cookieless measurement pipe (see src/lib/analytics.ts)
+// -----------------------------------------------------------------------------
+// Privacy contract: rows carry NO PII — no cookies, no IP addresses, no user
+// agents, no query strings (paths are sanitized before insert). The only
+// fields are event type, sanitized path, optional label/metric, and time.
+// This is what makes the endpoint exempt from a consent banner.
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String   @db.VarChar(30) // pageview | event | web_vital
+  path      String   @db.VarChar(300) // pathname only — query/hash stripped
+  name      String?  @db.VarChar(100) // event name (e.g. mid_cta_primary) or vital name (LCP)
+  value     Float? // vitals value only (CLS pre-scaled ×1000 by the reporter)
+  rating    String?  @db.VarChar(20) // vitals rating: good | needs-improvement | poor
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([type, createdAt])
+  @@index([path, createdAt])
+  @@map("analytics_events")
 }

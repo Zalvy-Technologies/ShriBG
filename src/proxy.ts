@@ -3,10 +3,7 @@ import { CSRF_COOKIE_NAME, generateCsrfToken, verifyCsrfToken } from "@/lib/secu
 import { checkRateLimitSync } from "@/lib/security/rate-limit";
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
-const RATE_LIMITED_PATHS = new Set([
-  "/api/",
-  "/api/v1/",
-]);
+const RATE_LIMITED_PATHS = new Set(["/api/", "/api/v1/"]);
 
 /**
  * Generates a cryptographically secure CSP nonce for the current request.
@@ -49,7 +46,13 @@ function buildCspHeader(nonce: string): string {
 export function proxy(request: NextRequest) {
   const cspNonce = generateCspNonce();
   const csp = buildCspHeader(cspNonce);
-  const cspReportOnly = `${csp}; report-uri /api/csp-report`;
+  // QA sweep (Phase 13): `upgrade-insecure-requests` is an enforcing-only
+  // directive — delivered in a report-only policy the browser logs an error on
+  // every page load. The report variant keeps the rest and adds report-uri.
+  const cspReportOnly = `${csp
+    .split("; ")
+    .filter((directive) => directive !== "upgrade-insecure-requests")
+    .join("; ")}; report-uri /api/csp-report`;
 
   // Forward the CSP as a REQUEST header. The App Router renderer extracts the
   // nonce from the incoming request's Content-Security-Policy header and
@@ -136,10 +139,16 @@ export function proxy(request: NextRequest) {
     const existingCsrf = request.cookies.get(CSRF_COOKIE_NAME)?.value;
     if (!existingCsrf) {
       const newToken = generateCsrfToken();
+      // Readable by design: the double-submit pattern requires same-origin JS
+      // to echo this token in the `x-csrf-token` header of every POST.
+      // `httpOnly: true` made that impossible — every browser-side POST
+      // (contact form, vitals, telemetry) was rejected with 403. A CSRF token
+      // is not a secret from same-origin script: XSS already implies full
+      // compromise. SameSite=Strict retains the cross-site defence.
       response.cookies.set(CSRF_COOKIE_NAME, newToken, {
         path: "/",
         sameSite: "strict",
-        httpOnly: true,
+        httpOnly: false,
         secure: process.env.NODE_ENV === "production",
       });
     }

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ZALVY — Web Vitals Reporter.
+ * SHRIBHUTI — Web Vitals Reporter.
  *
  * Lightweight client component that loads `web-vitals` dynamically and
  * reports Core Web Vitals (LCP, FID, CLS, INP, FCP, TTFB) to `/api/vitals`.

@@ -1,3 +1,6 @@
+> **Legacy document (ZALVY era, pre-rebrand).** Retained for history only; not current guidance.
+> Current canon: `docs/SHRIBHUTI_BRAND_BIBLE.md`, `docs/V10_PHASE1_WEBSITE_AUDIT.md`, and the `V10_PHASE*` records. Index: `docs/LEGACY_DOCUMENTATION.md`.
+
 # ZALVY — Spatial 3D Intelligence Background System
 
 ## 1. Visual Philosophy: "Spatial Intelligence"
@@ -5,6 +8,7 @@
 The ZALVY 3D Spatial Background transforms the digital surface into an intentional, computational environment that reflects **"Spatial Intelligence"**.
 
 Rather than decorative spectacle, spinning globes, or gaming effects, the system communicates:
+
 - **Intelligent infrastructure**: Connected nodes behaving as enterprise compute anchors.
 - **AI orchestration in motion**: Hairline pathways that actively route signals between components.
 - **Atmospheric depth**: Multi-layer spatial coordinates that ground the interface into ZALVY's obsidian design palette.
@@ -79,15 +83,16 @@ src/components/3d/
 
 ### Route Tiers
 
-| Route Group | Tier | Behavior |
-| --- | --- | --- |
-| `/`, `/solutions`, `/agents`, `/automation`, `/platform` | **Full 3D** | Full node hierarchy, signal pulses, spatial geometry, and camera parallax |
-| `/about`, `/projects`, `/services`, `/studio` | **Subtle 3D** | Reduced node count, signals muted, serene atmospheric spatial presence |
+| Route Group                                                                                       | Tier                | Behavior                                                                     |
+| ------------------------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------- |
+| `/`, `/solutions`, `/agents`, `/automation`, `/platform`                                          | **Full 3D**         | Full node hierarchy, signal pulses, spatial geometry, and camera parallax    |
+| `/about`, `/projects`, `/services`, `/studio`                                                     | **Subtle 3D**       | Reduced node count, signals muted, serene atmospheric spatial presence       |
 | `/pricing`, `/security`, `/careers`, `/contact`, `/blog`, `/legal`, `/login`, `/verify`, `/admin` | **Static Fallback** | Pure non-WebGL CSS/SVG atmospheric backdrop (zero WebGL memory/GPU overhead) |
 
 ### Section Transitions
 
 When scrolling on the homepage or navigating between sections, the active section triggers smooth transformations:
+
 - **`hero`**: Standard asymmetric composition, active signals, subtle breathing.
 - **`solutions`**: Structured geometry, tightened coordinate alignment.
 - **`agents`**: Clustered multi-agent routing relationships.
@@ -101,12 +106,12 @@ When scrolling on the homepage or navigating between sections, the active sectio
 
 `DeviceQuality.ts` evaluates client hardware before configuring the WebGL context:
 
-| Tier | Criteria | Max DPR | Max Nodes | Particles | Signals | Parallax |
-| --- | --- | --- | --- | --- | --- | --- |
-| **High** | Desktop, >=8 cores, >=8GB RAM | 1.75 | 42 | 30 | Enabled | Enabled |
-| **Medium** | Laptop / Mid-range, 4–7 cores | 1.50 | 28 | 18 | Enabled | Enabled |
-| **Low** | Mobile / Low-power, <4 cores | 1.25 | 18 | 10 | Disabled | Disabled |
-| **Fallback** | No WebGL / context lost / mobile battery-saver | N/A | 0 | 0 | Disabled | Disabled |
+| Tier         | Criteria                                       | Max DPR | Max Nodes | Particles | Signals  | Parallax |
+| ------------ | ---------------------------------------------- | ------- | --------- | --------- | -------- | -------- |
+| **High**     | Desktop, >=8 cores, >=8GB RAM                  | 1.75    | 42        | 30        | Enabled  | Enabled  |
+| **Medium**   | Laptop / Mid-range, 4–7 cores                  | 1.50    | 28        | 18        | Enabled  | Enabled  |
+| **Low**      | Mobile / Low-power, <4 cores                   | 1.25    | 18        | 10        | Disabled | Disabled |
+| **Fallback** | No WebGL / context lost / mobile battery-saver | N/A     | 0         | 0         | Disabled | Disabled |
 
 ---
 

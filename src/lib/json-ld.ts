@@ -1,6 +1,6 @@
 /**
- * ZALVY JSON-LD helpers — typed Schema.org generators emitted from page server
- * components via a single <script type="application/ld+json"> tag.
+ * SHRIBHUTI GROUP JSON-LD helpers — typed Schema.org generators emitted from
+ * page server components via a single <script type="application/ld+json"> tag.
  *
  * Why centralize:
  *  - Per-page Schema.org payloads are easy to drift (different `@context`s,
@@ -16,7 +16,7 @@ import { site } from "@/lib/site";
 
 type Graph = Record<string, unknown>;
 
-/** Juridical Organization node — describes ZALVY as a software vendor org. */
+/** Juridical Organization node — describes the group as an institution. */
 export function organizationSchema(): Graph {
   return {
     "@context": "https://schema.org",
@@ -29,11 +29,17 @@ export function organizationSchema(): Graph {
     description: site.description,
     foundingDate: String(site.founded),
     email: site.contact.email,
-    sameAs: [site.social.x, site.social.linkedin, site.social.github, site.social.youtube, site.social.instagram],
+    sameAs: [
+      site.social.x,
+      site.social.linkedin,
+      site.social.github,
+      site.social.youtube,
+      site.social.instagram,
+    ],
     contactPoint: [
       {
         "@type": "ContactPoint",
-        contactType: "enterprise sales",
+        contactType: "partnerships",
         email: site.contact.enterprise,
         telephone: site.contact.phone,
         areaServed: "Global",
@@ -41,8 +47,8 @@ export function organizationSchema(): Graph {
       },
       {
         "@type": "ContactPoint",
-        contactType: "careers",
-        email: site.contact.internships,
+        contactType: "talent development",
+        email: site.contact.education,
         areaServed: "Global",
         availableLanguage: ["English"],
       },
@@ -50,7 +56,7 @@ export function organizationSchema(): Graph {
   };
 }
 
-/** WebSite node with SearchAction — enables sitelinks search box eligibility. */
+/** WebSite node — publisher of record for every page on the domain. */
 export function websiteSchema(): Graph {
   return {
     "@context": "https://schema.org",
@@ -60,11 +66,6 @@ export function websiteSchema(): Graph {
     name: site.name,
     publisher: { "@id": `${site.url}#organization` },
     inLanguage: "en",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${site.url}/search?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -82,68 +83,31 @@ export function breadcrumbSchema(items: { name: string; path: string }[]): Graph
   };
 }
 
-export interface ProductSpec {
-  slug: string;
-  name: string;
-  description: string;
-  /** Lowest tier price in USD — emitted as schema:PriceSpecification (monthly). */
-  lowPriceUsd?: number;
-  /** High-tier reference price in USD — for "starts from / up to" style listings. */
-  highPriceUsd?: number;
-}
-
-/** SoftwareApplication node — one per ZALVY product surface. */
-export function productSchema(spec: ProductSpec): Graph {
-  const offers: Graph[] = [];
-  if (typeof spec.lowPriceUsd === "number") {
-    offers.push({
-      "@type": "Offer",
-      price: spec.lowPriceUsd.toFixed(2),
-      priceCurrency: "USD",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: spec.lowPriceUsd.toFixed(2),
-        priceCurrency: "USD",
-        billingDuration: "P1M",
-        billingIncrement: 1,
-      },
-      availability: "https://schema.org/InStock",
-      seller: { "@id": `${site.url}#organization` },
-      url: `${site.url}/platform/${spec.slug}`,
-    });
-  }
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": `${site.url}/platform/${spec.slug}#product`,
-    name: spec.name,
-    description: spec.description,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Cross-platform (web)",
-    url: `${site.url}/platform/${spec.slug}`,
-    publisher: { "@id": `${site.url}#organization` },
-    offers,
-  };
-}
-
-/** Service node — used for the studio + internship program (non-software surfaces). */
+/**
+ * Service node — one per capability on `/technology` (anchored identities
+ * via `path`), plus non-software surfaces.
+ */
 export function serviceSchema(spec: {
   slug: string;
   name: string;
   description: string;
   serviceType: string;
   areaServed?: string;
+  /** Canonical path — defaults to `/${slug}`. Pass `/technology#ai-systems`
+   *  so each capability resolves to its real, linkable address. */
+  path?: string;
 }): Graph {
+  const path = spec.path ?? `/${spec.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${site.url}/${spec.slug}#service`,
+    "@id": `${site.url}${path}#service`,
     name: spec.name,
     description: spec.description,
     serviceType: spec.serviceType,
     areaServed: spec.areaServed ?? "Global",
     provider: { "@id": `${site.url}#organization` },
-    url: `${site.url}/${spec.slug}`,
+    url: `${site.url}${path}`,
   };
 }
 
@@ -183,7 +147,7 @@ export function jobPostingSchema(job: {
           address: { "@type": "PostalAddress", addressLocality: job.location },
         },
     hiringOrganization: { "@id": `${site.url}#organization` },
-    identifier: { "@type": "PropertyValue", name: "ZALVY Careers", value: job.id },
+    identifier: { "@type": "PropertyValue", name: "Shribhuti Group Careers", value: job.id },
   };
 }
 
@@ -213,12 +177,24 @@ export function jobSchema(jobs: JobSchemaInput[]): Graph {
       datePosted: job.datePosted,
       validThrough: job.validThrough,
       employmentType: job.employmentType ?? "FULL_TIME",
-      hiringOrganization: { "@type": "Organization", name: job.hiringOrganization.name, sameAs: job.hiringOrganization.sameAs },
+      hiringOrganization: {
+        "@type": "Organization",
+        name: job.hiringOrganization.name,
+        sameAs: job.hiringOrganization.sameAs,
+      },
       jobLocation: {
         "@type": "Place",
-        address: { "@type": "PostalAddress", addressLocality: job.jobLocation.address.addressLocality, addressCountry: job.jobLocation.address.addressCountry ?? "US" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: job.jobLocation.address.addressLocality,
+          addressCountry: job.jobLocation.address.addressCountry ?? "US",
+        },
       },
-      identifier: { "@type": "PropertyValue", name: job.identifier.name, value: job.identifier.value },
+      identifier: {
+        "@type": "PropertyValue",
+        name: job.identifier.name,
+        value: job.identifier.value,
+      },
       ...(job.baseSalary
         ? {
             baseSalary: {
@@ -242,11 +218,12 @@ export interface BlogPostSchemaInput {
   description: string;
   url: string;
   datePublished: string;
-  author: { name: string };
+  /** Author node — Organization by default; pass `type: "Person"` for bylines. */
+  author: { name: string; type?: "Person" | "Organization" };
   image: string;
 }
 
-/** Blog @graph — emitted on the engineering blog listing page. */
+/** Blog @graph — emitted on the insights hub and each essay page. */
 export function blogSchema(posts: BlogPostSchemaInput[]): Graph {
   return {
     "@context": "https://schema.org",
@@ -257,7 +234,7 @@ export function blogSchema(posts: BlogPostSchemaInput[]): Graph {
       mainEntityOfPage: post.url,
       datePublished: post.datePublished,
       image: post.image,
-      author: { "@type": "Person", name: post.author.name },
+      author: { "@type": post.author.type ?? "Person", name: post.author.name },
       publisher: { "@id": `${site.url}#organization` },
     })),
   };

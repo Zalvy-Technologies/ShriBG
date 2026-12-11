@@ -1,5 +1,5 @@
 /**
- * ZALVY — Lead Domain Service Layer.
+ * SHRIBHUTI — Lead Domain Service Layer.
  *
  * Implements core domain logic, deduplication, caching, and repository interaction for inquiries.
  *

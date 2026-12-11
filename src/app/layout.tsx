@@ -1,15 +1,46 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Inter, Instrument_Serif } from "next/font/google";
 import { type ReactNode } from "react";
 
 import "@/styles/globals.css";
+import { cn } from "@/lib/cn";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { WebVitalsReporter } from "@/components/analytics/web-vitals";
 import { RoutePrefetch } from "@/components/analytics/route-prefetch";
-import { ChatWidget } from "@/components/ai/chat-widget";
 import { CspNonceInjector } from "@/components/ui/csp-nonce-injector";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { site } from "@/lib/site";
+
+/**
+ * Self-hosted type. Inter carries the entire interface; Instrument Serif Italic
+ * provides the single editorial accent used in display headlines. Both are
+ * subset + `display=swap` so text renders immediately with system fallback.
+ */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  preload: true,
+  fallback: [
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "SF Pro Text",
+    "Segoe UI",
+    "system-ui",
+    "sans-serif",
+  ],
+});
+
+const editorial = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+  preload: true,
+  fallback: ["Iowan Old Style", "Georgia", "Times New Roman", "serif"],
+});
 
 /**
  * Pre-hydration theme resolver — runs synchronously before paint to avoid FOUC.
@@ -25,30 +56,31 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
-  applicationName: site.name,
+  applicationName: site.legalName,
   authors: [{ name: site.legalName }],
   creator: site.legalName,
   publisher: site.legalName,
   keywords: [
-    "AI agents",
-    "enterprise automation",
-    "AI chatbots",
-    "developer tools",
-    "AI internship program",
-    "intelligent systems",
-    "LLM infrastructure",
-    "ZALVY",
+    "Shribhuti Group",
+    "business group",
+    "AI systems",
+    "enterprise software",
+    "workflow automation",
+    "talent development",
+    "technology ventures",
+    "India technology group",
   ],
-  alternates: {
-    canonical: "/",
-    types: { "application/rss+xml": `${site.url}/rss.xml` },
-  },
+  // G10 (Phase 11): no root-layout canonical. A canonical of "/" here made any
+  // future route that forgets `buildPageMetadata` self-canonicalize to the
+  // homepage — silent and high-impact. Every route now sets its own canonical
+  // (asserted by `src/__tests__/unit/seo.test.ts`); a route with no canonical
+  // is the safe failure — search engines fall back to the request URL.
   icons: {
     icon: [
-      { url: "/icons/zalvy-final.png", type: "image/png" },
       { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/apple-touch-icon.svg", type: "image/svg+xml" },
     ],
-    apple: { url: "/icons/zalvy-final.png", sizes: "180x180" },
+    apple: [{ url: "/icons/apple-touch-icon.svg", sizes: "any", type: "image/svg+xml" }],
   },
   openGraph: {
     type: "website",
@@ -56,9 +88,9 @@ export const metadata: Metadata = {
     url: site.url,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    siteName: site.name,
+    siteName: site.legalName,
     images: [
-      { url: site.ogImage, width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` },
+      { url: site.ogImage, width: 1200, height: 630, alt: `${site.legalName} — ${site.tagline}` },
     ],
   },
   twitter: {
@@ -75,7 +107,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  category: "technology",
+  category: "business",
 };
 
 export const dynamic = "force-dynamic";
@@ -83,8 +115,8 @@ export const dynamic = "force-dynamic";
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07090d" },
-    { media: "(prefers-color-scheme: light)", color: "#fcfbf8" },
+    { media: "(prefers-color-scheme: dark)", color: site.themeColor },
+    { media: "(prefers-color-scheme: light)", color: site.themeColorLight },
   ],
   width: "device-width",
   initialScale: 1,
@@ -94,17 +126,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={cn(inter.variable, editorial.variable)}
+    >
       <head>
         {/* Pre-hydration theme resolver — runs before paint to avoid FOUC. */}
         <Script src="/scripts/theme-init.js" strategy="beforeInteractive" />
 
         {/* CSP nonce meta tag — injected by middleware */}
         <meta name="csp-nonce" content="" />
-
-        {/* ─── Resource Hints: eliminate connection latency ─── */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       </head>
       <body>
         <a
@@ -114,9 +147,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <ThemeProvider defaultTheme="dark" enableSystem>
-        <ScrollProgress />
+          <ScrollProgress />
           {children}
-          <ChatWidget />
           <CspNonceInjector />
         </ThemeProvider>
         <WebVitalsReporter />

@@ -17,7 +17,8 @@ import { CSRF_COOKIE_NAME, CSRF_HEADER_NAME, verifyCsrfToken } from "@/lib/secur
 export const runtime = "nodejs";
 
 interface EmailRequestBody {
-  type: "offer-letter" | "project-assignment" | "completion" | "payment-reminder" | "payment-verified";
+  type:
+    "offer-letter" | "project-assignment" | "completion" | "payment-reminder" | "payment-verified";
   recipientEmail: string;
   recipientName?: string;
   data: Record<string, string>;
@@ -28,7 +29,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const userAgent = request.headers.get("user-agent") ?? "unknown";
 
   // Rate limiting: 10 emails per minute per IP
-  const rateLimit = await checkRateLimit(`admin:emails:${clientIp}`, { windowMs: 60 * 1000, maxRequests: 10 });
+  const rateLimit = await checkRateLimit(`admin:emails:${clientIp}`, {
+    windowMs: 60 * 1000,
+    maxRequests: 10,
+  });
   if (rateLimit.limited) {
     logAuditEvent({
       eventType: "RATE_LIMIT_EXCEEDED",
@@ -124,7 +128,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   switch (type) {
     case "offer-letter":
       html = offerLetterTemplate(templateData);
-      subject = `ZALVY Offer Letter: ${data.internshipTitle || "Internship Position"}`;
+      subject = `Shribhuti Offer Letter: ${data.internshipTitle || "Internship Position"}`;
       break;
     case "project-assignment":
       html = projectAssignmentTemplate(templateData);
@@ -132,7 +136,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       break;
     case "completion":
       html = completionEmailTemplate(templateData);
-      subject = `ZALVY Internship Completed: ${data.certificateNumber || "Certificate"}`;
+      subject = `Shribhuti Internship Completed: ${data.certificateNumber || "Certificate"}`;
       break;
     case "payment-reminder":
       html = paymentReminderTemplate(templateData);
@@ -156,7 +160,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     to: recipientEmail,
     subject,
     html,
-    replyTo: "careers@zalvy.com",
+    replyTo: "careers@shribhuti.com",
   });
 
   logAuditEvent({

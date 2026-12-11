@@ -1,9 +1,9 @@
-﻿import js from "@eslint/js";
+import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import next from "eslint-config-next";
 
 /**
- * ZALVY ESLint flat config — strict, zero warnings tolerated.
+ * SHRIBHUTI ESLint flat config — strict, zero warnings tolerated.
  * Run via `npm run lint` (—max-warnings=0 enforced in package.json).
  *
  * `eslint-config-next` v16 ships as a flat-config array itself, so we can

@@ -1,5 +1,5 @@
 /**
- * ZALVY — pre-hydration theme resolver.
+ * SHRIBHUTI — pre-hydration theme resolver.
  *
  * Runs synchronously before first paint to avoid a flash of the wrong theme
  * (FOUC). Reads the persisted theme (or the OS preference) and sets
@@ -12,7 +12,7 @@
  */
 (function () {
   try {
-    var key = "zalvy-theme";
+    var key = "shribhuti-theme";
     var stored = localStorage.getItem(key);
     var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
     var theme = stored || (prefersLight ? "light" : "dark");

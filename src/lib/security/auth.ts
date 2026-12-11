@@ -1,5 +1,5 @@
 /**
- * ZALVY — Authentication Readiness & Session Management.
+ * SHRIBHUTI — Authentication Readiness & Session Management.
  *
  * Provides session parsing, auth header parsing, and JWT token validation readiness.
  *
@@ -28,7 +28,7 @@ export function getAuthenticatedUser(
   if (!authHeader?.startsWith("Bearer ")) {
     return {
       id: "guest-anon",
-      email: "anonymous@zalvy.internal",
+      email: "anonymous@shribhuti.internal",
       role: "guest",
     };
   }
@@ -37,7 +37,7 @@ export function getAuthenticatedUser(
   if (!token) {
     return {
       id: "guest-anon",
-      email: "anonymous@zalvy.internal",
+      email: "anonymous@shribhuti.internal",
       role: "guest",
     };
   }
@@ -51,7 +51,7 @@ export function getAuthenticatedUser(
       if (parsed.sub && parsed.role) {
         return {
           id: parsed.sub,
-          email: parsed.email ?? "user@zalvy.internal",
+          email: parsed.email ?? "user@shribhuti.internal",
           role: parsed.role,
         };
       }
@@ -62,7 +62,7 @@ export function getAuthenticatedUser(
 
   return {
     id: "guest-anon",
-    email: "anonymous@zalvy.internal",
+    email: "anonymous@shribhuti.internal",
     role: "guest",
   };
 }

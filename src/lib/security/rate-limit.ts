@@ -1,5 +1,5 @@
 /**
- * ZALVY — Enterprise Rate Limiting.
+ * SHRIBHUTI — Enterprise Rate Limiting.
  *
  * Sliding-window rate limiter designed to defend API endpoints and forms
  * against Denial of Service (DoS), credential stuffing, and spam attacks.
@@ -226,7 +226,7 @@ const rateLimiterStore = createRateLimiterStore();
  */
 export async function checkRateLimit(
   identifier: string,
-  config: RateLimitConfig = {}
+  config: RateLimitConfig = {},
 ): Promise<RateLimitResult> {
   const windowMs = config.windowMs ?? 60 * 1000;
   const maxRequests = config.maxRequests ?? 10;
@@ -246,7 +246,7 @@ export async function checkRateLimit(
  */
 export function checkRateLimitSync(
   identifier: string,
-  config: RateLimitConfig = {}
+  config: RateLimitConfig = {},
 ): RateLimitResult {
   if (rateLimiterStore instanceof RedisRateLimiterStore) {
     throw new Error("Cannot use sync rate limiter with Redis backend. Use async checkRateLimit.");

@@ -27,7 +27,7 @@ export function CspNonceInjector() {
     }
 
     // Apply nonce to all inline scripts without nonce
-    document.querySelectorAll('script:not([nonce])').forEach((script) => {
+    document.querySelectorAll("script:not([nonce])").forEach((script) => {
       if (script.textContent && script.textContent.trim().length > 0) {
         script.setAttribute("nonce", nonce);
       }

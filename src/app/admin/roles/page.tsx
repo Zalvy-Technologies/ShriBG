@@ -105,16 +105,16 @@ export default function AdminRolesPage() {
   return (
     <div className="animate-in fade-in space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           RBAC Roles & Permissions Matrix
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-foreground-subtle">
           Configure granular access control permissions across system administrative domains.
         </p>
       </div>
 
       {savedMessage && (
-        <div className="animate-in fade-in flex items-center gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+        <div className="animate-in fade-in flex items-center gap-2 rounded-2xl border border-success/20 bg-success/10 p-4 text-xs font-semibold text-success">
           <Check className="h-4 w-4" />
           <span>{savedMessage}</span>
         </div>
@@ -129,32 +129,32 @@ export default function AdminRolesPage() {
             }}
             className={`cursor-pointer rounded-2xl border p-5 transition-all ${
               selectedRole.role === r.role
-                ? "border-indigo-500 bg-indigo-600/10 ring-2 ring-indigo-500/20"
-                : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900"
+                ? "border-iris bg-iris/10 ring-2 ring-iris/20"
+                : "border-border bg-surface hover:border-border-strong"
             }`}
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">{r.title}</h3>
-              <span className="rounded bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold text-indigo-500">
+              <h3 className="text-sm font-bold text-foreground">{r.title}</h3>
+              <span className="rounded bg-iris/10 px-2 py-0.5 text-[10px] font-bold text-iris">
                 {r.role}
               </span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-xs leading-relaxed text-foreground-subtle">
               {r.description}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <ShieldCheck className="h-4 w-4 text-indigo-500" />
+      <div className="space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-sm">
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <ShieldCheck className="h-4 w-4 text-iris" />
             <span>Permissions Grid for {selectedRole.title}</span>
           </h3>
           <button
             onClick={handleSaveMatrix}
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-500"
+            className="flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:brightness-105"
           >
             <Save className="h-4 w-4" />
             <span>Save Role Matrix</span>
@@ -163,7 +163,7 @@ export default function AdminRolesPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 font-semibold tracking-wider text-slate-500 uppercase dark:bg-slate-800/50">
+            <thead className="bg-surface-overlay font-semibold tracking-wider text-foreground-subtle uppercase">
               <tr>
                 <th className="p-3">Domain</th>
                 <th className="p-3 text-center">Read</th>
@@ -172,10 +172,10 @@ export default function AdminRolesPage() {
                 <th className="p-3 text-center">Approve / Issue</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-border">
               {Object.values(selectedRole.permissions).map((perm) => (
-                <tr key={perm.domain} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td className="p-3 font-semibold text-slate-900 dark:text-white">
+                <tr key={perm.domain} className="hover:bg-surface-overlay">
+                  <td className="p-3 font-semibold text-foreground">
                     {perm.domain}
                   </td>
                   {(["read", "write", "delete", "approve"] as const).map((key) => (
@@ -186,7 +186,7 @@ export default function AdminRolesPage() {
                         onChange={() => {
                           togglePermission(perm.domain, key);
                         }}
-                        className="cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-700"
+                        className="cursor-pointer rounded border-border-strong text-iris focus:ring-accent"
                       />
                     </td>
                   ))}

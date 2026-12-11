@@ -1,5 +1,5 @@
 /**
- * ZALVY — Lead Repository Pattern.
+ * SHRIBHUTI — Lead Repository Pattern.
  *
  * Abstract repository decouples persistence strategy (PostgreSQL/Prisma/Spanner/In-Memory)
  * from business logic.
@@ -72,9 +72,7 @@ export class PrismaLeadRepository implements ILeadRepository {
     return leads.map((lead) => this.toEntity(lead));
   }
 
-  async create(
-    leadData: Omit<LeadEntity, "id" | "createdAt" | "status">
-  ): Promise<LeadEntity> {
+  async create(leadData: Omit<LeadEntity, "id" | "createdAt" | "status">): Promise<LeadEntity> {
     const lead = await prisma.lead.create({
       data: {
         intent: leadData.intent,

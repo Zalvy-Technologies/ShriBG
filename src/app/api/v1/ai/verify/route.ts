@@ -14,31 +14,35 @@ async function handlePostVerify(request: NextRequest): Promise<NextResponse> {
   }
 
   const parsedRequest = verifyRequestSchema.safeParse(body);
-  if (!parsedRequest.success) return NextResponse.json({ error: "Field 'certificateHash' must be a SHA-256 hash." }, { status: 400 });
+  if (!parsedRequest.success)
+    return NextResponse.json(
+      { error: "Field 'certificateHash' must be a SHA-256 hash." },
+      { status: 400 },
+    );
   const certificateHash = parsedRequest.data.certificateHash;
   const result: CertificateVerificationAnalysis = {
     // A cryptographically well-formed hash is not proof of issuance. Until a
-    // ledger-backed record is found, fail closed rather than inventing data.
+    // matching record is found, fail closed rather than inventing data.
     isValid: false,
     certificateHash,
-    issuer: "Zalvy Credential Integrity Authority",
+    issuer: "Shribhuti Credential Integrity Authority",
     explanation:
-      "No matching certificate record was found in the configured verification ledger. The certificate is not verified.",
+      "No matching certificate record was found in the verification record store. The certificate is not verified.",
     securityChecks: [
       {
         checkName: "SHA-256 Digest Matching",
         passed: false,
-        detail: "No matching digest was found in the verification ledger.",
+        detail: "No matching digest was found in the verification record store.",
       },
       {
         checkName: "Issuer Cryptographic Seal",
         passed: false,
-        detail: "No issuer signature is available without a ledger record.",
+        detail: "No issuer signature is available without a matching record.",
       },
       {
         checkName: "Expiration & Revocation Status",
         passed: false,
-        detail: "No revocation status is available without a ledger record.",
+        detail: "No revocation status is available without a matching record.",
       },
     ],
   };

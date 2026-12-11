@@ -1,5 +1,5 @@
 /**
- * ZALVY — Knowledge Base & RAG Retrieval Engine.
+ * Shribhuti — Knowledge Base & RAG Retrieval Engine.
  *
  * Implements document chunking, TF-IDF keyword search, and RAG retrieval
  * designed for seamless integration with vector stores (Pinecone, pgvector).
@@ -24,31 +24,31 @@ export class InMemoryKnowledgeStore implements IKnowledgeStore {
   private seedDefaultKnowledge(): void {
     const docs = [
       {
-        id: "zalvy-overview",
-        title: "Zalvy Platform Overview & Vision",
+        id: "Shribhuti-overview",
+        title: "Shribhuti Platform Overview & Vision",
         source: "src/data/knowledge/platform-overview.md",
-        content: `Zalvy is an enterprise intelligent talent development and automation platform.
-We combine production AI agent deployment, hands-on internship programs, cryptographic certificate verification, and enterprise recruitment pipelines.
-Students on Zalvy build real-world AI microservices, earn SHA-256 verified credentials, and connect directly with hiring tech companies.`,
+        content: `Shribhuti Group is a technology-driven business group operating four divisions: Technologies, Education, Labs, and Ventures.
+We build production AI systems and enterprise automation, develop practical talent through project-based learning, issue verifiable credentials, and form new ventures from proven capability.
+Participants on Shribhuti build real-world AI microservices, earn verifiable completion credentials, and progress into industry roles with portfolios that prove their work.`,
       },
       {
-        id: "zalvy-internships",
-        title: "Zalvy AI Internship Program & Process",
-        source: "src/data/knowledge/internship-program.md",
-        content: `The Zalvy AI Internship Program is a selective 8-12 week practical engineering accelerator.
-Interns work in small squads building real production features like AI Chatbots, RAG Pipelines, Code Interpreters, and Automated Workflows.
-Key benefits include 1-on-1 mentorship, GitHub project portfolio verification, cryptographic completion certificates, and direct job placement assistance.`,
+        id: "Shribhuti-education",
+        title: "Shribhuti Education — Engineering Accelerator & Process",
+        source: "src/data/knowledge/engineering-accelerator.md",
+        content: `Shribhuti Education runs a selective 8-12 week practical engineering accelerator.
+Participants work in small squads building real production features such as AI chatbots, RAG pipelines, code interpreters, and automated workflows.
+Key benefits include 1-on-1 mentorship, a verified GitHub project portfolio, verifiable completion credentials, and career advancement support.`,
       },
       {
-        id: "zalvy-certificates",
-        title: "Zalvy Cryptographic Certificate Verification",
+        id: "SHRIBHUTI-Certificates",
+        title: "Shribhuti Certificate Verification",
         source: "src/data/knowledge/certificates-guide.md",
-        content: `All certificates issued by Zalvy are backed by SHA-256 cryptographic hashes and indexed in an immutable public ledger.
-Anyone (recruiters, employers, institutions) can verify a certificate by visiting /verify and entering the certificate hash or scanning the QR code.
-Key metrics verified: Student Name, Track Title, Completion Date, Issuer Seal, and Cryptographic Signature.`,
+        content: `Every credential carries a verification ID in the format SHR-2026-XXXX and a verification hash, both printed on the issued document and encoded in its QR code.
+Anyone (recruiters, employers, institutions) can verify a certificate by visiting /verify and entering the certificate ID or scanning the credential QR code.
+Key fields shown: Student Name, Track Title, Completion Date, Issuer, and Verification Hash. An ID with no matching record is reported as not verified.`,
       },
       {
-        id: "zalvy-resumes",
+        id: "Shribhuti-resumes",
         title: "ATS Optimization & Tech Resume Best Practices",
         source: "src/data/knowledge/resume-tips.md",
         content: `For maximum ATS pass rates:

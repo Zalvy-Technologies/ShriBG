@@ -1,5 +1,5 @@
 /**
- * ZALVY — Role-Based Access Control (RBAC) System.
+ * SHRIBHUTI — Role-Based Access Control (RBAC) System.
  *
  * Defines enterprise roles, granular permissions, and authorization matrix.
  *

@@ -26,14 +26,14 @@ async function handlePostChat(request: NextRequest): Promise<Response> {
   }
 
   const rawMessages: AIMessage[] = parsed.data.messages;
-  const agentId = parsed.data.agentId ?? "zalvy-assistant";
+  const agentId = parsed.data.agentId ?? "shribhuti-assistant";
   const provider = parsed.data.provider;
   const agent = defaultAgentRegistry.getAgent(agentId);
 
   const lastUserMsg = [...rawMessages].reverse().find((m) => m.role === "user")?.content ?? "";
 
   let contextSnippet = "";
-  if (agentId === "knowledge-base" || lastUserMsg.toLowerCase().includes("zalvy")) {
+  if (agentId === "knowledge-base" || lastUserMsg.toLowerCase().includes("shribhuti")) {
     const docs = await defaultKnowledgeStore.search(lastUserMsg, 2);
     if (docs.length > 0) {
       contextSnippet = docs.map((d) => `[${d.title}]: ${d.content}`).join("\n\n");

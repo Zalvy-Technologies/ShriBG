@@ -7,7 +7,7 @@ import { withApiHandler } from "@/server/middleware/api-handler";
 export const runtime = "nodejs";
 
 const leadSchema = z.object({
-  intent: z.enum(["enterprise", "internship"]),
+  intent: z.enum(["enterprise", "partnership", "education", "ventures", "media", "internship"]),
   name: z.string().min(2).max(200),
   email: z.email(),
   company: z.string().max(200).optional(),

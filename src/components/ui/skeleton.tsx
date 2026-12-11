@@ -20,7 +20,7 @@ export function Skeleton({ variant = "text", className, ...props }: SkeletonProp
       aria-label="Loading..."
       className={cn(
         "bg-surface-raised/80 border-border/40 relative overflow-hidden border",
-        "before:absolute before:inset-0 before:-translate-x-full before:animate-[zalvy-shimmer_2s_infinite]",
+        "before:absolute before:inset-0 before:-translate-x-full before:animate-[shribhuti-shimmer_2s_infinite]",
         "before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent",
         "motion-reduce:before:animate-none",
         variant === "text" && "h-4 w-full rounded-md",

@@ -1,5 +1,5 @@
 /**
- * ZALVY — Input Validation Module.
+ * SHRIBHUTI — Input Validation Module.
  *
  * Strict, type-safe validation schema primitives for user input, payloads,
  * form data, and API parameters.

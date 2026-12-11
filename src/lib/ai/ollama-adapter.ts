@@ -1,5 +1,5 @@
 /**
- * ZALVY — Ollama AI Provider Adapter.
+ * Shribhuti — Ollama AI Provider Adapter.
  *
  * Implements the `AIProvider` contract for local and hosted Ollama LLM instances.
  * Enables zero-cost local LLM execution, privacy-first processing, and multi-model deployment.

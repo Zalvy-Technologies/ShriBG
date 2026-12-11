@@ -1,5 +1,5 @@
 /**
- * ZALVY — Lead Data Transfer Objects (DTOs).
+ * SHRIBHUTI — Lead Data Transfer Objects (DTOs).
  *
  * Provides strongly-typed data contracts and validation for enterprise leads.
  *
@@ -14,7 +14,8 @@ import {
 } from "@/lib/security/validation";
 import { sanitizeText, sanitizeEmail } from "@/lib/security/sanitization";
 
-export type LeadIntent = "enterprise" | "internship";
+export type LeadIntent =
+  "enterprise" | "partnership" | "education" | "ventures" | "media" | "internship";
 
 export interface CreateLeadDtoInput {
   intent?: unknown;
@@ -45,7 +46,14 @@ export interface LeadResponseDto {
   status: string;
 }
 
-const ALLOWED_INTENTS: readonly LeadIntent[] = ["enterprise", "internship"];
+const ALLOWED_INTENTS: readonly LeadIntent[] = [
+  "enterprise",
+  "partnership",
+  "education",
+  "ventures",
+  "media",
+  "internship",
+];
 
 export class CreateLeadDto {
   readonly intent: LeadIntent;

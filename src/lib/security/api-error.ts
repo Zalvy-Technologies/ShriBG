@@ -1,5 +1,5 @@
 /**
- * ZALVY — Standardized API Error Handling.
+ * SHRIBHUTI — Standardized API Error Handling.
  *
  * Provides defensive error responses that sanitize internal error tracebacks
  * in production while returning RFC 7807 problem details in development.

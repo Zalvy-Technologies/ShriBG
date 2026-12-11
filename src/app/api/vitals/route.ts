@@ -1,17 +1,23 @@
 import { NextResponse } from "next/server";
 
+import { recordAnalyticsEvent } from "@/lib/analytics";
+
 /**
  * POST /api/vitals — Web Vitals telemetry endpoint.
  *
  * Receives Core Web Vitals metrics (CLS, FCP, FID, INP, LCP, TTFB) from the
- * client-side `sendVitalMetric()` reporter. In production, this would forward
- * metrics to an analytics pipeline (BigQuery, Datadog, etc.).
+ * client-side `sendVitalMetric()` reporter and persists them through the
+ * first-party measurement pipe (`analytics_events`, type `web_vital`) — the
+ * same store the pageview/event endpoint writes to, so CWV and conversion
+ * data are queryable together.
  *
  * Design decisions:
- *  - Accepts only POST with JSON body.
+ *  - Accepts only POST with JSON body (CSRF enforced by the proxy).
  *  - Returns 204 No Content on success (minimal response for fire-and-forget).
  *  - No auth required — telemetry is anonymous, server-side filtering by origin.
  *  - Validates metric shape to prevent abuse.
+ *  - Storage failures never fail the request — `recordAnalyticsEvent` logs a
+ *    structured fallback line instead.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -38,17 +44,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       ts: number;
     };
 
-    // In production, forward to analytics pipeline:
-    // await analyticsClient.track("web_vital", metric);
-
-    // For now, log in development only.
-    if (process.env.NODE_ENV === "development") {
-      const rating =
-        metric.rating === "good" ? "✅" : metric.rating === "needs-improvement" ? "⚠️" : "🔴";
-      console.info(
-        `[CWV] ${rating} ${metric.name}: ${String(metric.value)} (${metric.rating}) — ${metric.page}`,
-      );
-    }
+    await recordAnalyticsEvent({
+      type: "web_vital",
+      path: metric.page,
+      name: metric.name,
+      value: metric.value,
+      rating: metric.rating,
+    });
 
     return new NextResponse(null, { status: 204 });
   } catch {

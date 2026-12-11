@@ -1,5 +1,5 @@
 -- =============================================================================
--- Zalvy Platform - Enterprise Production Database Migration
+-- SHRIBHUTI GROUP - Production Database Migration
 -- Migration Script: 0001_initial_schema.sql
 -- Target DBMS: PostgreSQL 15+
 -- =============================================================================

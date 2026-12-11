@@ -29,18 +29,18 @@ const mockApplications: ApplicationRecord[] = [
     status: "INTERVIEWING",
     appliedDate: "2026-07-20",
     coverLetter: "I am passionate about neural architecture search and large language models...",
-    resumeUrl: "https://zalvy.io/resumes/sarah-j.pdf",
+    resumeUrl: "https://shribhuti.com/resumes/sarah-j.pdf",
   },
   {
     id: "APP-902",
     candidateName: "Marcus Vance",
     candidateEmail: "marcus.v@outlook.com",
     internshipTitle: "Full-Stack Developer Intern",
-    companyName: "Zalvy Cloud Labs",
+    companyName: "Shribhuti Cloud Labs",
     status: "ACCEPTED",
     appliedDate: "2026-07-18",
     coverLetter: "Ex-Next.js contributor with 3 years of React/TypeScript experience...",
-    resumeUrl: "https://zalvy.io/resumes/marcus-v.pdf",
+    resumeUrl: "https://shribhuti.com/resumes/marcus-v.pdf",
   },
   {
     id: "APP-903",
@@ -51,7 +51,7 @@ const mockApplications: ApplicationRecord[] = [
     status: "UNDER_REVIEW",
     appliedDate: "2026-07-22",
     coverLetter: "Strong background in Python, C++, and high-frequency order book analytics...",
-    resumeUrl: "https://zalvy.io/resumes/elena-r.pdf",
+    resumeUrl: "https://shribhuti.com/resumes/elena-r.pdf",
   },
   {
     id: "APP-904",
@@ -62,22 +62,25 @@ const mockApplications: ApplicationRecord[] = [
     status: "SHORTLISTED",
     appliedDate: "2026-07-21",
     coverLetter: "Focused on transformer optimization and GPU kernel acceleration...",
-    resumeUrl: "https://zalvy.io/resumes/david-c.pdf",
+    resumeUrl: "https://shribhuti.com/resumes/david-c.pdf",
   },
   {
     id: "APP-905",
     candidateName: "Aisha Patel",
     candidateEmail: "aisha.p@stanford.edu",
     internshipTitle: "Product Design & UI/UX Intern",
-    companyName: "Zalvy Studio",
+    companyName: "Shribhuti Technologies",
     status: "APPLIED",
     appliedDate: "2026-07-23",
     coverLetter: "Creating human-centric design systems and glassmorphic micro-interactions...",
-    resumeUrl: "https://zalvy.io/resumes/aisha-p.pdf",
+    resumeUrl: "https://shribhuti.com/resumes/aisha-p.pdf",
   },
 ];
 
-const statusVariants: Record<ApplicationRecord["status"], { variant: "accent" | "iris" | "success" | "warning" | "danger" | "neutral"; label: string }> = {
+const statusVariants: Record<
+  ApplicationRecord["status"],
+  { variant: "accent" | "iris" | "success" | "warning" | "danger" | "neutral"; label: string }
+> = {
   ACCEPTED: { variant: "success", label: "ACCEPTED" },
   INTERVIEWING: { variant: "iris", label: "INTERVIEWING" },
   SHORTLISTED: { variant: "accent", label: "SHORTLISTED" },
@@ -94,7 +97,7 @@ export default function AdminApplicationsPage() {
       header: "ID",
       accessorKey: "id",
       sortable: true,
-      cell: (row) => <span className="font-mono font-semibold t-subtle">{row.id}</span>,
+      cell: (row) => <span className="t-subtle font-mono font-semibold">{row.id}</span>,
     },
     {
       header: "Candidate",
@@ -102,7 +105,7 @@ export default function AdminApplicationsPage() {
       sortable: true,
       cell: (row) => (
         <div>
-          <span className="block font-semibold text-foreground">{row.candidateName}</span>
+          <span className="text-foreground block font-semibold">{row.candidateName}</span>
           <span className="text-caption t-subtle">{row.candidateEmail}</span>
         </div>
       ),
@@ -113,8 +116,8 @@ export default function AdminApplicationsPage() {
       sortable: true,
       cell: (row) => (
         <div>
-          <span className="block font-semibold text-foreground">{row.internshipTitle}</span>
-          <span className="text-caption font-medium text-accent">{row.companyName}</span>
+          <span className="text-foreground block font-semibold">{row.internshipTitle}</span>
+          <span className="text-caption text-accent font-medium">{row.companyName}</span>
         </div>
       ),
     },
@@ -124,7 +127,11 @@ export default function AdminApplicationsPage() {
       sortable: true,
       cell: (row) => {
         const { variant, label } = statusVariants[row.status];
-        return <Badge variant={variant} size="sm">{label}</Badge>;
+        return (
+          <Badge variant={variant} size="sm">
+            {label}
+          </Badge>
+        );
       },
     },
     {
@@ -156,8 +163,9 @@ export default function AdminApplicationsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="t-h2 text-foreground">Application Pipeline Management</h1>
-          <p className="mt-1 t-caption t-muted">
-            Review, filter, status update, and export candidate applications across all internship postings.
+          <p className="t-caption t-muted mt-1">
+            Review, filter, status update, and export candidate applications across all internship
+            postings.
           </p>
         </div>
       </div>
@@ -166,16 +174,18 @@ export default function AdminApplicationsPage() {
         data={mockApplications}
         columns={columns}
         searchPlaceholder="Search candidates, companies, or internship titles..."
-        exportFilename="zalvy-applications"
+        exportFilename="shribhuti-applications"
       />
 
       {selectedApp && (
-        <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-end bg-surface-overlay/80 backdrop-blur-sm">
-          <div className="flex h-full w-full max-w-xl flex-col justify-between space-y-6 overflow-y-auto border-l border-border bg-surface p-6">
+        <div className="animate-in fade-in bg-surface-overlay/80 fixed inset-0 z-50 flex items-center justify-end backdrop-blur-sm">
+          <div className="border-border bg-surface flex h-full w-full max-w-xl flex-col justify-between space-y-6 overflow-y-auto border-l p-6">
             <div className="space-y-6">
-              <div className="flex items-center justify-between border-b border-border pb-4">
+              <div className="border-border flex items-center justify-between border-b pb-4">
                 <div>
-                  <span className="font-mono text-caption font-bold t-subtle">{selectedApp.id}</span>
+                  <span className="text-caption t-subtle font-mono font-bold">
+                    {selectedApp.id}
+                  </span>
                   <h3 className="t-h5 text-foreground">{selectedApp.candidateName}</h3>
                   <p className="text-caption t-subtle">{selectedApp.candidateEmail}</p>
                 </div>
@@ -192,13 +202,17 @@ export default function AdminApplicationsPage() {
 
               <div className="space-y-4">
                 <div>
-                  <h4 className="text-caption font-semibold tracking-wider t-subtle uppercase">Applied Position</h4>
-                  <p className="mt-1 t-h5 text-foreground">{selectedApp.internshipTitle}</p>
-                  <p className="text-caption font-medium text-accent">{selectedApp.companyName}</p>
+                  <h4 className="text-caption t-subtle font-semibold tracking-wider uppercase">
+                    Applied Position
+                  </h4>
+                  <p className="t-h5 text-foreground mt-1">{selectedApp.internshipTitle}</p>
+                  <p className="text-caption text-accent font-medium">{selectedApp.companyName}</p>
                 </div>
 
                 <div>
-                  <h4 className="text-caption font-semibold tracking-wider t-subtle uppercase">Current Pipeline Status</h4>
+                  <h4 className="text-caption t-subtle font-semibold tracking-wider uppercase">
+                    Current Pipeline Status
+                  </h4>
                   <div className="mt-1.5">
                     {(() => {
                       const { variant, label } = statusVariants[selectedApp.status];
@@ -208,19 +222,23 @@ export default function AdminApplicationsPage() {
                 </div>
 
                 <div>
-                  <h4 className="text-caption font-semibold tracking-wider t-subtle uppercase">Cover Letter</h4>
-                  <p className="mt-1.5 t-body-sm t-muted leading-relaxed rounded-2xl border border-border bg-surface/50 p-4">
+                  <h4 className="text-caption t-subtle font-semibold tracking-wider uppercase">
+                    Cover Letter
+                  </h4>
+                  <p className="t-body-sm t-muted border-border bg-surface/50 mt-1.5 rounded-2xl border p-4 leading-relaxed">
                     {selectedApp.coverLetter}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-caption font-semibold tracking-wider t-subtle uppercase">Resume Document</h4>
+                  <h4 className="text-caption t-subtle font-semibold tracking-wider uppercase">
+                    Resume Document
+                  </h4>
                   <a
                     href={selectedApp.resumeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1.5 inline-flex items-center gap-2 rounded-xl border border-border bg-surface/50 px-4 py-2.5 text-caption font-semibold text-accent transition-all hover:bg-accent-subtle"
+                    className="border-border bg-surface/50 text-caption text-accent hover:bg-accent-subtle mt-1.5 inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 font-semibold transition-all"
                   >
                     <Icon icon={FileText} size="sm" />
                     <span>Open Verified Resume PDF</span>
@@ -230,7 +248,7 @@ export default function AdminApplicationsPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+            <div className="border-border flex items-center justify-between gap-3 border-t pt-4">
               <span className="text-caption t-subtle">Update Status:</span>
               <div className="flex items-center gap-2">
                 <Button

@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 
 /**
  * Health check endpoint for load balancer liveness/readiness probes.
- * 
+ *
  * GET /api/health       - Liveness probe (basic process health)
  * GET /api/health/ready - Readiness probe (dependencies: DB, cache, etc.)
  */
@@ -18,10 +18,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const correlationId = `health-${timestamp}-${randomPart}`;
 
   if (check === "readiness") {
-    const checks = await Promise.allSettled([
-      checkDatabase(),
-      checkCache(),
-    ]);
+    const checks = await Promise.allSettled([checkDatabase(), checkCache()]);
 
     const dbCheck = checks[0];
     const cacheCheck = checks[1];
@@ -44,7 +41,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
           "Cache-Control": "no-store, max-age=0",
           "X-Correlation-ID": correlationId,
         },
-      }
+      },
     );
   }
 
@@ -64,7 +61,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         "Cache-Control": "no-store, max-age=0",
         "X-Correlation-ID": correlationId,
       },
-    }
+    },
   );
 }
 

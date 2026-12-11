@@ -17,13 +17,13 @@ interface TrustBandProps {
  * `TrustBand` — a four-tile proof strip reused across platform inner pages and
  * the home/pricing/about surfaces where structural proof is needed.
  *
- * Defaults to the cross-pillar ZALVY trust points so callers who omit the items
+ * Defaults to the cross-pillar Shribhuti trust points so callers who omit the items
  * prop inherit the same canonical story.
  */
 export function TrustBand({
   eyebrow = "Operating posture",
   title = "Trust is structural, not promised.",
-  description = "The same controls ship in every ZALVY product surface. These are not a tier.",
+  description = "The same controls ship in every Shribhuti product surface. These are not a tier.",
   items = TRUST_POINTS,
 }: TrustBandProps): ReactNode {
   return (

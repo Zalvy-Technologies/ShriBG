@@ -67,10 +67,10 @@ export default function AdminProjectsPage() {
   return (
     <div className="animate-in fade-in space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Showcase Projects Moderation
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-foreground-subtle">
           Review student portfolio projects, feature highlight entries, and verify repository URLs.
         </p>
       </div>
@@ -79,34 +79,34 @@ export default function AdminProjectsPage() {
         {projects.map((prj) => (
           <div
             key={prj.id}
-            className={`flex flex-col justify-between space-y-4 rounded-2xl border bg-white p-5 shadow-sm transition-all dark:bg-slate-900 ${
+            className={`flex flex-col justify-between space-y-4 rounded-2xl border bg-surface p-5 shadow-sm transition-all bg-surface-raised ${
               prj.isFeatured
-                ? "border-amber-500/40 ring-1 ring-amber-500/20"
-                : "border-slate-200 dark:border-slate-800"
+                ? "border-warning/40 ring-1 ring-warning/20"
+                : "border-border"
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] text-slate-400">{prj.userName}</span>
+                <span className="font-mono text-[10px] text-foreground-subtle">{prj.userName}</span>
                 <button
                   onClick={() => {
                     toggleFeatured(prj.id);
                   }}
                   className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-bold transition-colors ${
                     prj.isFeatured
-                      ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                      : "border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-700 dark:bg-slate-800"
+                      ? "border-warning/30 bg-warning/10 text-warning"
+                      : "border-border bg-surface-overlay text-foreground-subtle"
                   }`}
                 >
                   <Star
-                    className={`h-3 w-3 ${prj.isFeatured ? "fill-amber-400 text-amber-400" : ""}`}
+                    className={`h-3 w-3 ${prj.isFeatured ? "fill-warning text-warning" : ""}`}
                   />
                   <span>{prj.isFeatured ? "Featured" : "Standard"}</span>
                 </button>
               </div>
 
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">{prj.title}</h3>
-              <p className="line-clamp-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              <h3 className="text-base font-bold text-foreground">{prj.title}</h3>
+              <p className="line-clamp-3 text-xs leading-relaxed text-foreground-subtle">
                 {prj.description}
               </p>
 
@@ -114,7 +114,7 @@ export default function AdminProjectsPage() {
                 {prj.techStack.map((tech, i) => (
                   <span
                     key={i}
-                    className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                    className="rounded-md bg-surface-overlay px-2 py-0.5 text-[10px] font-semibold text-foreground-muted"
                   >
                     {tech}
                   </span>
@@ -122,14 +122,14 @@ export default function AdminProjectsPage() {
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+            <div className="space-y-3 border-t border-border pt-3">
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
                   <a
                     href={prj.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1 text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    className="flex items-center gap-1 text-foreground-subtle hover:text-foreground"
                   >
                     <Code2 className="h-4 w-4" />
                     <span>Repo</span>
@@ -138,7 +138,7 @@ export default function AdminProjectsPage() {
                     href={prj.demoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1 text-slate-400 hover:text-indigo-500"
+                    className="flex items-center gap-1 text-foreground-subtle hover:text-iris"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Demo</span>
@@ -147,10 +147,10 @@ export default function AdminProjectsPage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     prj.status === "APPROVED"
-                      ? "bg-emerald-500/10 text-emerald-500"
+                      ? "bg-success/10 text-success"
                       : prj.status === "PENDING"
-                        ? "bg-amber-500/10 text-amber-500"
-                        : "bg-rose-500/10 text-rose-500"
+                        ? "bg-warning/10 text-warning"
+                        : "bg-danger/10 text-danger"
                   }`}
                 >
                   {prj.status}
@@ -162,7 +162,7 @@ export default function AdminProjectsPage() {
                   onClick={() => {
                     updateStatus(prj.id, "APPROVED");
                   }}
-                  className="flex-1 rounded-xl bg-emerald-600 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500"
+                  className="flex-1 rounded-xl bg-success py-1.5 text-xs font-semibold text-foreground transition-colors hover:brightness-105"
                 >
                   Approve
                 </button>
@@ -170,7 +170,7 @@ export default function AdminProjectsPage() {
                   onClick={() => {
                     updateStatus(prj.id, "FLAGGED");
                   }}
-                  className="flex-1 rounded-xl bg-slate-100 py-1.5 text-xs font-semibold text-rose-500 transition-colors hover:bg-rose-500/10 dark:bg-slate-800"
+                  className="flex-1 rounded-xl bg-surface-overlay py-1.5 text-xs font-semibold text-danger transition-colors hover:bg-danger/10"
                 >
                   Flag
                 </button>

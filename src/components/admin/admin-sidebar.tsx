@@ -44,6 +44,7 @@ const navGroups: NavGroup[] = [
     groupName: "Core Overview",
     items: [
       { title: "Analytics", href: "/admin", icon: BarChart3 },
+      { title: "Site Analytics", href: "/admin/analytics", icon: BarChart3 },
       {
         title: "AI Copilot & Agents",
         href: "/admin/ai",
@@ -108,11 +109,11 @@ export function AdminSidebar() {
     <aside
       aria-label="Admin navigation"
       className={cn(
-        "relative z-30 flex flex-col border-r border-border bg-surface transition-all duration-300 ease-standard",
+        "border-border bg-surface ease-standard relative z-30 flex flex-col border-r transition-all duration-300",
         collapsed ? "w-20" : "w-64",
       )}
     >
-      <div className="flex h-16 items-center justify-between border-b border-border px-4">
+      <div className="border-border flex h-16 items-center justify-between border-b px-4">
         <Link href="/admin" className="flex items-center gap-3 overflow-hidden">
           <div className="from-accent/40 via-accent/20 text-accent-foreground bg-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr shadow-lg">
             <ShieldAlert className="h-5 w-5" />
@@ -120,8 +121,8 @@ export function AdminSidebar() {
           {!collapsed && (
             <div className="flex flex-col">
               <span className="text-foreground flex items-center gap-1.5 text-base font-bold tracking-tight">
-                ZALVY{" "}
-                <span className="bg-accent/10 text-accent rounded border border-accent/20 px-1.5 py-0.5 text-xs font-semibold">
+                SHRIBHUTI{" "}
+                <span className="bg-accent/10 text-accent border-accent/20 rounded border px-1.5 py-0.5 text-xs font-semibold">
                   ADMIN
                 </span>
               </span>
@@ -130,20 +131,21 @@ export function AdminSidebar() {
           )}
         </Link>
         <button
-          onClick={() => { setCollapsed(!collapsed); }}
-          className="text-muted hover:text-foreground hover:bg-surface-overlay rounded-lg p-1.5 transition-colors"
+          onClick={() => {
+            setCollapsed(!collapsed);
+          }}
+          className="text-foreground-muted hover:text-foreground hover:bg-surface-overlay rounded-lg p-1.5 transition-colors"
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {collapsed ? (
-            <ChevronRight className="h-4 w-4" />
-          ) : (
-            <ChevronLeft className="h-4 w-4" />
-          )}
+          {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
         </button>
       </div>
 
-      <nav aria-label="Admin sections" className="custom-scrollbar flex-1 space-y-6 overflow-y-auto p-3">
+      <nav
+        aria-label="Admin sections"
+        className="custom-scrollbar flex-1 space-y-6 overflow-y-auto p-3"
+      >
         {navGroups.map((group, idx) => (
           <div key={idx} className="space-y-1">
             {!collapsed && (
@@ -151,7 +153,7 @@ export function AdminSidebar() {
                 {group.groupName}
               </p>
             )}
-            <ul className="space-y-1 list-none p-0">
+            <ul className="list-none space-y-1 p-0">
               {group.items.map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -163,7 +165,7 @@ export function AdminSidebar() {
                       href={item.href}
                       title={collapsed ? item.title : undefined}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-all duration-quick",
+                        "duration-quick flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-all",
                         isActive
                           ? "bg-accent text-on-accent shadow-glow"
                           : "text-foreground-muted hover:bg-surface-overlay hover:text-foreground",
@@ -182,7 +184,11 @@ export function AdminSidebar() {
                         <span
                           className={cn(
                             "rounded-full border px-2 py-0.5 text-[10px] font-semibold",
-                            item.badgeColor ?? "",
+                            // On the active row the badge sits on a solid accent
+                            // fill, so tint/text must invert or the label vanishes.
+                            isActive
+                              ? "border-on-accent/25 bg-on-accent/15 text-on-accent"
+                              : (item.badgeColor ?? ""),
                           )}
                         >
                           {item.badge}
@@ -198,7 +204,7 @@ export function AdminSidebar() {
       </nav>
 
       {!collapsed && (
-        <div className="from-accent/20 via-surface to-surface border-accent/20 m-3 rounded-2xl border bg-gradient-to-br p-3 text-white">
+        <div className="from-accent/20 via-surface to-surface border-accent/20 m-3 rounded-2xl border bg-gradient-to-br p-3 text-foreground">
           <div className="text-accent mb-1 flex items-center gap-2 text-xs font-semibold">
             <Sparkles className="h-3.5 w-3.5" />
             <span className="text-foreground">v2.4 Enterprise</span>

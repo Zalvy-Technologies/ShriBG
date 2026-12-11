@@ -14,7 +14,7 @@ export default function CustomErrorPage({
 }) {
   useEffect(() => {
     // Log exception to enterprise monitoring service in production
-    console.error("[zalvy:error_boundary]", error);
+    console.error("[shribhuti:error_boundary]", error);
   }, [error]);
 
   return (

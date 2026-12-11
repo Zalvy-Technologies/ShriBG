@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Settings, Shield, AlertTriangle, Save, CheckCircle2 } from "lucide-react";
 
 export default function AdminSettingsPage() {
-  const [platformName, setPlatformName] = useState("Zalvy Platform");
-  const [supportEmail, setSupportEmail] = useState("support@zalvy.io");
+  const [platformName, setPlatformName] = useState("Shribhuti Platform");
+  const [supportEmail, setSupportEmail] = useState("support@shribhuti.com");
   const [rateLimit, setRateLimit] = useState(100);
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [savedBanner, setSavedBanner] = useState(false);
@@ -21,16 +21,16 @@ export default function AdminSettingsPage() {
   return (
     <div className="animate-in fade-in max-w-4xl space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Platform Global Settings
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-foreground-subtle">
           Configure general metadata, rate limiting, security parameters, and maintenance modes.
         </p>
       </div>
 
       {savedBanner && (
-        <div className="animate-in fade-in flex items-center gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+        <div className="animate-in fade-in flex items-center gap-2 rounded-2xl border border-success/20 bg-success/10 p-4 text-xs font-semibold text-success">
           <CheckCircle2 className="h-4 w-4" />
           <span>Global platform configuration updated successfully!</span>
         </div>
@@ -38,51 +38,51 @@ export default function AdminSettingsPage() {
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* General Settings Card */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <Settings className="h-4 w-4 text-indigo-500" />
+        <div className="space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-sm">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <Settings className="h-4 w-4 text-iris" />
             <span>General Platform Parameters</span>
           </h3>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-slate-500">Platform Brand Name</label>
+              <label className="text-xs font-semibold text-foreground-subtle">Platform Brand Name</label>
               <input
                 type="text"
                 value={platformName}
                 onChange={(e) => {
                   setPlatformName(e.target.value);
                 }}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:outline-none dark:border-slate-700/60 dark:bg-slate-800/60 dark:text-white"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-overlay px-3.5 py-2 text-xs text-foreground focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-500">Official Support Email</label>
+              <label className="text-xs font-semibold text-foreground-subtle">Official Support Email</label>
               <input
                 type="email"
                 value={supportEmail}
                 onChange={(e) => {
                   setSupportEmail(e.target.value);
                 }}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:outline-none dark:border-slate-700/60 dark:bg-slate-800/60 dark:text-white"
+                className="mt-1 w-full rounded-xl border border-border bg-surface-overlay px-3.5 py-2 text-xs text-foreground focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Security & Rate Limiting Card */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-            <Shield className="h-4 w-4 text-indigo-500" />
+        <div className="space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-sm">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <Shield className="h-4 w-4 text-iris" />
             <span>Security & API Threshold Controls</span>
           </h3>
 
           <div className="space-y-3">
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-500">
+              <div className="flex justify-between text-xs font-semibold text-foreground-subtle">
                 <span>Global API Rate Limit (Requests per minute per IP)</span>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                <span className="font-bold text-iris">
                   {rateLimit} req/min
                 </span>
               </div>
@@ -95,21 +95,21 @@ export default function AdminSettingsPage() {
                 onChange={(e) => {
                   setRateLimit(Number(e.target.value));
                 }}
-                className="mt-2 w-full cursor-pointer accent-indigo-600"
+                className="accent-accent mt-2 w-full cursor-pointer"
               />
             </div>
           </div>
         </div>
 
         {/* Maintenance Mode Card */}
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <AlertTriangle className="h-4 w-4 text-amber-500" />
+              <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+                <AlertTriangle className="h-4 w-4 text-warning" />
                 <span>Scheduled Maintenance Mode</span>
               </h3>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-foreground-subtle">
                 When active, non-admin users will see a maintenance notice page.
               </p>
             </div>
@@ -120,11 +120,11 @@ export default function AdminSettingsPage() {
                 setMaintenanceMode(!maintenanceMode);
               }}
               className={`relative h-6 w-12 rounded-full p-0.5 transition-colors ${
-                maintenanceMode ? "bg-amber-500" : "bg-slate-200 dark:bg-slate-700"
+                maintenanceMode ? "bg-warning" : "bg-border"
               }`}
             >
               <div
-                className={`h-5 w-5 rounded-full bg-white transition-transform ${
+                className={`h-5 w-5 rounded-full bg-surface transition-transform ${
                   maintenanceMode ? "translate-x-6" : "translate-x-0"
                 }`}
               />
@@ -135,7 +135,7 @@ export default function AdminSettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-500"
+            className="flex items-center gap-2 rounded-xl bg-accent px-6 py-2.5 text-xs font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:brightness-105"
           >
             <Save className="h-4 w-4" />
             <span>Save Platform Settings</span>

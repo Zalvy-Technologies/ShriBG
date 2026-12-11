@@ -14,7 +14,14 @@ import { CSRF_COOKIE_NAME, CSRF_HEADER_NAME, verifyCsrfToken } from "@/lib/secur
 
 export const runtime = "nodejs";
 
-const ALLOWED_INTENTS = ["enterprise", "internship"] as const;
+const ALLOWED_INTENTS = [
+  "enterprise",
+  "partnership",
+  "education",
+  "ventures",
+  "media",
+  "internship",
+] as const;
 
 function stringFormValue(body: FormData, key: string): string | null {
   const entry = body.get(key);
@@ -29,7 +36,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const userAgent = request.headers.get("user-agent") ?? "unknown";
 
   // 1. Rate Limiting Check (5 requests / 60 seconds)
-  const rateLimit = await checkRateLimit(`leads:${clientIp}`, { windowMs: 60 * 1000, maxRequests: 5 });
+  const rateLimit = await checkRateLimit(`leads:${clientIp}`, {
+    windowMs: 60 * 1000,
+    maxRequests: 5,
+  });
 
   if (rateLimit.limited) {
     logAuditEvent({

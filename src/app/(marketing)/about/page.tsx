@@ -1,143 +1,222 @@
 import type { Metadata } from "next";
-import { ArrowRight, Cpu, Eye, GraduationCap, Scale, Target, Users } from "lucide-react";
 
 import { buildPageMetadata } from "@/lib/page-metadata";
-import { graphSchema, organizationSchema, websiteSchema } from "@/lib/json-ld";
+import { faqSchema, graphSchema, organizationSchema, websiteSchema } from "@/lib/json-ld";
+import { site } from "@/lib/site";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Breadcrumb, CtaCard, PageHero, StatRow } from "@/components/layout/page-primitives";
-import { TrustBand } from "@/components/layout/trust-band";
+import { Breadcrumb, CtaCard, PageHero } from "@/components/layout/page-primitives";
 import { Section } from "@/components/ui/section";
-import { Reveal } from "@/components/ui/reveal";
-import { Icon } from "@/components/ui/icon";
 import { Container } from "@/components/ui/container";
+import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
+import { Icon } from "@/components/ui/icon";
+import { FAQBlock } from "@/components/sections/faq-block";
+import { ABOUT_FAQ } from "@/data/faq";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About ZALVY — Building Intelligent Systems, Empowering Future Talent",
+  title: "Who We Are",
   description:
-    "ZALVY engineers autonomous AI agent swarms, resilient business automation pipelines, and empowers top future engineering talent through rigorous 1:1 apprenticeship.",
+    "Shribhuti Group is a technology-driven business group founded in 2024 — building intelligent technology, developing practical talent, and creating scalable ventures.",
   path: "/about",
 });
 
 const aboutJsonLd = graphSchema([organizationSchema(), websiteSchema()]);
 
-const ABOUT_METRICS = [
-  { value: "2024", label: "Founded", caption: "Autonomous AI & Automation." },
-  { value: "99.8%", label: "Deterministic Accuracy", caption: "Policy-gated DAG execution." },
-  { value: "48+", label: "Enterprise Connectors", caption: "Across ERPs, CRMs & Lakehouses." },
-  { value: "12 / Cohort", label: "Apprenticeship Seats", caption: "1:1 Staff Engineering Mentorship." },
+/** The visible FAQ below and its schema are fed by one array (G10, Phase 11). */
+const aboutFaqJsonLd = faqSchema(ABOUT_FAQ);
+
+const PHILOSOPHY = [
+  {
+    word: "Technology.",
+    body: "Intelligent systems engineered for production, not for the demo — AI, automation, software, and integration held to one engineering standard across every division.",
+  },
+  {
+    word: "Talent.",
+    body: "Capability grown deliberately. Practical, project-based development that produces engineers and professionals the industry is ready to rely on from day one.",
+  },
+  {
+    word: "Transformation.",
+    body: "What the group learns, it compounds. Proven capability becomes new ventures — companies designed to scale the work beyond the walls that created it.",
+  },
 ];
 
+/**
+ * WHO WE ARE — the group's self-definition.
+ *
+ * Mission and vision are stated as institutions state them: short, declarative,
+ * and specific about what is being built. The spine statement (Technology.
+ * Talent. Transformation.) anchors the philosophy section; the founder appears
+ * once, as the author of the horizon.
+ */
 export default function AboutPage() {
   return (
     <>
       <JsonLd id="jsonld-about" data={aboutJsonLd} />
+      <JsonLd id="jsonld-about-faq" data={aboutFaqJsonLd} />
       <Container>
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: "About", href: "/about", current: true },
+            { label: "Who We Are", href: "/about", current: true },
           ]}
         />
       </Container>
 
       <PageHero
-        eyebrow="Company Philosophy"
-        title="Building Intelligent Systems. Empowering Future Talent."
-        description="ZALVY was founded on a singular conviction: autonomous AI and business automation must be engineered with deterministic rigor, zero hallucination drift, and observable safety gates. Alongside building production systems, we cultivate world-class engineering talent through intensive, hands-on apprenticeship."
+        eyebrow="Who We Are"
+        title={
+          <>
+            Technology. Talent.{" "}
+            <em className="font-serif text-[1.06em] font-normal italic">Transformation.</em>
+          </>
+        }
+        description="Shribhuti Group is a technology-driven business group — four divisions held to one engineering standard: intelligent systems, practical talent, and ventures designed to scale. We operate with the discipline of an institution and the pace of a product company."
+        metrics={[
+          { label: "Founded", value: String(site.founded) },
+          { label: "Divisions", value: "04" },
+          { label: "Standard", value: "One group" },
+          { label: "Origin", value: "India" },
+        ]}
       />
 
-      <Section id="mission" rhythm="default">
-        <h2 className="t-h2 text-foreground is-balanced mb-8">Two missions, one unified discipline.</h2>
+      {/* ─── Mission & Vision ─── */}
+      <Section id="mission" eyebrow="Mission & Vision" rhythm="default">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Reveal delay={0} animation="blur-in" className="rounded-2xl">
-            <div className="bg-surface-raised border-border flex h-full flex-col gap-4 rounded-2xl border p-6 md:p-8">
-              <span className="bg-accent-subtle ring-accent/15 text-accent inline-flex size-12 items-center justify-center rounded-xl ring-1 ring-inset">
-                <Icon icon={Cpu} aria-hidden />
-              </span>
-              <h3 className="t-h3 text-foreground">Build Intelligent Systems</h3>
+          <Reveal animation="rise">
+            <div className="border-border bg-surface-raised/60 relative flex h-full flex-col gap-5 rounded-2xl border p-7 md:p-9">
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
+              />
+              <p className="t-overline text-foreground-muted">Mission</p>
+              <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
+                Build intelligence and capability that move real industries forward.
+              </h2>
               <p className="t-body t-muted leading-relaxed">
-                ZALVY engineers autonomous multi-agent networks, business automation state machines, and private LLM knowledge planes. Every system is built around real workflows, equipped with granular OpenTelemetry cost lines, sub-second latency targets, and air-gapped security guardrails.
+                We engineer technology that enterprises depend on, develop people who can run it,
+                and turn both into ventures with global ambition — measured by what works in
+                production, not by what looks good in a deck.
               </p>
             </div>
           </Reveal>
-          <Reveal delay={80} animation="blur-in" className="rounded-2xl">
-            <div className="bg-surface-raised border-border flex h-full flex-col gap-4 rounded-2xl border p-6 md:p-8">
-              <span className="bg-accent-subtle ring-accent/15 text-accent inline-flex size-12 items-center justify-center rounded-xl ring-1 ring-inset">
-                <Icon icon={GraduationCap} aria-hidden />
-              </span>
-              <h3 className="t-h3 text-foreground">Empower Future Talent</h3>
+
+          <Reveal delay={90} animation="rise">
+            <div className="border-border bg-surface-raised/60 relative flex h-full flex-col gap-5 rounded-2xl border p-7 md:p-9">
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
+              />
+              <p className="t-overline text-foreground-muted">Vision</p>
+              <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
+                A business group from India, built to global standard.
+              </h2>
               <p className="t-body t-muted leading-relaxed">
-                4/6/8/12-week tracks. Twelve engineers per cohort. Direct 1:1 mentorship from senior staff. Apprentices build and ship real code to production repositories — evaluated via verifiable GitHub pull requests, architecture design documents, and cryptographically signed credentials.
+                Shribhuti is being built for the long horizon — a group where each division
+                compounds the strength of the others, and where the ventures of tomorrow inherit the
+                systems and talent of today.
               </p>
             </div>
           </Reveal>
         </div>
       </Section>
 
-      <Section id="values" surface="veil" rhythm="default">
-        <h2 className="t-h2 text-foreground is-balanced mb-8">The engineering principles we live by.</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "Observability First",
-              body: "Every neural step is logged and costed. We don't ask 'is it working' — we require cryptographic trace evidence.",
-              icon: Eye,
-            },
-            {
-              title: "Deterministic Execution",
-              body: "AI agents must never gamble on unverified outputs. Multi-agent consensus and sandbox execution ensure 99.8% precision.",
-              icon: Scale,
-            },
-            {
-              title: "Zero Compromise on Craft",
-              body: "From system architecture to micro-animations, every line of code reflects uncompromising craftsmanship and restraint.",
-              icon: Users,
-            },
-            {
-              title: "Production Over Slides",
-              body: "A demo is not a delivery. Software is complete only when operating reliably in live enterprise environments.",
-              icon: Target,
-            },
-          ].map((value, i) => (
-            <Reveal
-              key={value.title}
-              as="div"
-              delay={i * 60}
-              animation="blur-in"
-              className="rounded-2xl"
-            >
-              <div className="bg-surface-raised border-border hover:border-border-strong flex h-full flex-col gap-3 rounded-2xl border p-6 transition-colors duration-300">
-                <span className="bg-accent-subtle ring-accent/15 text-accent inline-flex size-10 items-center justify-center rounded-xl ring-1 ring-inset">
-                  <Icon icon={value.icon} aria-hidden />
-                </span>
-                <h3 className="t-h4 text-foreground">{value.title}</h3>
-                <p className="t-body-sm t-muted leading-snug">{value.body}</p>
+      {/* ─── Philosophy ─── */}
+      <Section
+        id="philosophy"
+        eyebrow="Philosophy"
+        title="Three words govern everything the group does."
+        description="Every division, every build, and every hire answers to the same spine. If it does not serve technology, talent, or transformation — it does not ship."
+        rhythm="default"
+        surface="veil"
+      >
+        <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">
+          {PHILOSOPHY.map((item, i) => (
+            <Reveal key={item.word} delay={i * 90} animation="rise">
+              <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
+                <h3 className="text-foreground font-serif text-[1.5rem] font-normal tracking-[-0.01em] italic">
+                  {item.word}
+                </h3>
+                <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      <StatRow stats={ABOUT_METRICS} surface="veil" />
+      {/* ─── Founder ─── */}
+      <Section id="founder" eyebrow="Founder" rhythm="default">
+        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+          <div className="col-span-12 lg:col-span-7">
+            <Reveal as="h2" animation="rise" className="t-h2 text-foreground is-balanced">
+              Founded on a single conviction: capability compounds.
+            </Reveal>
+            <Reveal delay={90} animation="rise">
+              <div className="t-body-lg t-muted mt-7 flex max-w-[38rem] flex-col gap-5 leading-[1.65]">
+                <p>
+                  {site.legalName} was founded by {site.founder} to prove a simple idea — that a
+                  technology company, a talent platform, and a venture builder are stronger together
+                  than apart. The technology informs the curriculum. The curriculum produces the
+                  engineers. The engineers build the next company.
+                </p>
+                <p>
+                  That loop — systems, talent, ventures — is the group&rsquo;s structural advantage,
+                  and the reason Shribhuti is organized as a group rather than a studio.
+                </p>
+              </div>
+            </Reveal>
+          </div>
 
-      <TrustBand />
+          <div className="col-span-12 lg:col-span-5">
+            <Reveal delay={140} animation="rise">
+              <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-2xl border p-7 md:p-8">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
+                />
+                <p className="text-foreground font-serif text-[1.25rem] leading-[1.5] italic md:text-[1.375rem]">
+                  “We are building an institution that outlasts any single product — one that keeps
+                  creating capability long after the first system ships.”
+                </p>
+                <div className="border-border mt-7 flex flex-col gap-1 border-t pt-5">
+                  <p className="text-foreground t-body-sm font-medium">{site.founder}</p>
+                  <p className="t-caption t-subtle tracking-[0.14em] uppercase">
+                    Founder, {site.legalName}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </Section>
+
+      <FAQBlock
+        id="questions"
+        title="Before you ask who we are."
+        description="The group, its founding, and how one standard runs through four divisions."
+        items={ABOUT_FAQ}
+      />
 
       <CtaCard
-        title="Ready to build intelligent systems with ZALVY?"
-        description="Partner with senior staff engineers who design, build, and deploy high-leverage autonomous AI and automation architectures."
+        title="See what the group is building."
+        description="Four divisions, one standard. Explore the companies that make up Shribhuti Group — or start a conversation with us directly."
         primary={
-          <Button asChild variant="primary" size="lg">
-            <Link href="/contact">
-              Start a Project
-              <Icon icon={ArrowRight} size="sm" aria-hidden />
+          <Button asChild variant="primary" size="lg" className="group">
+            <Link href="/companies">
+              Our Companies
+              <Icon
+                icon={ArrowRight}
+                size="xs"
+                aria-hidden
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
           </Button>
         }
         secondary={
           <Button asChild variant="secondary" size="lg">
-            <Link href="/careers/internship">Explore Apprenticeship</Link>
+            <Link href="/contact?intent=partnership">Partner With Us</Link>
           </Button>
         }
       />

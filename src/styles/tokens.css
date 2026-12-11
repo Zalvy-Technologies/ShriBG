@@ -1,11 +1,16 @@
 @theme {
-  /* ─────────────────────── FONT FAMILIES (Inter, Manrope, Geist) ─────────────────────── */
+  /* ─────────────────────── FONT FAMILIES ───────────────────────
+   * `--font-inter` / `--font-editorial` are injected by next/font on <html>.
+   * The stacks below self-host (no third-party requests) and degrade gracefully
+   * to the system stack before hydration. */
   --font-sans:
-    "Inter", "Manrope", "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
     system-ui, sans-serif;
   --font-display:
-    "Geist", "Manrope", "Inter Display", "Inter", -apple-system, BlinkMacSystemFont,
-    "SF Pro Display", system-ui, sans-serif;
+    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui,
+    sans-serif;
+  --font-serif:
+    var(--font-editorial), "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Segoe UI Mono", monospace;
 
   /* ─────────────────────── FLUID TYPE SCALE ─────────────────────── */
@@ -87,38 +92,53 @@
   --z-modal: 500;
   --z-toast: 600;
 
-  /* ─────────────────────── BRAND IDENTITY COLOR TOKENS ─────────────────────── */
-  --color-deep-blue: rgb(30 58 138);
-  --color-electric-cyan: rgb(34 211 238);
-  --color-purple-accent: rgb(168 85 247);
-  --color-neutral-white: rgb(255 255 255);
-  --color-neutral-slate: rgb(148 163 184);
-  --color-neutral-dark-gray: rgb(30 41 59);
-  --color-bg-near-black: rgb(7 9 13);
+  /* ─────────────────────── BRAND PALETTE — SHRIBHUTI GROUP ───────────────────────
+   * Deep Black · Midnight · Graphite · Platinum Silver · Electric Blue.
+   * Luxury restraint: three neutrals carry the site; blue appears only as a
+   * signal (focus, active state, links, status). Never as decoration. */
+  --color-platinum: rgb(233 235 238);
+  --color-graphite: rgb(16 18 24);
+  --color-midnight: rgb(11 12 17);
+  --color-deep-black: rgb(6 7 11);
+  --color-electric-blue: rgb(59 130 246);
 
-  /* ─────────────────────── TAILWIND-THEMED COLORS ─────────────────────── */
-  --color-canvas: var(--token-canvas);
-  --color-surface: var(--token-surface);
-  --color-surface-raised: var(--token-surface-raised);
-  --color-surface-overlay: var(--token-surface-overlay);
-  --color-foreground: var(--token-foreground);
-  --color-foreground-muted: var(--token-foreground-muted);
-  --color-foreground-subtle: var(--token-foreground-subtle);
-  --color-border: var(--token-border);
-  --color-border-strong: var(--token-border-strong);
-  --color-accent: var(--token-accent);
-  --color-accent-foreground: var(--token-accent-foreground);
+  /* ─────────────────────── TAILWIND-THEMED COLORS ───────────────────────
+   * `--token-*` values are bare RGB triplets (`240 241 243`) meant to be
+   * consumed as `rgb(var(--token-x))`. Tailwind color utilities resolve
+   * `var(--color-x)` directly as a complete color, so every mapping below
+   * MUST wrap its token in `rgb()` — an unwrapped triplet is an invalid
+   * color value and the browser silently drops the declaration (which once
+   * flattened the whole text hierarchy, left surfaces transparent, and
+   * broke the focus ring). `--token-accent-subtle` is already a complete
+   * `rgb(... / alpha)` value and is therefore mapped unwrapped. */
+  --color-canvas: rgb(var(--token-canvas));
+  --color-surface: rgb(var(--token-surface));
+  --color-surface-raised: rgb(var(--token-surface-raised));
+  --color-surface-overlay: rgb(var(--token-surface-overlay));
+  --color-foreground: rgb(var(--token-foreground));
+  --color-foreground-muted: rgb(var(--token-foreground-muted));
+  --color-foreground-subtle: rgb(var(--token-foreground-subtle));
+  --color-border: rgb(var(--token-border));
+  --color-border-strong: rgb(var(--token-border-strong));
+  --color-accent: rgb(var(--token-accent));
+  --color-accent-foreground: rgb(var(--token-accent-foreground));
   --color-accent-subtle: var(--token-accent-subtle);
-  --color-on-accent: var(--token-on-accent);
-  --color-iris: var(--token-iris);
-  --color-iris-foreground: var(--token-iris-foreground);
-  --color-sage: var(--token-sage);
-  --color-amber: var(--token-amber);
-  --color-rose: var(--token-rose);
-  --color-success: var(--token-success);
-  --color-warning: var(--token-warning);
-  --color-danger: var(--token-danger);
-  --color-info: var(--token-info);
+  --color-on-accent: rgb(var(--token-on-accent));
+  --color-iris: rgb(var(--token-iris));
+  --color-iris-foreground: rgb(var(--token-iris-foreground));
+  --color-sage: rgb(var(--token-sage));
+  --color-amber: rgb(var(--token-amber));
+  --color-rose: rgb(var(--token-rose));
+  --color-success: rgb(var(--token-success));
+  --color-warning: rgb(var(--token-warning));
+  --color-danger: rgb(var(--token-danger));
+  --color-info: rgb(var(--token-info));
+
+  /* Hairline + inset highlight exposed as utilities so components stop
+   * hardcoding `white/[0.06]`-style values that break in light theme.
+   * Both tokens are already complete `rgb(...)` values (theme-aware). */
+  --color-hairline: var(--token-hairline);
+  --color-inset-hi: var(--token-inset-hi);
 
   /* ─────────────────────── ELEVATION / SHADOWS ─────────────────────── */
   --shadow-xs: 0 1px 2px 0 rgb(var(--token-shadow-rgb) / 0.04);
@@ -126,23 +146,23 @@
     0 1px 3px 0 rgb(var(--token-shadow-rgb) / 0.06),
     0 1px 2px -1px rgb(var(--token-shadow-rgb) / 0.04);
   --shadow-md:
-    0 4px 16px -4px rgb(var(--token-shadow-rgb) / 0.10),
+    0 4px 16px -4px rgb(var(--token-shadow-rgb) / 0.1),
     0 2px 6px -1px rgb(var(--token-shadow-rgb) / 0.06);
   --shadow-lg:
     0 16px 40px -12px rgb(var(--token-shadow-rgb) / 0.16),
     0 6px 12px -4px rgb(var(--token-shadow-rgb) / 0.08);
   --shadow-xl:
-    0 32px 64px -16px rgb(var(--token-shadow-rgb) / 0.20),
-    0 12px 24px -6px rgb(var(--token-shadow-rgb) / 0.10);
+    0 32px 64px -16px rgb(var(--token-shadow-rgb) / 0.2),
+    0 12px 24px -6px rgb(var(--token-shadow-rgb) / 0.1);
   --shadow-2xl:
     0 48px 96px -20px rgb(var(--token-shadow-rgb) / 0.28),
     0 16px 36px -8px rgb(var(--token-shadow-rgb) / 0.14);
-  --shadow-inner: inset 0 1px 0 0 rgb(255 255 255 / 0.04), inset 0 1px 2px 0 rgb(var(--token-shadow-rgb) / 0.06);
+  --shadow-inner:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.04), inset 0 1px 2px 0 rgb(var(--token-shadow-rgb) / 0.06);
   --shadow-glow:
     0 0 0 1px rgb(var(--token-accent) / 0.14), 0 8px 32px -8px rgb(var(--token-accent) / 0.18);
   --shadow-premium-card:
-    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
-    0 8px 32px -12px rgb(0 0 0 / 0.45),
+    0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 8px 32px -12px rgb(0 0 0 / 0.45),
     0 2px 8px -2px rgb(0 0 0 / 0.3);
 
   /* ─────────────────────── FOCUS RING ─────────────────────── */
@@ -154,108 +174,104 @@
   --motion-translate-y-enter: 1.25rem;
   --motion-blur-enter: 8px;
 
-  /* ─────────────────────── GRADIENTS ─────────────────────── */
+  /* ─────────────────────── GRADIENTS — used sparingly ─────────────────────── */
   --gradient-iris: linear-gradient(
     135deg,
-    rgb(var(--token-iris)) 0%,
-    rgb(var(--token-accent)) 100%
+    rgb(var(--token-accent)) 0%,
+    rgb(var(--token-iris)) 100%
   );
+  /* Near-invisible atmosphere: gallery light from above, one cool edge. */
   --gradient-noise:
-    radial-gradient(at 25% 15%, rgb(var(--token-accent) / 0.08) 0px, transparent 50%),
-    radial-gradient(at 80% 0%, rgb(var(--token-iris) / 0.1) 0px, transparent 55%),
-    radial-gradient(at 70% 100%, rgb(var(--token-sage) / 0.06) 0px, transparent 60%);
+    radial-gradient(at 50% -10%, rgb(255 255 255 / 0.05) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgb(var(--token-iris) / 0.05) 0px, transparent 50%);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */
-/* DARK (default) — ZALVY primary aesthetic: confident, premium, premium ink.   */
-/* Inspired by Linear / OpenAI / Anthropic — deep neutral with iridescent tide. */
+/* DARK (default) — SHRIBHUTI primary aesthetic: deep black, platinum, signal.  */
+/* Inspired by Apple / Maybach / Linear — a gallery at night, lit from above.   */
 /* ─────────────────────────────────────────────────────────────────────────── */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --token-iris: 129 140 248; /* celestial iris #818cf8 */
+  --token-iris: 59 130 246; /* electric blue #3B82F6 — signal only */
   --token-iris-foreground: 255 255 255;
-  --token-accent: 56 189 248; /* luminous electric sky #38bdf8 */
-  --token-accent-foreground: 8 16 24;
-  --token-accent-subtle: rgb(56 189 248 / 0.12);
-  --token-on-accent: 0 0 0;
+  --token-accent: 233 235 238; /* platinum silver #E9EBEE */
+  --token-accent-foreground: 8 9 12; /* ink on platinum */
+  --token-accent-subtle: rgb(233 235 238 / 0.08);
+  --token-on-accent: 8 9 12;
 
-  --token-sage: 52 211 153; /* mint/emerald #34d399 */
-  --token-amber: 250 204 21;
-  --token-rose: 244 114 182;
-  --token-success: 52 211 153;
-  --token-warning: 250 204 21;
-  --token-danger: 248 113 113;
-  --token-info: 56 189 248;
+  --token-sage: 82 196 152; /* desaturated — status, never decoration */
+  --token-amber: 232 184 74;
+  --token-rose: 232 128 168;
+  --token-success: 82 196 152;
+  --token-warning: 232 184 74;
+  --token-danger: 240 116 116;
+  --token-info: 59 130 246;
 
-  --token-canvas: 8 10 15; /* deep obsidian slate */
-  --token-surface: 13 17 23;
-  --token-surface-raised: 19 24 33;
-  --token-surface-overlay: 26 33 45;
-  --token-foreground: 241 245 249; /* ultra-crisp slate white */
-  --token-foreground-muted: 156 168 184;
-  --token-foreground-subtle: 100 116 139;
-  --token-border: 34 43 56;
-  --token-border-strong: 58 72 92;
+  --token-canvas: 6 7 11; /* deep black */
+  --token-surface: 11 12 17; /* midnight */
+  --token-surface-raised: 16 18 24; /* graphite */
+  --token-surface-overlay: 24 26 34;
+  --token-foreground: 240 241 243; /* platinum white */
+  --token-foreground-muted: 156 160 168;
+  --token-foreground-subtle: 106 111 120;
+  --token-border: 30 32 39;
+  --token-border-strong: 47 50 60;
   --token-shadow-rgb: 0 0 0;
 
-  --token-grain-opacity: 0.035;
+  --token-grain-opacity: 0.03;
   --token-hairline: rgb(255 255 255 / 0.07);
+  /* Inset top highlight on raised panels — the "luxury tell". Theme-aware so
+   * the highlight survives light mode (a hardcoded white line does not). */
+  --token-inset-hi: rgb(255 255 255 / 0.14);
 
+  /* Gallery light: a soft bloom from above, one cool edge at the horizon. */
   --token-gradient-canvas:
-    radial-gradient(
-      ellipse 110% 85% at 50% -15%,
-      rgb(var(--token-accent) / 0.10) 0%,
-      transparent 58%
-    ),
-    radial-gradient(ellipse 70% 55% at 100% 0%, rgb(var(--token-iris) / 0.08) 0%, transparent 52%),
-    radial-gradient(ellipse 45% 35% at 0% 100%, rgb(var(--token-iris) / 0.035) 0%, transparent 55%),
-    linear-gradient(to bottom, transparent 0%, rgb(var(--token-canvas)) 92%);
+    radial-gradient(ellipse 120% 90% at 50% -25%, rgb(255 255 255 / 0.055) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, rgb(var(--token-iris) / 0.05) 0%, transparent 55%),
+    linear-gradient(to bottom, transparent 0%, rgb(var(--token-canvas)) 96%);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */
-/* LIGHT — warm, refined, Stripe/Notion-grade legible surface for marketing.   */
+/* LIGHT — gallery white paper, ink type, one blue signal. Stripe-grade print.  */
 /* ─────────────────────────────────────────────────────────────────────────── */
 [data-theme="light"] {
   color-scheme: light;
 
-  --token-iris: 79 70 229;
+  --token-iris: 37 99 235; /* #2563EB — AA on white */
   --token-iris-foreground: 255 255 255;
-  --token-accent: 14 165 200; /* cyan-teal, accessible on white */
+  --token-accent: 17 18 22; /* ink — the button is black, Apple-style */
   --token-accent-foreground: 255 255 255;
-  --token-accent-subtle: rgb(14 165 200 / 0.08);
+  --token-accent-subtle: rgb(17 18 22 / 0.05);
   --token-on-accent: 255 255 255;
 
-  --token-sage: 16 185 129;
-  --token-amber: 217 119 6;
-  --token-rose: 219 39 119;
-  --token-success: 22 163 74;
-  --token-warning: 217 119 6;
-  --token-danger: 220 38 38;
-  --token-info: 79 70 229;
+  --token-sage: 13 148 108;
+  --token-amber: 180 129 14;
+  --token-rose: 190 39 100;
+  --token-success: 13 148 108;
+  --token-warning: 180 129 14;
+  --token-danger: 200 44 44;
+  --token-info: 37 99 235;
 
-  --token-canvas: 252 251 248; /* warm paper */
-  --token-surface: 255 254 252;
+  --token-canvas: 250 250 249; /* gallery white */
+  --token-surface: 255 255 255;
   --token-surface-raised: 255 255 255;
-  --token-surface-overlay: 250 249 246;
-  --token-foreground: 14 17 22;
-  --token-foreground-muted: 71 80 92;
-  --token-foreground-subtle: 130 138 150;
-  --token-border: 230 226 220;
-  --token-border-strong: 200 196 190;
+  --token-surface-overlay: 244 244 243;
+  --token-foreground: 17 18 22;
+  --token-foreground-muted: 76 79 86;
+  --token-foreground-subtle: 128 131 138;
+  --token-border: 232 232 230;
+  --token-border-strong: 207 207 204;
   --token-shadow-rgb: 15 23 42;
 
-  --token-grain-opacity: 0.02;
+  --token-grain-opacity: 0.015;
   --token-hairline: rgb(15 23 42 / 0.08);
+  --token-inset-hi: rgb(15 23 42 / 0.08);
 
   --token-gradient-canvas:
-    radial-gradient(
-      ellipse 100% 80% at 50% -10%,
-      rgb(var(--token-accent) / 0.08) 0%,
-      transparent 60%
-    ),
-    radial-gradient(ellipse 60% 50% at 100% 0%, rgb(var(--token-iris) / 0.06) 0%, transparent 50%);
+    radial-gradient(ellipse 120% 85% at 50% -15%, rgb(17 18 22 / 0.045) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 100% 0%, rgb(var(--token-iris) / 0.05) 0%, transparent 55%);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */
@@ -292,6 +308,7 @@
 
   --token-grain-opacity: 0;
   --token-hairline: rgb(255 255 255 / 0.5);
+  --token-inset-hi: rgb(255 255 255 / 0.6);
 
   --token-gradient-canvas: none;
 }

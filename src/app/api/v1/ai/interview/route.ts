@@ -16,7 +16,8 @@ async function handlePostInterview(request: NextRequest): Promise<NextResponse> 
   }
 
   const parsedRequest = interviewRequestSchema.safeParse(body);
-  if (!parsedRequest.success) return NextResponse.json({ error: "Invalid interview request." }, { status: 400 });
+  if (!parsedRequest.success)
+    return NextResponse.json({ error: "Invalid interview request." }, { status: 400 });
   const { role, difficulty, provider: providerType } = parsedRequest.data;
   const provider = getAIProvider(providerType);
 

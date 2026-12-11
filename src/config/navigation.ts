@@ -1,10 +1,10 @@
 import {
-  Bot,
+  Building2,
+  Compass,
   Cpu,
-  Sparkles,
-  Workflow,
-  Layers,
-  ShieldCheck,
+  FlaskConical,
+  GraduationCap,
+  Rocket,
   type LucideIcon,
 } from "lucide-react";
 
@@ -20,57 +20,63 @@ export interface NavMega {
 }
 
 /**
- * ZALVY marketing navigation — a single typed structure shared between the
- * desktop header, the mobile menu, and the footer.
+ * SHRIBHUTI GROUP marketing navigation — a single typed structure shared
+ * between the desktop header, the mobile drawer, and the footer.
+ *
+ * Information architecture mirrors the group itself: "The Group" is the
+ * mega-menu directory (divisions + company links), and the bar carries the
+ * four division routes at category level (Capabilities, Talent Programs,
+ * Labs, Ventures). Every label maps to a real, indexable route — nothing
+ * in this file may point at a redirect.
  */
 export const megaNav: NavMega[] = [
   {
-    label: "Solutions",
-    href: "/solutions",
+    label: "The Group",
+    href: "/about",
     groups: [
       {
-        label: "Intelligent Systems",
+        label: "Divisions",
         items: [
           {
-            label: "AI Agents",
-            href: "/agents",
-            description: "Autonomous swarms that reason, use tools, and deliver results.",
-            icon: Bot,
+            label: "Shribhuti Technologies",
+            href: "/technology",
+            description: "AI systems, enterprise software, and automation.",
+            icon: Cpu,
           },
           {
-            label: "Business Automation",
-            href: "/automation",
-            description: "Replay-safe state machines that connect ERP, CRM, and cloud DBs.",
-            icon: Workflow,
+            label: "Shribhuti Education",
+            href: "/education",
+            description: "Industry-grade talent development and training.",
+            icon: GraduationCap,
           },
           {
-            label: "Custom AI Solutions",
-            href: "/solutions",
-            description: "Bespoke architectures engineered for high-stakes operational scale.",
-            icon: Layers,
+            label: "Shribhuti Labs",
+            href: "/labs",
+            description: "Research, invention, and product experiments.",
+            icon: FlaskConical,
+          },
+          {
+            label: "Shribhuti Ventures",
+            href: "/ventures",
+            description: "Founding and backing the group's next companies.",
+            icon: Rocket,
           },
         ],
       },
       {
-        label: "Platform & Security",
+        label: "Company",
         items: [
           {
-            label: "AI Chatbots & RAG",
-            href: "/platform/chatbots",
-            description: "Grounded conversational intelligence with zero hallucination drift.",
-            icon: Sparkles,
+            label: "Who We Are",
+            href: "/about",
+            description: "Mission, vision, philosophy, and founder.",
+            icon: Compass,
           },
           {
-            label: "Enterprise Security",
-            href: "/security",
-            description: "Air-gapped deployment, SOC2 readiness, and zero-trust policies.",
-            icon: ShieldCheck,
-          },
-          {
-            label: "Developer SDKs",
-            href: "/platform/tools",
-            description: "OpenTelemetry tracing, eval harnesses, and TypeScript SDKs.",
-            icon: Cpu,
+            label: "Our Companies",
+            href: "/companies",
+            description: "The full ecosystem at a glance.",
+            icon: Building2,
           },
         ],
       },
@@ -80,57 +86,54 @@ export const megaNav: NavMega[] = [
 
 /** Top-level paths that appear as simple inline links. */
 export const navRoutes: NavItem[] = [
-  { label: "Internships", href: "/careers/internship" },
-  { label: "About", href: "/about" },
-  { label: "Insights", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Capabilities", href: "/technology" },
+  { label: "Talent Programs", href: "/education" },
+  { label: "Labs", href: "/labs" },
+  { label: "Ventures", href: "/ventures" },
+  { label: "Insights", href: "/insights" },
 ];
 
 /** CTA cluster rendered at the header tail. */
 export const navCtas: NavCta[] = [
-  { label: "Start a Project", href: "/contact", variant: "primary" },
+  { label: "Partner With Us", href: "/contact", variant: "primary" },
 ];
 
 /** Footer navigation grouped by column. */
 export const footerNav: NavGroup[] = [
   {
-    label: "Solutions",
+    label: "Group",
     items: [
-      { label: "AI Agents", href: "/agents" },
-      { label: "Business Automation", href: "/automation" },
-      { label: "Custom AI Solutions", href: "/solutions" },
-      { label: "Security & Trust", href: "/security" },
+      { label: "Who We Are", href: "/about" },
+      { label: "Our Companies", href: "/companies" },
+      { label: "Capabilities", href: "/technology" },
+      { label: "Insights", href: "/insights" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    label: "Company",
+    label: "Divisions",
     items: [
-      { label: "About", href: "/about" },
-      { label: "Careers", href: "/careers" },
-      { label: "Insights", href: "/blog" },
-      { label: "Changelog", href: "/changelog" },
+      { label: "Shribhuti Technologies", href: "/technology" },
+      { label: "Shribhuti Education", href: "/education" },
+      { label: "Shribhuti Labs", href: "/labs" },
+      { label: "Shribhuti Ventures", href: "/ventures" },
     ],
   },
   {
-    label: "Talent & Apprenticeship",
+    label: "Engage",
     items: [
-      { label: "Internship Program", href: "/careers/internship" },
-      { label: "Certificate Verification", href: "/verify" },
-      { label: "Engineering Bench", href: "/careers/bench" },
+      { label: "Partner With Us", href: "/contact" },
+      { label: "Talent Programs", href: "/education" },
+      { label: "Credential Verification", href: "/verify" },
+      { label: "Ventures & Investment", href: "/ventures" },
     ],
   },
   {
-    label: "Legal & Policies",
+    label: "Legal",
     items: [
       { label: "Privacy Policy", href: "/legal/privacy" },
       { label: "Terms of Service", href: "/legal/terms" },
       { label: "Data Processing (DPA)", href: "/legal/dpa" },
     ],
   },
-];
-
-/** Compact list used by the mobile drawer. */
-export const mobileNavRoutes: NavItem[] = [
-  ...megaNav.map((entry) => ({ label: entry.label, href: entry.href })),
-  ...navRoutes,
 ];

@@ -56,10 +56,10 @@ export default function AdminActivityPage() {
   return (
     <div className="animate-in fade-in max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           System Activity Timeline Feed
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-foreground-subtle">
           Real-time event stream tracking administrative events, system tasks, and candidate
           submissions.
         </p>
@@ -74,8 +74,8 @@ export default function AdminActivityPage() {
             }}
             className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
               filterCategory === cat
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
-                : "border border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+                ? "bg-accent text-accent-foreground shadow-md shadow-accent/20"
+                : "border border-border bg-surface text-foreground"
             }`}
           >
             {cat}
@@ -83,36 +83,36 @@ export default function AdminActivityPage() {
         ))}
       </div>
 
-      <div className="relative ml-4 space-y-6 border-l-2 border-slate-200 pl-6 dark:border-slate-800">
+      <div className="relative ml-4 space-y-6 border-l-2 border-border pl-6">
         {filtered.map((node) => (
           <div key={node.id} className="group relative">
-            <div className="absolute top-1.5 -left-[31px] flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 ring-4 ring-white dark:ring-slate-950">
-              <div className="h-1.5 w-1.5 rounded-full bg-white" />
+            <div className="absolute top-1.5 -left-[31px] flex h-4 w-4 items-center justify-center rounded-full bg-accent ring-4 ring-canvas">
+              <div className="h-1.5 w-1.5 rounded-full bg-surface" />
             </div>
 
-            <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="space-y-2 rounded-2xl border border-border bg-surface p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-500/10 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-iris/10 text-[10px] font-bold text-iris">
                     {node.avatar}
                   </div>
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">
+                  <span className="text-xs font-bold text-foreground">
                     {node.actor}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-slate-400">{node.timestamp}</span>
+                <span className="font-mono text-[10px] text-foreground-subtle">{node.timestamp}</span>
               </div>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h4 className="text-sm font-bold text-foreground">
                 {node.actionTitle}
               </h4>
-              <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="text-xs leading-relaxed text-foreground-subtle">
                 {node.description}
               </p>
 
-              <div className="flex items-center justify-between border-t border-slate-100 pt-2 font-mono text-[10px] text-slate-400 dark:border-slate-800/60">
+              <div className="flex items-center justify-between border-t border-border pt-2 font-mono text-[10px] text-foreground-subtle">
                 <span>IP: {node.ipAddress}</span>
-                <span className="rounded bg-slate-100 px-2 py-0.5 font-semibold dark:bg-slate-800">
+                <span className="rounded bg-surface-overlay px-2 py-0.5 font-semibold">
                   {node.category}
                 </span>
               </div>

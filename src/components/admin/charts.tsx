@@ -43,12 +43,12 @@ export function AreaChart({ data, height = 220 }: AreaChartProps) {
       >
         <defs>
           <linearGradient id="gradientPrimary" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#6366f1" stopOpacity="0.0" />
+            <stop offset="0%" style={{ stopColor: "rgb(var(--token-iris))" }} stopOpacity="0.35" />
+            <stop offset="100%" style={{ stopColor: "rgb(var(--token-iris))" }} stopOpacity="0.0" />
           </linearGradient>
           <linearGradient id="gradientSecondary" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.0" />
+            <stop offset="0%" style={{ stopColor: "rgb(var(--token-accent))" }} stopOpacity="0.25" />
+            <stop offset="100%" style={{ stopColor: "rgb(var(--token-accent))" }} stopOpacity="0.0" />
           </linearGradient>
         </defs>
 
@@ -62,7 +62,7 @@ export function AreaChart({ data, height = 220 }: AreaChartProps) {
               x2={chartWidth - paddingX}
               y2={y}
               stroke="currentColor"
-              className="text-slate-200 dark:text-slate-800"
+              className="text-border"
               strokeDasharray="4 4"
             />
           );
@@ -73,8 +73,9 @@ export function AreaChart({ data, height = 220 }: AreaChartProps) {
             <polygon points={areaSecondary} fill="url(#gradientSecondary)" />
             <polyline
               fill="none"
-              stroke="#06b6d4"
+              stroke="currentColor"
               strokeWidth="2.5"
+              className="stroke-accent"
               strokeLinecap="round"
               strokeLinejoin="round"
               points={pointsSecondary.join(" ")}
@@ -85,8 +86,9 @@ export function AreaChart({ data, height = 220 }: AreaChartProps) {
         <polygon points={areaPrimary} fill="url(#gradientPrimary)" />
         <polyline
           fill="none"
-          stroke="#6366f1"
+          stroke="currentColor"
           strokeWidth="3"
+          className="stroke-iris"
           strokeLinecap="round"
           strokeLinejoin="round"
           points={pointsPrimary.join(" ")}
@@ -101,13 +103,13 @@ export function AreaChart({ data, height = 220 }: AreaChartProps) {
                 cx={x}
                 cy={y}
                 r="4.5"
-                className="group-hover:r-6 cursor-pointer fill-white stroke-indigo-600 stroke-[2.5] transition-all"
+                className="group-hover:r-6 fill-surface stroke-iris cursor-pointer stroke-[2.5] transition-all"
               />
               <text
                 x={x}
                 y={chartHeight - 6}
                 textAnchor="middle"
-                className="fill-slate-400 text-[10px] font-medium dark:fill-slate-500"
+                className="fill-foreground-subtle text-[10px] font-medium"
               >
                 {d.label}
               </text>
@@ -153,13 +155,13 @@ export function BarChart({ data, height = 200 }: BarChartProps) {
                 width={barWidth}
                 height={barH}
                 rx="6"
-                className={`${d.color ?? "fill-indigo-600 dark:fill-indigo-500"} cursor-pointer transition-opacity group-hover:opacity-85`}
+                className={`${d.color ?? "fill-iris"} cursor-pointer transition-opacity group-hover:opacity-85`}
               />
               <text
                 x={x + barWidth / 2}
                 y={y - 6}
                 textAnchor="middle"
-                className="fill-slate-600 text-[10px] font-bold dark:fill-slate-300"
+                className="fill-foreground-muted text-[10px] font-bold"
               >
                 {d.value}
               </text>
@@ -167,7 +169,7 @@ export function BarChart({ data, height = 200 }: BarChartProps) {
                 x={x + barWidth / 2}
                 y={chartHeight - 6}
                 textAnchor="middle"
-                className="fill-slate-400 text-[10px] font-medium dark:fill-slate-500"
+                className="fill-foreground-subtle text-[10px] font-medium"
               >
                 {d.label}
               </text>
@@ -223,12 +225,12 @@ export function DonutChart({ data, centerLabel, centerValue }: DonutChartProps) 
         {(centerLabel ?? centerValue) && (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
             {centerValue && (
-              <span className="text-sm leading-none font-bold text-slate-900 dark:text-white">
+              <span className="text-sm leading-none font-bold text-foreground">
                 {centerValue}
               </span>
             )}
             {centerLabel && (
-              <span className="mt-0.5 text-[10px] text-slate-400">{centerLabel}</span>
+              <span className="mt-0.5 text-[10px] text-foreground-subtle">{centerLabel}</span>
             )}
           </div>
         )}
@@ -239,9 +241,9 @@ export function DonutChart({ data, centerLabel, centerValue }: DonutChartProps) 
           <div key={i} className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: d.color }} />
-              <span className="font-medium text-slate-600 dark:text-slate-300">{d.label}</span>
+              <span className="font-medium text-foreground-muted">{d.label}</span>
             </div>
-            <span className="font-bold text-slate-900 dark:text-white">
+            <span className="font-bold text-foreground">
               {d.value} ({Math.round((d.value / total) * 100)}%)
             </span>
           </div>

@@ -4,7 +4,9 @@ import type { LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Reveal } from "@/components/ui/reveal";
+import { breadcrumbSchema } from "@/lib/json-ld";
 import { cn } from "@/lib/cn";
 
 interface PageHeroProps {
@@ -25,7 +27,7 @@ interface PageHeroProps {
  *
  * Why a single primitive (instead of per-page bespoke heroes):
  *  - Constrained composition prevents the inevitable drift toward "this page
- *    got a different hero treatment". All inner ZALVY pages now share a single
+ *    got a different hero treatment". All inner Shribhuti pages now share a single
  *    editorial voice — Apple/Linear/Vercel pages do exactly this.
  *  - The aurora wash + optional grid + bottom fade match the homepage hero so
  *    navigation across routes feels continuous, not jumpy.
@@ -132,10 +134,16 @@ interface BreadcrumbProps {
 /**
  * `Breadcrumb` — inner-page journey indicator. Uses a styled <ol> with
  * aria-current="page" on the last item per WAI-ARIA Authoring Practices.
+ *
+ * Also emits the matching `BreadcrumbList` structured data, so every inner
+ * page carries valid breadcrumb JSON-LD without its author having to remember.
  */
 export function Breadcrumb({ items }: BreadcrumbProps) {
+  const jsonLd = breadcrumbSchema(items.map((item) => ({ name: item.label, path: item.href })));
+
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
+      <JsonLd id={`jsonld-breadcrumb-${items[items.length - 1]?.href ?? "root"}`} data={jsonLd} />
       <ol className="t-subtle flex flex-wrap items-center gap-2 text-[0.8125rem]">
         {items.map((item, i) => {
           const last = i === items.length - 1;

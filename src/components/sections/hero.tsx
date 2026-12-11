@@ -3,17 +3,43 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
+
+import { DEFAULT_CONTACT_HREF } from "@/config/funnel";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
-import { Badge } from "@/components/ui/badge";
-import { AnimatedText } from "@/components/ui/animated-text";
-import { InfinityFlowVisual } from "@/components/sections/hero-visual";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { Logo } from "@/components/layout/logo";
 
 const EASE = [0.2, 0, 0, 1] as const;
 
+const DIVISIONS = [
+  { index: "01", name: "Technologies", href: "/technology" },
+  { index: "02", name: "Education", href: "/education" },
+  { index: "03", name: "Labs", href: "/labs" },
+  { index: "04", name: "Ventures", href: "/ventures" },
+];
+
+/** Proof index — structural, checkable facts. The plate states evidence, not
+ *  a fourth repetition of the division list (nav, strip, and index own that). */
+const PROOF_STATS = [
+  { value: "04", label: "Divisions" },
+  { value: "01", label: "Engineering standard" },
+  { value: "100%", label: "Credentials verifiable" },
+];
+
+/**
+ * Home hero — the group's opening statement.
+ *
+ * Composition: a two-column editorial spread. Left, the headline set in mask
+ * reveals (lines rise from behind their own baseline — the Stripe/Apple move);
+ * right, the "group plate": a graphite lookbook cover carrying the monogram
+ * and the group's proof index, which parallaxes away as the page scrolls.
+ *
+ * Motion is front-loaded and then silent: everything settles within ~1.4s and
+ * nothing loops. `prefers-reduced-motion` collapses all of it to static.
+ */
 export function Hero() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -21,141 +47,125 @@ export function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const yVisual = useTransform(scrollYProgress, [0, 1], [0, 42]);
-  const opacityBg = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const yContent = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const yPlate = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const opacityBg = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  const line = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { y: "112%" },
+          animate: { y: "0%" },
+          transition: { delay, duration: 0.95, ease: EASE },
+        };
 
   return (
     <section
       ref={ref}
       aria-labelledby="hero-headline"
-      className="relative min-h-[100dvh] flex items-center overflow-hidden isolate"
+      className="relative isolate flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden"
     >
-      {/* ─── Canvas depth — layered ambient washes ─── */}
+      {/* ─── Atmosphere — gallery light from above, one cool edge ─── */}
       <motion.div
         aria-hidden
         style={reduce ? undefined : { opacity: opacityBg }}
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-0 bg-[var(--token-gradient-canvas)] opacity-[0.35]" />
+        <div className="absolute inset-0 bg-[var(--token-gradient-canvas)] opacity-70" />
 
-        {/* Hairline grid — 96px, ultra-subtle, masked — infinity DNA */}
+        {/* Hairline grid — architectural cadence, barely there */}
         <div
-          className="absolute inset-0 opacity-[0.012]"
+          className="absolute inset-0 opacity-[0.022]"
           style={{
             backgroundImage:
               "linear-gradient(rgb(var(--token-foreground)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--token-foreground)) 1px, transparent 1px)",
             backgroundSize: "96px 96px",
-            maskImage: "radial-gradient(ellipse 92% 85% at 50% 18%, #000 28%, transparent 72%)",
-            WebkitMaskImage: "radial-gradient(ellipse 92% 85% at 50% 18%, #000 28%, transparent 72%)",
+            maskImage: "radial-gradient(ellipse 92% 85% at 50% 20%, #000 28%, transparent 74%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 92% 85% at 50% 20%, #000 28%, transparent 74%)",
           }}
         />
 
-        {/* Primary accent wash — cinematic top bloom */}
-        <div className="absolute inset-x-0 top-0 h-[56rem] bg-[radial-gradient(ellipse_88%_62%_at_50%_0%,rgb(var(--token-accent)/0.06),transparent_58%)]" />
+        {/* Horizon hairline under the header */}
+        <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-hairline),transparent)]" />
 
-        {/* Secondary iris wash — right depth */}
-        <div className="absolute right-[-4%] top-[8%] hidden h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.04),transparent_72%)] blur-[0.5px] lg:block" />
-
-        {/* Tertiary veil — bottom anchor */}
-        <div className="absolute bottom-0 left-[18%] h-[28rem] w-[48rem] bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.025),transparent_72%)]" />
-
-        {/* Hairline horizon + infinity thread */}
-        <div className="absolute inset-x-0 top-[var(--header-h)] h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-        <div className="hidden lg:block absolute left-[calc(50%+1rem)] top-[42%] h-px w-[7%] bg-gradient-to-r from-[rgb(var(--token-accent)/0.35)] to-transparent opacity-60" />
+        {/* One restrained signal: electric blue, right horizon */}
+        <div className="absolute top-[6%] right-[-6%] hidden h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.05),transparent_72%)] lg:block" />
       </motion.div>
 
-      <Container className="relative py-20 sm:py-24 lg:py-32 xl:py-36">
-        <div className="grid grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
-          {/* Left — editorial headline */}
-          <div className="col-span-12 lg:col-span-7 xl:col-span-6 flex flex-col gap-7 lg:pr-4 xl:pr-8">
+      <Container className="relative w-full py-20 sm:py-24 lg:py-28">
+        <motion.div
+          style={reduce ? undefined : { y: yContent }}
+          className="grid grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-14"
+        >
+          {/* ─── Left — the statement ─── */}
+          <div className="col-span-12 flex flex-col gap-7 lg:col-span-7 xl:col-span-7">
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 10, filter: "blur(6px)" }}
-              animate={reduce ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.65, ease: EASE }}
-              className="flex flex-col gap-4"
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={reduce ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="flex items-center gap-3"
             >
-              <Link href="/changelog" className="inline-flex self-start">
-                <Badge
-                  variant="iris"
-                  size="lg"
-                  className="group gap-2.5 backdrop-blur-xl bg-white/[0.035] border-white/[0.08] hover:bg-white/[0.06] hover:border-white/[0.11] hover:scale-[1.005] transition-all duration-300 shadow-[var(--shadow-premium-card)]"
-                >
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inset-0 rounded-full bg-[rgb(var(--token-accent))] animate-ping opacity-30" />
-                    <span className="relative size-1.5 rounded-full bg-[rgb(var(--token-accent))] shadow-[0_0_8px_rgb(var(--token-accent)/0.6)]" />
-                  </span>
-                  <span className="font-medium tracking-[-0.01em] text-[0.8125rem]">ZALVY Agents v4</span>
-                  <span aria-hidden className="h-3 w-px bg-white/[0.08]" />
-                  <span className="inline-flex items-center gap-1.5 text-foreground-muted group-hover:text-foreground transition-colors text-[0.8125rem]">
-                    Changelog <ArrowRight size={11} strokeWidth={2} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Badge>
-              </Link>
-
-              <div className="flex items-center gap-3">
-                <span className="h-px w-7 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
-                <span className="t-overline text-[0.6875rem] tracking-[0.20em] text-foreground-subtle/90">Building Intelligent Systems</span>
-              </div>
+              <span className="h-px w-8 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
+              <span className="t-overline text-foreground-muted text-[0.6875rem]">
+                Shribhuti Group
+              </span>
             </motion.div>
 
             <h1
               id="hero-headline"
-              className="t-display-1 font-[680] tracking-[-0.045em] leading-[0.86] text-foreground"
-              style={{ fontVariationSettings: "'opsz' 32" }}
+              className="text-foreground t-display-1 flex flex-col gap-[0.06em] leading-[0.94] font-[560] tracking-[-0.045em]"
             >
-              <span className="block font-[310] tracking-[-0.042em] text-foreground/85">
-                <AnimatedText animation="word-reveal" delay={reduce ? 0 : 0.08} stagger={0.06} duration={0.65}>
-                  BUILDING
-                </AnimatedText>
+              <span className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className="block font-[300] tracking-[-0.04em]"
+                  {...line(0.1)}
+                  {...(reduce ? { initial: false as const } : {})}
+                >
+                  Building What
+                </motion.span>
               </span>
-              <span className="block font-[650] tracking-[-0.045em]">
-                <AnimatedText animation="word-reveal" delay={reduce ? 0 : 0.20} stagger={0.06} duration={0.65}>
-                  INTELLIGENT
-                </AnimatedText>
-              </span>
-              <span className="block relative font-[800] tracking-[-0.05em]">
-                <span className="bg-gradient-to-r from-[rgb(var(--token-accent))] via-[rgb(var(--token-iris))] to-[rgb(var(--token-accent))] bg-[length:200%_auto] bg-clip-text text-transparent">
-                  <AnimatedText animation="word-reveal" delay={reduce ? 0 : 0.32} stagger={0.06} duration={0.65}>
-                    SYSTEMS.
-                  </AnimatedText>
-                </span>
-                {!reduce && (
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 1, 0] }}
-                    transition={{
-                      delay: 1.05,
-                      duration: 1,
-                      repeat: 3,
-                      ease: "linear",
-                    }}
-                    className="inline-block w-[2px] h-[0.68em] bg-[rgb(var(--token-accent))] ml-[0.07em] align-baseline rounded-full shadow-[0_0_14px_rgb(var(--token-accent)/0.6)]"
-                    aria-hidden
-                  />
-                )}
+              <span className="block overflow-hidden pb-[0.06em]">
+                <motion.span
+                  className="block font-[600]"
+                  {...line(0.24)}
+                  {...(reduce ? { initial: false as const } : {})}
+                >
+                  Comes{" "}
+                  <em className="font-serif text-[1.06em] font-normal tracking-[-0.02em] italic">
+                    Next.
+                  </em>
+                </motion.span>
               </span>
             </h1>
 
             <motion.p
-              initial={reduce ? false : { opacity: 0, y: 10 }}
+              initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ delay: 0.52, duration: 0.55, ease: EASE }}
-              className="t-body-lg t-muted max-w-[33rem] leading-[1.65] tracking-[-0.012em] text-[1.0625rem]"
+              transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
+              className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]"
             >
-              Autonomous <span className="text-foreground font-[500]">AI agents</span>, business automation and intelligent software — and the engineers who build what&rsquo;s next.
+              Four divisions, one engineering standard — the systems, talent, and companies that
+              follow, built to outlast the engagement that created them.
             </motion.p>
 
             <motion.div
-              initial={reduce ? false : { opacity: 0, y: 8 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ delay: 0.62, duration: 0.45, ease: EASE }}
-              className="flex flex-col sm:flex-row gap-3 pt-1"
+              transition={{ delay: 0.62, duration: 0.6, ease: EASE }}
+              className="flex flex-col gap-3 pt-1 sm:flex-row"
             >
               <MagneticButton>
-                <Button asChild variant="primary" size="lg" className="min-w-[15rem] h-[3.2rem] text-[0.9375rem] font-[600] tracking-[-0.01em] group shadow-[0_0_0_1px_rgb(var(--token-accent)/0.18),0_8px_32px_-8px_rgb(var(--token-accent)/0.38)]">
-                  <Link href="/solutions" className="inline-flex items-center gap-2.5">
-                    Explore AI Solutions
-                    <span className="inline-flex size-[1.35rem] items-center justify-center rounded-full bg-white/15 group-hover:bg-white/20 transition-colors">
+                <Button
+                  asChild
+                  variant="primary"
+                  size="lg"
+                  className="group h-[3.25rem] min-w-[15rem] font-[560] tracking-[-0.01em]"
+                >
+                  <Link href="/companies">
+                    Explore Our Companies
+                    <span className="inline-flex size-[1.4rem] items-center justify-center rounded-full bg-[rgb(var(--token-canvas)/0.10)] transition-colors group-hover:bg-[rgb(var(--token-canvas)/0.16)]">
                       <Icon
                         icon={ArrowRight}
                         size="xs"
@@ -167,62 +177,130 @@ export function Hero() {
                   </Link>
                 </Button>
               </MagneticButton>
-              <Button asChild variant="secondary" size="lg" className="min-w-[15rem] h-[3.2rem] bg-white/[0.035] backdrop-blur-md border-white/[0.07] hover:bg-white/[0.06] hover:border-white/[0.11] font-[500] text-[0.9375rem]">
-                <Link href="/careers/internship">Explore Internships</Link>
+              <Button
+                asChild
+                variant="secondary"
+                size="lg"
+                className="h-[3.25rem] min-w-[13rem] bg-surface-raised/40 font-[500] backdrop-blur-md"
+              >
+                <Link href={DEFAULT_CONTACT_HREF}>Partner With Us</Link>
               </Button>
-            </motion.div>
-
-            <motion.div
-              initial={reduce ? false : { opacity: 0 }}
-              animate={reduce ? undefined : { opacity: 1 }}
-              transition={{ delay: 0.78, duration: 0.4 }}
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1.5"
-            >
-              <span className="inline-flex items-center gap-2 text-[0.8rem] leading-none text-foreground-subtle">
-                <span className="relative inline-flex size-1.5">
-                  <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25" />
-                  <span className="relative size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.55)]" aria-hidden />
-                </span>
-                Autonomous · Observable · Policy-gated
-              </span>
-              <span aria-hidden className="hidden sm:inline h-3 w-px bg-white/[0.08]" />
-              <Link href="/security" className="inline-flex items-center gap-1 text-[0.8rem] text-foreground-subtle hover:text-foreground underline-offset-4 hover:underline transition-colors">
-                Enterprise trust <ArrowRight size={11} aria-hidden />
-              </Link>
             </motion.div>
           </div>
 
-          {/* Right — proprietary system visual — parallax */}
+          {/* ─── Right — the group plate ─── */}
           <motion.div
-            style={reduce ? undefined : { y: yVisual }}
-            initial={reduce ? false : { opacity: 0, y: 16, scale: 0.986 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
-            transition={{ delay: 0.30, duration: 0.8, ease: EASE }}
-            className="col-span-12 lg:col-span-5 xl:col-span-6 will-change-transform"
+            style={reduce ? undefined : { y: yPlate }}
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={reduce ? undefined : { opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.9, ease: EASE }}
+            className="col-span-12 hidden will-change-transform lg:col-span-5 lg:block"
           >
-            <InfinityFlowVisual />
-            <p className="t-caption text-center text-foreground-subtle/60 mt-4 tracking-[0.015em] font-mono text-[0.6875rem]">
-              Input → Reasoning → Tools → Actions → Results — continuous · observed · policy-gated
-            </p>
+            <GroupPlate />
           </motion.div>
-        </div>
+        </motion.div>
       </Container>
 
-      {/* ─── Cinematic bottom vignette — infinity DNA continuity ─── */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[rgb(var(--token-canvas))] via-[rgb(var(--token-canvas)/0.75)] to-transparent"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 h-32 w-px bg-gradient-to-b from-[rgb(var(--token-accent)/0.18)] to-transparent opacity-50 hidden lg:block"
-      />
+      {/* ─── Division strip — the group shape, stated quietly ─── */}
+      <motion.nav
+        aria-label="Divisions"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={reduce ? undefined : { opacity: 1 }}
+        transition={{ delay: 1.05, duration: 0.8, ease: EASE }}
+        className="absolute inset-x-0 bottom-0"
+      >
+        <div className="border-hairline border-t">
+          <Container>
+            <ul className="grid list-none grid-cols-2 gap-x-6 gap-y-3 p-0 py-4 sm:grid-cols-4 sm:gap-0">
+              {DIVISIONS.map((division) => (
+                <li key={division.href} className="min-w-0">
+                  <Link href={division.href} className="group flex items-baseline gap-2.5 sm:gap-3">
+                    <span className="t-num-tabular text-foreground-subtle font-mono text-[0.625rem] tracking-widest">
+                      {division.index}
+                    </span>
+                    <span className="t-caption text-foreground-muted group-hover:text-foreground truncate transition-colors">
+                      {division.name}
+                    </span>
+                    <Icon
+                      icon={ArrowRight}
+                      size="xs"
+                      aria-hidden
+                      className="text-foreground-subtle -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+      </motion.nav>
     </section>
   );
 }
 
+/** The graphite "lookbook cover" — monogram over the proof index. */
+function GroupPlate() {
+  return (
+    <Link
+      href="/companies"
+      // No `aria-label` here: axe `label-content-name-mismatch` (Phase 13)
+      // requires the accessible name to contain the link's visible text, and the
+      // plate's visible text is its proof rows. The name therefore comes from
+      // content — prefixed with the destination so the link's purpose is stated
+      // before the plate's own contents.
+      className="group relative mx-auto block aspect-[4/5] w-full max-w-[24.5rem] overflow-hidden rounded-2xl border border-border bg-[rgb(var(--token-surface)/0.72)] shadow-[var(--shadow-premium-card)] backdrop-blur-sm"
+    >
+      <span className="sr-only">Our Companies — </span>
 
+      {/* Inset top highlight — the luxury tell */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
+      />
+
+      <span className="flex h-full flex-col">
+        <span className="flex items-center justify-between border-b border-border px-6 py-4">
+          <span className="t-overline text-foreground-muted text-[0.5625rem]">Shribhuti Group</span>
+          {/* Whitespace-only text between flex children is not rendered, but it
+              keeps the read-out as "Shribhuti Group EST. 2024" instead of the
+              run-together "Shribhuti GroupEST. 2024" (Phase 13). */}
+          {" "}
+          <span className="t-num-tabular text-foreground-subtle font-mono text-[0.5625rem] tracking-widest">
+            EST. 2024
+          </span>
+        </span>
+        {" "}
+
+        <span className="relative flex flex-1 items-center justify-center">
+          <span
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,rgb(255_255_255/0.05),transparent_70%)]"
+          />
+          <span className="ease-standard relative transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
+            <Logo markOnly width={172} />
+          </span>
+        </span>
+        {" "}
+
+        <span className="flex flex-col border-t border-border">
+          {PROOF_STATS.map((stat) => (
+            <span
+              key={stat.label}
+              className="flex items-baseline gap-3 border-b border-border px-6 py-3.5 last:border-b-0"
+            >
+              <span className="t-num-tabular text-foreground-subtle font-mono text-[0.625rem] tracking-widest">
+                {stat.value}
+              </span>
+              {" "}
+              <span className="t-caption text-foreground-muted group-hover:text-foreground transition-colors">
+                {stat.label}
+              </span>
+              {/* Separates this row from the next one in the link's read-out. */}
+              {" "}
+            </span>
+          ))}
+        </span>
+      </span>
+    </Link>
+  );
+}

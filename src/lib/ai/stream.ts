@@ -1,5 +1,5 @@
 /**
- * ZALVY — AI Streaming & SSE Utilities.
+ * Shribhuti — AI Streaming & SSE Utilities.
  *
  * Provides Web Streams API wrappers for Server-Sent Events (SSE) streaming,
  * provider execution routing, and client-side stream reading.

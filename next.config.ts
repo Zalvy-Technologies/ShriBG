@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * ZALVY — Next.js production configuration.
+ * SHRIBHUTI GROUP — Next.js production configuration.
  * Optimized for: edge-ready performance, strict security headers, modern image formats,
  * zero-bloat bundles, and Core Web Vitals (LCP/INP/CLS) at 100/100 Lighthouse.
  *
@@ -23,7 +23,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   compress: true,
-  typescript: { ignoreBuildErrors: true },
+  // G8 (Phase 10): the build must fail on type errors. `npm run typecheck` gates
+  // locally and `.github/workflows/ci.yml` runs all four gates; `next build`
+  // now enforces the same check instead of skipping it.
+  typescript: { ignoreBuildErrors: false },
 
   // ─── IMAGE OPTIMIZATION ───
   // AVIF primary, WebP fallback. Device-specific breakpoints prevent oversized
@@ -34,7 +37,7 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000, // 1 year — immutable after build
     remotePatterns: [
-      { protocol: "https", hostname: "**.zalvy.com" },
+      { protocol: "https", hostname: "**.shribhuti.com" },
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
     ],
@@ -119,6 +122,40 @@ const nextConfig: NextConfig = {
         destination: "/:path+",
         permanent: true,
       },
+
+      // ─── Retired agency routes → the group's new information architecture.
+      // Permanent (301) so link equity and old bookmarks survive the rebrand.
+      { source: "/solutions", destination: "/technology", permanent: true },
+      { source: "/solutions/:path*", destination: "/technology", permanent: true },
+      { source: "/services", destination: "/technology", permanent: true },
+      { source: "/services/:path*", destination: "/technology", permanent: true },
+      { source: "/agents", destination: "/technology", permanent: true },
+      { source: "/agents/:path*", destination: "/technology", permanent: true },
+      { source: "/automation", destination: "/technology", permanent: true },
+      { source: "/automation/:path*", destination: "/technology", permanent: true },
+      { source: "/security", destination: "/technology", permanent: true },
+      { source: "/security/:path*", destination: "/technology", permanent: true },
+      { source: "/platform", destination: "/technology", permanent: true },
+      { source: "/platform/:path*", destination: "/technology", permanent: true },
+
+      { source: "/studio", destination: "/labs", permanent: true },
+      { source: "/studio/:path*", destination: "/labs", permanent: true },
+      { source: "/blog", destination: "/labs", permanent: true },
+      { source: "/blog/:path*", destination: "/labs", permanent: true },
+      { source: "/changelog", destination: "/labs", permanent: true },
+      { source: "/changelog/:path*", destination: "/labs", permanent: true },
+
+      { source: "/projects", destination: "/companies", permanent: true },
+      { source: "/projects/:path*", destination: "/companies", permanent: true },
+
+      { source: "/pricing", destination: "/contact", permanent: true },
+      { source: "/pricing/:path*", destination: "/contact", permanent: true },
+
+      { source: "/careers", destination: "/education", permanent: true },
+      { source: "/careers/:path*", destination: "/education", permanent: true },
+
+      { source: "/search", destination: "/", permanent: true },
+      { source: "/search/:path*", destination: "/", permanent: true },
     ];
   },
 };

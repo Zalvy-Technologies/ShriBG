@@ -1,7 +1,13 @@
 ﻿# PROOF GAP
+
+> **Superseded** by `docs/PROOF_COLLECTION_SYSTEM.md` (Phase 8 rewrite, V10).
+> The gap list below is retained as the historical baseline; the current
+> standing gap is §6 of that document.
+
 Date: 2026-09-15
 
 ## Current Proof
+
 - Premium design system
 - Production-ready architecture
 - Security hardening
@@ -9,6 +15,7 @@ Date: 2026-09-15
 - Accessibility baseline
 
 ## Missing Proof
+
 - Customer stories
 - Case studies
 - Product metrics
@@ -17,7 +24,9 @@ Date: 2026-09-15
 - Benchmarks
 
 ## Future Collection Plan
+
 Ethical collection via:
+
 - Pilot customers
 - Permissioned usage metrics
 - Public integrations

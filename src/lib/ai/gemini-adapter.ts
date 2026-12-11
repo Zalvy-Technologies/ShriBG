@@ -1,5 +1,5 @@
 /**
- * ZALVY — Google Gemini AI Provider Adapter.
+ * Shribhuti — Google Gemini AI Provider Adapter.
  *
  * Implements the `AIProvider` contract using Google Gemini REST & SSE APIs.
  * Supports model fallback, streaming responses, and embedding generation.

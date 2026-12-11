@@ -14,14 +14,23 @@ export interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * `GlassCard` — Premium glassmorphism card for ZALVY.
+ * `GlassCard` — Premium glassmorphism card for SHRIBHUTI.
  *
  * Uses backdrop-filter blur + subtle border + optional gradient glow.
  * Designed for dark surfaces (high contrast on dark canvas) with
  * very subtle transparency so content remains fully legible.
  */
 export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function GlassCard(
-  { children, variant = "default", intensity = "subtle", glow = false, border = true, animated = false, className, ...rest },
+  {
+    children,
+    variant = "default",
+    intensity = "subtle",
+    glow = false,
+    border = true,
+    animated = false,
+    className,
+    ...rest
+  },
   ref,
 ) {
   const intensityMap = {
@@ -44,9 +53,11 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
         "relative overflow-hidden rounded-[1.35rem] transition-[border-color,background-color,box-shadow,transform] duration-300",
         intensityMap[intensity],
         variantMap[variant],
-        border && "border border-white/[0.06]",
-        glow && "before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgb(var(--token-accent)/0.055),transparent_62%)] before:opacity-60",
-        animated && "hover:border-white/[0.11] hover:shadow-[var(--shadow-premium-card)] hover:-translate-y-[1px] motion-reduce:hover:translate-y-0",
+        border && "border-hairline border",
+        glow &&
+          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgb(var(--token-accent)/0.055),transparent_62%)] before:opacity-60",
+        animated &&
+          "hover:-translate-y-[1px] hover:border-inset-hi hover:shadow-[var(--shadow-premium-card)] motion-reduce:hover:translate-y-0",
         className,
       )}
       {...rest}

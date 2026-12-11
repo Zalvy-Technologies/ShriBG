@@ -45,7 +45,7 @@ export const MagneticButton = forwardRef<HTMLDivElement, MagneticButtonProps>(
           y.set(0);
         }}
         onClick={onClick}
-        className={cn("relative inline-flex items-center justify-center cursor-pointer", className)}
+        className={cn("relative inline-flex cursor-pointer items-center justify-center", className)}
       >
         {children}
       </motion.div>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { defaultAgentRegistry } from "@/lib/ai/agents";
 import { useChatStore } from "@/lib/ai/chat-store";
+import { csrfHeaders } from "@/lib/security/csrf-client";
 import type { AIAgentId } from "@/types/ai";
 
 export default function AdminAIPage() {
@@ -23,7 +24,7 @@ export default function AdminAIPage() {
   const { openChat, activeProvider, setProvider } = useChatStore();
 
   const [testPrompt, setTestPrompt] = useState("");
-  const [selectedAgent, setSelectedAgent] = useState<AIAgentId>("zalvy-assistant");
+  const [selectedAgent, setSelectedAgent] = useState<AIAgentId>("shribhuti-assistant");
   const [testResponse, setTestResponse] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -37,7 +38,7 @@ export default function AdminAIPage() {
     try {
       const res = await fetch("/api/v1/ai/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeaders() },
         body: JSON.stringify({
           messages: [{ role: "user", content: testPrompt }],
           agentId: selectedAgent,
@@ -88,20 +89,20 @@ export default function AdminAIPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950/80 to-slate-900 p-6 shadow-xl md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-gradient-to-r from-surface-raised via-iris/10 to-surface-raised p-6 shadow-xl md:flex-row md:items-center">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1 rounded-full border border-indigo-500/30 bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold text-indigo-400">
+            <span className="flex items-center gap-1 rounded-full border border-iris/30 bg-iris/20 px-2.5 py-0.5 text-xs font-semibold text-iris">
               <Sparkles className="h-3 w-3" /> Multi-Agent Architecture
             </span>
-            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+            <span className="rounded-full border border-success/30 bg-success/20 px-2 py-0.5 text-[10px] font-semibold text-success">
               Active Engine
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             AI Intelligence & Multi-Agent Operations
           </h1>
-          <p className="max-w-2xl text-xs text-slate-400">
+          <p className="max-w-2xl text-xs text-foreground-subtle">
             Monitor real-time agent execution, streaming response latency, active LLM model
             providers (Gemini & Ollama), and RAG knowledge indexing.
           </p>
@@ -112,7 +113,7 @@ export default function AdminAIPage() {
             onClick={() => {
               openChat();
             }}
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-600/30 transition-all hover:bg-indigo-500"
+            className="flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-accent-foreground shadow-lg shadow-accent/30 transition-all hover:brightness-105"
           >
             <Bot className="h-4 w-4" /> Open Live Copilot
           </button>
@@ -121,66 +122,66 @@ export default function AdminAIPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="space-y-1 rounded-xl border border-border bg-surface-raised/80 p-4">
+          <div className="flex items-center justify-between text-xs text-foreground-subtle">
             <span>Registered Agents</span>
-            <Bot className="h-4 w-4 text-indigo-400" />
+            <Bot className="h-4 w-4 text-iris" />
           </div>
-          <p className="text-2xl font-bold text-white">{agents.length}</p>
-          <p className="flex items-center gap-1 text-[11px] text-emerald-400">
+          <p className="text-2xl font-bold text-foreground">{agents.length}</p>
+          <p className="flex items-center gap-1 text-[11px] text-success">
             <CheckCircle2 className="h-3 w-3" /> 7 Active Personas
           </p>
         </div>
 
-        <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="space-y-1 rounded-xl border border-border bg-surface-raised/80 p-4">
+          <div className="flex items-center justify-between text-xs text-foreground-subtle">
             <span>Active Model Engine</span>
-            <Cpu className="h-4 w-4 text-cyan-400" />
+            <Cpu className="h-4 w-4 text-info" />
           </div>
-          <p className="text-xl font-bold text-white uppercase">{activeProvider}</p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-xl font-bold text-foreground uppercase">{activeProvider}</p>
+          <p className="text-[11px] text-foreground-subtle">
             {activeProvider === "gemini" ? "Google Gemini 2.5 Flash" : "Ollama Local Instance"}
           </p>
         </div>
 
-        <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="space-y-1 rounded-xl border border-border bg-surface-raised/80 p-4">
+          <div className="flex items-center justify-between text-xs text-foreground-subtle">
             <span>RAG Documents Indexed</span>
-            <Database className="h-4 w-4 text-purple-400" />
+            <Database className="h-4 w-4 text-iris" />
           </div>
-          <p className="text-2xl font-bold text-white">4 Docs</p>
-          <p className="text-[11px] text-slate-400">TF-IDF Vector Fallback Active</p>
+          <p className="text-2xl font-bold text-foreground">4 Docs</p>
+          <p className="text-[11px] text-foreground-subtle">TF-IDF Vector Fallback Active</p>
         </div>
 
-        <div className="space-y-1 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="space-y-1 rounded-xl border border-border bg-surface-raised/80 p-4">
+          <div className="flex items-center justify-between text-xs text-foreground-subtle">
             <span>Streaming API Health</span>
-            <Zap className="h-4 w-4 text-emerald-400" />
+            <Zap className="h-4 w-4 text-success" />
           </div>
-          <p className="text-2xl font-bold text-emerald-400">99.9%</p>
-          <p className="text-[11px] text-slate-400">Average TTFT: 145ms</p>
+          <p className="text-2xl font-bold text-success">99.9%</p>
+          <p className="text-[11px] text-foreground-subtle">Average TTFT: 145ms</p>
         </div>
       </div>
 
       {/* Provider Switcher Bar */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/90 p-4 sm:flex-row">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-border bg-surface-raised/90 p-4 sm:flex-row">
         <div className="flex items-center gap-2">
-          <Sliders className="h-4 w-4 text-indigo-400" />
-          <span className="text-xs font-semibold text-white">Provider Execution Engine:</span>
-          <span className="text-xs text-slate-400">
+          <Sliders className="h-4 w-4 text-iris" />
+          <span className="text-xs font-semibold text-foreground">Provider Execution Engine:</span>
+          <span className="text-xs text-foreground-subtle">
             Select model provider for streaming endpoints
           </span>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 p-1">
+        <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-raised p-1">
           <button
             onClick={() => {
               setProvider("gemini");
             }}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
               activeProvider === "gemini"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-400 hover:text-white"
+                ? "bg-accent text-accent-foreground shadow-sm"
+                : "text-foreground-subtle hover:text-foreground"
             }`}
           >
             Google Gemini API
@@ -191,8 +192,8 @@ export default function AdminAIPage() {
             }}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
               activeProvider === "ollama"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-400 hover:text-white"
+                ? "bg-accent text-accent-foreground shadow-sm"
+                : "text-foreground-subtle hover:text-foreground"
             }`}
           >
             Ollama Local Host
@@ -202,24 +203,24 @@ export default function AdminAIPage() {
 
       {/* Agents Grid */}
       <div className="space-y-3">
-        <h2 className="flex items-center gap-2 text-base font-bold text-white">
-          <Bot className="h-4 w-4 text-indigo-400" /> Multi-Agent Registry & Personas
+        <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
+          <Bot className="h-4 w-4 text-iris" /> Multi-Agent Registry & Personas
         </h2>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {agents.map((agent) => (
             <div
               key={agent.id}
-              className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 transition-all hover:border-indigo-500/50"
+              className="space-y-3 rounded-2xl border border-border bg-surface-raised/90 p-4 transition-all hover:border-iris/50"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-600/20 font-bold text-indigo-400">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-iris/30 bg-iris/20 font-bold text-iris">
                     <Bot className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-white">{agent.name}</h3>
-                    <p className="font-mono text-[10px] text-indigo-400">{agent.id}</p>
+                    <h3 className="text-xs font-bold text-foreground">{agent.name}</h3>
+                    <p className="font-mono text-[10px] text-iris">{agent.id}</p>
                   </div>
                 </div>
                 <button
@@ -227,23 +228,23 @@ export default function AdminAIPage() {
                     setSelectedAgent(agent.id);
                     openChat(agent.id);
                   }}
-                  className="rounded-lg border border-indigo-500/30 bg-indigo-600/20 px-2.5 py-1 text-[10px] font-semibold text-indigo-300 transition-all hover:bg-indigo-600 hover:text-white"
+                  className="rounded-lg border border-iris/30 bg-iris/20 px-2.5 py-1 text-[10px] font-semibold text-iris transition-all hover:bg-iris hover:text-iris-foreground"
                 >
                   Test Agent
                 </button>
               </div>
 
-              <p className="line-clamp-2 text-xs leading-relaxed text-slate-400">
+              <p className="line-clamp-2 text-xs leading-relaxed text-foreground-subtle">
                 {agent.description}
               </p>
 
-              <div className="space-y-1.5 border-t border-slate-800 pt-1">
-                <span className="text-[10px] font-semibold text-slate-400">Capabilities:</span>
+              <div className="space-y-1.5 border-t border-border pt-1">
+                <span className="text-[10px] font-semibold text-foreground-subtle">Capabilities:</span>
                 <div className="flex flex-wrap gap-1">
                   {agent.capabilities.map((cap, i) => (
                     <span
                       key={i}
-                      className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300"
+                      className="rounded border border-border bg-surface-raised px-2 py-0.5 text-[10px] text-foreground-subtle"
                     >
                       {cap}
                     </span>
@@ -256,13 +257,13 @@ export default function AdminAIPage() {
       </div>
 
       {/* Agent Playground Console */}
-      <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+      <div className="space-y-4 rounded-2xl border border-border bg-surface-raised p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-              <Terminal className="h-4 w-4 text-indigo-400" /> Interactive Agent Test Console
+            <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+              <Terminal className="h-4 w-4 text-iris" /> Interactive Agent Test Console
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-foreground-subtle">
               Test agent prompt execution directly against active provider API
             </p>
           </div>
@@ -272,7 +273,7 @@ export default function AdminAIPage() {
             onChange={(e) => {
               setSelectedAgent(e.target.value as AIAgentId);
             }}
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-border bg-surface-raised px-3 py-1.5 text-xs text-foreground focus:border-accent focus:outline-none"
           >
             {agents.map((a) => (
               <option key={a.id} value={a.id}>
@@ -290,19 +291,19 @@ export default function AdminAIPage() {
             }}
             placeholder={`Enter test prompt for ${selectedAgent}...`}
             rows={3}
-            className="w-full rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-border bg-surface-raised p-3 text-xs text-foreground placeholder:text-foreground-subtle focus:border-accent focus:outline-none"
           />
 
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-[11px] text-slate-400">
-              <Activity className="h-3 w-3 text-indigo-400" /> Active Engine:{" "}
-              <strong className="text-white uppercase">{activeProvider}</strong>
+            <span className="flex items-center gap-1 text-[11px] text-foreground-subtle">
+              <Activity className="h-3 w-3 text-iris" /> Active Engine:{" "}
+              <strong className="text-foreground uppercase">{activeProvider}</strong>
             </span>
 
             <button
               type="submit"
               disabled={!testPrompt.trim() || loading}
-              className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-500 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:brightness-105 disabled:opacity-50"
             >
               {loading ? (
                 <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -315,11 +316,11 @@ export default function AdminAIPage() {
         </form>
 
         {testResponse && (
-          <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950 p-4">
-            <span className="font-mono text-[10px] tracking-wider text-indigo-400 uppercase">
+          <div className="space-y-2 rounded-xl border border-border bg-surface-raised p-4">
+            <span className="font-mono text-[10px] tracking-wider text-iris uppercase">
               Agent Response Output:
             </span>
-            <p className="text-xs leading-relaxed whitespace-pre-wrap text-slate-200">
+            <p className="text-xs leading-relaxed whitespace-pre-wrap text-foreground">
               {testResponse}
             </p>
           </div>

@@ -1,4 +1,4 @@
-﻿import { type HTMLAttributes, type ReactNode, memo, forwardRef } from "react";
+import { type HTMLAttributes, type ReactNode, memo, forwardRef } from "react";
 import type { LucideIcon, LucideProps } from "lucide-react";
 
 import { cn } from "@/lib/cn";
@@ -18,12 +18,12 @@ export interface IconProps extends Omit<HTMLAttributes<HTMLSpanElement>, "color"
   icon: LucideIcon;
   /** Brand-aligned sizes ("xs".."xl" only — no magic pixelation). */
   size?: IconSize;
-  /** Stroke width — defaults to 1.75 for the elegant ZALVY look. */
+  /** Stroke width — defaults to 1.75 for the elegant SHRIBHUTI look. */
   strokeWidth?: number;
 }
 
 /**
- * `Icon` — ZALVY's unified Lucide wrapper.
+ * `Icon` — SHRIBHUTI's unified Lucide wrapper.
  *
  * Wraps any Lucide icon with:
  *  - Brand-aligned sizes ("xs".."xl" only — no magic pixelation).

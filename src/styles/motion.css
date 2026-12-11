@@ -4,7 +4,7 @@
 /* primitives compose across components without JS strings.                    */
 /* ─────────────────────────────────────────────────────────────────────────── */
 
-@keyframes zalvy-fade-in {
+@keyframes shribhuti-fade-in {
   from {
     opacity: 0;
   }
@@ -13,7 +13,7 @@
   }
 }
 
-@keyframes zalvy-rise {
+@keyframes shribhuti-rise {
   from {
     opacity: 0;
     transform: translateY(var(--motion-translate-y-enter));
@@ -24,7 +24,7 @@
   }
 }
 
-@keyframes zalvy-blur-in {
+@keyframes shribhuti-blur-in {
   from {
     opacity: 0;
     transform: translateY(calc(var(--motion-translate-y-enter) / 2));
@@ -37,7 +37,7 @@
   }
 }
 
-@keyframes zalvy-scale-in {
+@keyframes shribhuti-scale-in {
   from {
     opacity: 0;
     transform: scale(var(--motion-scale-enter));
@@ -48,7 +48,7 @@
   }
 }
 
-@keyframes zalvy-shimmer {
+@keyframes shribhuti-shimmer {
   0% {
     background-position: -200% 0;
   }
@@ -57,7 +57,7 @@
   }
 }
 
-@keyframes zalvy-aurora {
+@keyframes shribhuti-aurora {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
@@ -69,7 +69,7 @@
   }
 }
 
-@keyframes zalvy-pulse-ring {
+@keyframes shribhuti-pulse-ring {
   0% {
     box-shadow: 0 0 0 0 rgb(var(--token-accent) / 0.35);
   }
@@ -81,7 +81,7 @@
   }
 }
 
-@keyframes zalvy-grain {
+@keyframes shribhuti-grain {
   0%,
   100% {
     transform: translate(0, 0);
@@ -100,7 +100,7 @@
   }
 }
 
-@keyframes zalvy-breathe {
+@keyframes shribhuti-breathe {
   0%,
   100% {
     transform: scale(1);
@@ -110,7 +110,7 @@
   }
 }
 
-@keyframes zalvy-marquee {
+@keyframes shribhuti-marquee {
   from {
     transform: translateX(0);
   }
@@ -119,8 +119,9 @@
   }
 }
 
-@keyframes zalvy-gradient-shift {
-  0%, 100% {
+@keyframes shribhuti-gradient-shift {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -128,17 +129,20 @@
   }
 }
 
-@keyframes zalvy-caret-blink {
-  0%, 50% {
+@keyframes shribhuti-caret-blink {
+  0%,
+  50% {
     opacity: 1;
   }
-  51%, 100% {
+  51%,
+  100% {
     opacity: 0;
   }
 }
 
-@keyframes zalvy-float {
-  0%, 100% {
+@keyframes shribhuti-float {
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
   33% {
@@ -149,8 +153,9 @@
   }
 }
 
-@keyframes zalvy-glow-pulse {
-  0%, 100% {
+@keyframes shribhuti-glow-pulse {
+  0%,
+  100% {
     opacity: 0.3;
     filter: blur(40px);
   }
@@ -160,25 +165,36 @@
   }
 }
 
-@keyframes zalvy-particle-drift {
-  0%, 100% {
+@keyframes shribhuti-particle-drift {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
     opacity: var(--particle-opacity, 0.2);
   }
   25% {
-    transform: translate(calc(var(--particle-drift, 12px) * 0.7), calc(var(--particle-drift, 12px) * -1)) scale(1.1);
+    transform: translate(
+        calc(var(--particle-drift, 12px) * 0.7),
+        calc(var(--particle-drift, 12px) * -1)
+      )
+      scale(1.1);
   }
   50% {
-    transform: translate(var(--particle-drift, 12px), calc(var(--particle-drift, 12px) * 0.3)) scale(0.9);
+    transform: translate(var(--particle-drift, 12px), calc(var(--particle-drift, 12px) * 0.3))
+      scale(0.9);
     opacity: calc(var(--particle-opacity, 0.2) * 1.5);
   }
   75% {
-    transform: translate(calc(var(--particle-drift, 12px) * -0.5), calc(var(--particle-drift, 12px) * 0.8)) scale(1.05);
+    transform: translate(
+        calc(var(--particle-drift, 12px) * -0.5),
+        calc(var(--particle-drift, 12px) * 0.8)
+      )
+      scale(1.05);
   }
 }
 
-@keyframes zalvy-glow-breathe {
-  0%, 100% {
+@keyframes shribhuti-glow-breathe {
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
@@ -188,7 +204,7 @@
   }
 }
 
-@keyframes zalvy-shimmer-line {
+@keyframes shribhuti-shimmer-line {
   0% {
     transform: translateX(-100%);
     opacity: 0;
@@ -202,7 +218,7 @@
   }
 }
 
-@keyframes zalvy-slide-up {
+@keyframes shribhuti-slide-up {
   from {
     opacity: 0;
     transform: translateY(30px);
@@ -213,7 +229,7 @@
   }
 }
 
-@keyframes zalvy-slide-down {
+@keyframes shribhuti-slide-down {
   from {
     opacity: 0;
     transform: translateY(-30px);
@@ -226,28 +242,28 @@
 
 /* ─── Reusable animation utility classes — JS-free entry animations ─── */
 .a-fade {
-  animation: zalvy-fade-in var(--duration-base) var(--ease-emphasized) both;
+  animation: shribhuti-fade-in var(--duration-base) var(--ease-emphasized) both;
 }
 .a-rise {
-  animation: zalvy-rise var(--duration-base) var(--ease-emphasized) both;
+  animation: shribhuti-rise var(--duration-base) var(--ease-emphasized) both;
 }
 .a-blur-in {
-  animation: zalvy-blur-in var(--duration-slow) var(--ease-emphasized) both;
+  animation: shribhuti-blur-in var(--duration-slow) var(--ease-emphasized) both;
 }
 .a-scale-in {
-  animation: zalvy-scale-in var(--duration-base) var(--ease-emphasized) both;
+  animation: shribhuti-scale-in var(--duration-base) var(--ease-emphasized) both;
 }
 .a-float {
-  animation: zalvy-float 6s var(--ease-standard) infinite;
+  animation: shribhuti-float 6s var(--ease-standard) infinite;
 }
 .a-glow-pulse {
-  animation: zalvy-glow-pulse 4s var(--ease-standard) infinite;
+  animation: shribhuti-glow-pulse 4s var(--ease-standard) infinite;
 }
 .a-slide-up {
-  animation: zalvy-slide-up var(--duration-slow) var(--ease-emphasized) both;
+  animation: shribhuti-slide-up var(--duration-slow) var(--ease-emphasized) both;
 }
 .a-slide-down {
-  animation: zalvy-slide-down var(--duration-slow) var(--ease-emphasized) both;
+  animation: shribhuti-slide-down var(--duration-slow) var(--ease-emphasized) both;
 }
 
 /* IntersectionObserver-triggered reveal (see <Reveal/> component). */
@@ -256,21 +272,21 @@
   will-change: transform, opacity;
 }
 [data-reveal="in"] {
-  animation: zalvy-blur-in var(--duration-slow) var(--ease-emphasized) both;
+  animation: shribhuti-blur-in var(--duration-slow) var(--ease-emphasized) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
 /* Aurora for hero background — runs continuous, gated by reduced-motion above. */
 .a-aurora {
-  animation: zalvy-aurora 36s linear infinite;
+  animation: shribhuti-aurora 36s linear infinite;
 }
 .a-breathe {
-  animation: zalvy-breathe 18s var(--ease-standard) infinite;
+  animation: shribhuti-breathe 18s var(--ease-standard) infinite;
 }
 
 /* Marquee for trusted-by logo ribbon. */
 .a-marquee {
-  animation: zalvy-marquee 42s linear infinite;
+  animation: shribhuti-marquee 42s linear infinite;
 }
 
 /* Skeleton shimmer — used while remote content hydrates. */
@@ -282,7 +298,7 @@
     rgb(var(--token-surface-raised)) 100%
   );
   background-size: 200% 100%;
-  animation: zalvy-shimmer 2.4s linear infinite;
+  animation: shribhuti-shimmer 2.4s linear infinite;
 }
 
 /* Pause animations on hover for marquee — gentle UX concession. */
@@ -292,7 +308,12 @@
 
 /* Gradient text animation */
 .t-gradient-iris {
-  background: linear-gradient(100deg, rgb(var(--token-accent)) 0%, rgb(var(--token-iris)) 50%, rgb(var(--token-accent)) 100%);
+  background: linear-gradient(
+    100deg,
+    rgb(var(--token-accent)) 0%,
+    rgb(var(--token-iris)) 50%,
+    rgb(var(--token-accent)) 100%
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -301,16 +322,36 @@
 }
 
 /* Stagger delay utilities */
-.delay-1 { animation-delay: 0.1s; }
-.delay-2 { animation-delay: 0.2s; }
-.delay-3 { animation-delay: 0.3s; }
-.delay-4 { animation-delay: 0.4s; }
-.delay-5 { animation-delay: 0.5s; }
-.delay-6 { animation-delay: 0.6s; }
-.delay-7 { animation-delay: 0.7s; }
-.delay-8 { animation-delay: 0.8s; }
-.delay-9 { animation-delay: 0.9s; }
-.delay-10 { animation-delay: 1s; }
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.2s;
+}
+.delay-3 {
+  animation-delay: 0.3s;
+}
+.delay-4 {
+  animation-delay: 0.4s;
+}
+.delay-5 {
+  animation-delay: 0.5s;
+}
+.delay-6 {
+  animation-delay: 0.6s;
+}
+.delay-7 {
+  animation-delay: 0.7s;
+}
+.delay-8 {
+  animation-delay: 0.8s;
+}
+.delay-9 {
+  animation-delay: 0.9s;
+}
+.delay-10 {
+  animation-delay: 1s;
+}
 
 /* Reduced motion — handled globally in base.css but explicit here for clarity */
 @media (prefers-reduced-motion: reduce) {

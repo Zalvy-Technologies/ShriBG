@@ -1,4 +1,4 @@
-﻿import React, { type ElementType, type HTMLAttributes, type ReactNode, forwardRef } from "react";
+import React, { type ElementType, type HTMLAttributes, type ReactNode, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -23,25 +23,37 @@ export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 }
 
 /**
- * `Container` — ZALVY's single breakpoint-aware content channel.
+ * `Container` — SHRIBHUTI's single breakpoint-aware content channel.
  *
  * Every responsive page section should be wrapped in <Container>. Tuning widths
  * here cascades site-wide, preventing one-off `max-w-[...]` utilities that
  * fragment the design system across files.
  */
 export const Container = forwardRef<HTMLElement, ContainerProps>(function Container(
-  { as: Component = "div", children, width = "default", flush = false, inline = false, className, ...rest },
+  {
+    as: Component = "div",
+    children,
+    width = "default",
+    flush = false,
+    inline = false,
+    className,
+    ...rest
+  },
   ref,
 ) {
-  return React.createElement(Component, {
-    ref,
-    className: cn(
-      "relative",
-      widthMap[width],
-      !inline && "mx-auto",
-      !flush && "px-[var(--container-gutter)]",
-      className,
-    ),
-    ...rest,
-  }, children);
+  return React.createElement(
+    Component,
+    {
+      ref,
+      className: cn(
+        "relative",
+        widthMap[width],
+        !inline && "mx-auto",
+        !flush && "px-[var(--container-gutter)]",
+        className,
+      ),
+      ...rest,
+    },
+    children,
+  );
 });

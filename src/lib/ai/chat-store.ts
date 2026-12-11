@@ -1,5 +1,5 @@
 /**
- * ZALVY AI Chat State Store (Zustand).
+ * Shribhuti AI Chat State Store (Zustand).
  *
  * Manages chat widget visibility, active agent persona, streaming state,
  * provider selection (Gemini vs Ollama), and real-time SSE stream consumption.
@@ -8,6 +8,7 @@
  */
 
 import { create } from "zustand";
+import { csrfHeaders } from "@/lib/security/csrf-client";
 import type { AIAgentId, AIMessage, AIProviderType } from "@/types/ai";
 
 interface ChatState {
@@ -31,7 +32,7 @@ interface ChatState {
 
 export const useChatStore = create<ChatState>((set, get) => ({
   isOpen: false,
-  activeAgentId: "zalvy-assistant",
+  activeAgentId: "shribhuti-assistant",
   activeProvider: "gemini",
   messages: [],
   isStreaming: false,
@@ -44,9 +45,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
           id: "msg_welcome",
           role: "assistant",
           content:
-            "Hello! I'm Zalvy Copilot. How can I assist you today with AI projects, resume optimization, mock interviews, or credential verification?",
+            "Hello! I'm Shribhuti Copilot. How can I assist you today with AI projects, resume optimization, mock interviews, or credential verification?",
           timestamp: new Date().toISOString(),
-          agentId: "zalvy-assistant",
+          agentId: "shribhuti-assistant",
         },
       ],
     });
@@ -120,7 +121,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     try {
       const response = await fetch("/api/v1/ai/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeaders() },
         body: JSON.stringify({
           messages: currentMessages.map((m) => ({ role: m.role, content: m.content })),
           agentId: get().activeAgentId,

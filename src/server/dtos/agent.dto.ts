@@ -1,5 +1,5 @@
 /**
- * ZALVY — AI Agent Data Transfer Objects (DTOs).
+ * SHRIBHUTI — AI Agent Data Transfer Objects (DTOs).
  *
  * Data contracts for deploying and monitoring enterprise AI Agents.
  *

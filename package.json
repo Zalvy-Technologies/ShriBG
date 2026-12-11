@@ -1,9 +1,9 @@
 {
-  "name": "zalvy",
+  "name": "shribhuti-group",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ZALVY — Building Intelligent Systems. Empowering Future Talent.",
+  "description": "SHRIBHUTI GROUP — Building What Comes Next. Intelligent technology, practical talent, and scalable ventures.",
   "packageManager": "npm@11.16.0",
   "engines": {
     "node": ">=20.11.0"
@@ -35,6 +35,8 @@
     "@radix-ui/react-tabs": "1.1.17",
     "@radix-ui/react-tooltip": "1.2.12",
     "@radix-ui/react-visually-hidden": "1.2.7",
+    "@react-three/drei": "^10.7.8",
+    "@react-three/fiber": "^9.7.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.25.0",
@@ -46,8 +48,6 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "resend": "^6.18.1",
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
     "tailwind-merge": "3.6.0",
     "three": "^0.186.0",
     "web-vitals": "^4.2.4",
@@ -68,6 +68,7 @@
     "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "6.0.3",
     "autoprefixer": "10.5.4",
+    "axe-core": "^4.14.1",
     "eslint": "9.39.5",
     "eslint-config-next": "16.2.10",
     "jsdom": "29.1.1",

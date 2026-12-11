@@ -16,7 +16,8 @@ async function handlePostAssess(request: NextRequest): Promise<NextResponse> {
   }
 
   const parsedRequest = assessRequestSchema.safeParse(body);
-  if (!parsedRequest.success) return NextResponse.json({ error: "Invalid assessment request." }, { status: 400 });
+  if (!parsedRequest.success)
+    return NextResponse.json({ error: "Invalid assessment request." }, { status: 400 });
   const { skill, provider: providerType } = parsedRequest.data;
   const provider = getAIProvider(providerType);
 

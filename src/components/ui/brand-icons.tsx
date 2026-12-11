@@ -1,7 +1,7 @@
-﻿import type { SVGProps } from "react";
+import type { SVGProps } from "react";
 
 /**
- * ZALVY brand social glyphs.
+ * SHRIBHUTI brand social glyphs.
  *
  * lucide-react v1+ removed brand icons (trademark concerns). Rather than pull
  * a separate package, we inline compact 24x24 paths here — these are stable,

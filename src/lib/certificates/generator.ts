@@ -13,14 +13,14 @@ export interface CertificateData {
   duration?: string;
 }
 
-const ZALVY_DARK = rgb(0.027, 0.035, 0.051);      // #07090d
-const ZALVY_ACCENT = rgb(0.486, 0.886, 0.941);    // #7ce2f0
-const ZALVY_IRIS = rgb(0.376, 0.647, 0.98);       // #60a5fa
-const ZALVY_WHITE = rgb(1, 1, 1);
-const ZALVY_LIGHT_GRAY = rgb(0.9, 0.9, 0.92);
-const ZALVY_MEDIUM_GRAY = rgb(0.65, 0.7, 0.75);
+const BRAND_DARK = rgb(0.024, 0.027, 0.043); // #06070B — deep black
+const BRAND_ACCENT = rgb(0.914, 0.922, 0.933); // #E9EBEE — platinum silver
+const BRAND_IRIS = rgb(0.231, 0.51, 0.965); // #3B82F6 — electric blue
+const BRAND_WHITE = rgb(1, 1, 1);
+const BRAND_LIGHT_GRAY = rgb(0.9, 0.9, 0.92);
+const BRAND_MEDIUM_GRAY = rgb(0.65, 0.7, 0.75);
 
-const PAGE_WIDTH = 841.89;  // A4 landscape
+const PAGE_WIDTH = 841.89; // A4 landscape
 const PAGE_HEIGHT = 595.28;
 
 function drawBackground(page: any, accentFont: PDFFont) {
@@ -30,7 +30,7 @@ function drawBackground(page: any, accentFont: PDFFont) {
     y: 0,
     width: PAGE_WIDTH,
     height: PAGE_HEIGHT,
-    color: ZALVY_DARK,
+    color: BRAND_DARK,
   });
 
   // Top accent bar
@@ -39,7 +39,7 @@ function drawBackground(page: any, accentFont: PDFFont) {
     y: PAGE_HEIGHT - 8,
     width: PAGE_WIDTH,
     height: 8,
-    color: ZALVY_ACCENT,
+    color: BRAND_ACCENT,
   });
 
   // Bottom accent bar
@@ -48,7 +48,7 @@ function drawBackground(page: any, accentFont: PDFFont) {
     y: 0,
     width: PAGE_WIDTH,
     height: 8,
-    color: ZALVY_IRIS,
+    color: BRAND_IRIS,
   });
 
   // Subtle geometric pattern - circles
@@ -59,18 +59,18 @@ function drawBackground(page: any, accentFont: PDFFont) {
       x,
       y,
       size: 2,
-      color: ZALVY_ACCENT,
+      color: BRAND_ACCENT,
       opacity: 0.05,
     });
   }
 
-  // ZALVY watermark (large, subtle)
-  page.drawText("ZALVY", {
+  // Shribhuti watermark (large, subtle)
+  page.drawText("SHRIBHUTI", {
     x: PAGE_WIDTH / 2 - 180,
     y: PAGE_HEIGHT / 2 - 20,
     size: 120,
     font: accentFont,
-    color: ZALVY_ACCENT,
+    color: BRAND_ACCENT,
     opacity: 0.02,
     rotate: Math.PI / -12,
   });
@@ -84,7 +84,7 @@ function drawBorder(page: any) {
     width: PAGE_WIDTH - 40,
     height: PAGE_HEIGHT - 40,
     borderWidth: 2,
-    borderColor: ZALVY_ACCENT,
+    borderColor: BRAND_ACCENT,
     color: undefined,
   });
 
@@ -95,7 +95,7 @@ function drawBorder(page: any) {
     width: PAGE_WIDTH - 70,
     height: PAGE_HEIGHT - 70,
     borderWidth: 1,
-    borderColor: ZALVY_IRIS,
+    borderColor: BRAND_IRIS,
     color: undefined,
     opacity: 0.5,
   });
@@ -107,20 +107,60 @@ function drawCornerAccents(page: any) {
   const thickness = 3;
 
   // Top-left
-  page.drawLine({ start: { x: offset, y: PAGE_HEIGHT - offset }, end: { x: offset + size, y: PAGE_HEIGHT - offset }, thickness, color: ZALVY_ACCENT });
-  page.drawLine({ start: { x: offset, y: PAGE_HEIGHT - offset }, end: { x: offset, y: PAGE_HEIGHT - offset - size }, thickness, color: ZALVY_ACCENT });
+  page.drawLine({
+    start: { x: offset, y: PAGE_HEIGHT - offset },
+    end: { x: offset + size, y: PAGE_HEIGHT - offset },
+    thickness,
+    color: BRAND_ACCENT,
+  });
+  page.drawLine({
+    start: { x: offset, y: PAGE_HEIGHT - offset },
+    end: { x: offset, y: PAGE_HEIGHT - offset - size },
+    thickness,
+    color: BRAND_ACCENT,
+  });
 
   // Top-right
-  page.drawLine({ start: { x: PAGE_WIDTH - offset, y: PAGE_HEIGHT - offset }, end: { x: PAGE_WIDTH - offset - size, y: PAGE_HEIGHT - offset }, thickness, color: ZALVY_IRIS });
-  page.drawLine({ start: { x: PAGE_WIDTH - offset, y: PAGE_HEIGHT - offset }, end: { x: PAGE_WIDTH - offset, y: PAGE_HEIGHT - offset - size }, thickness, color: ZALVY_IRIS });
+  page.drawLine({
+    start: { x: PAGE_WIDTH - offset, y: PAGE_HEIGHT - offset },
+    end: { x: PAGE_WIDTH - offset - size, y: PAGE_HEIGHT - offset },
+    thickness,
+    color: BRAND_IRIS,
+  });
+  page.drawLine({
+    start: { x: PAGE_WIDTH - offset, y: PAGE_HEIGHT - offset },
+    end: { x: PAGE_WIDTH - offset, y: PAGE_HEIGHT - offset - size },
+    thickness,
+    color: BRAND_IRIS,
+  });
 
   // Bottom-left
-  page.drawLine({ start: { x: offset, y: offset }, end: { x: offset + size, y: offset }, thickness, color: ZALVY_IRIS });
-  page.drawLine({ start: { x: offset, y: offset }, end: { x: offset, y: offset + size }, thickness, color: ZALVY_IRIS });
+  page.drawLine({
+    start: { x: offset, y: offset },
+    end: { x: offset + size, y: offset },
+    thickness,
+    color: BRAND_IRIS,
+  });
+  page.drawLine({
+    start: { x: offset, y: offset },
+    end: { x: offset, y: offset + size },
+    thickness,
+    color: BRAND_IRIS,
+  });
 
   // Bottom-right
-  page.drawLine({ start: { x: PAGE_WIDTH - offset, y: offset }, end: { x: PAGE_WIDTH - offset - size, y: offset }, thickness, color: ZALVY_ACCENT });
-  page.drawLine({ start: { x: PAGE_WIDTH - offset, y: offset }, end: { x: PAGE_WIDTH - offset, y: offset + size }, thickness, color: ZALVY_ACCENT });
+  page.drawLine({
+    start: { x: PAGE_WIDTH - offset, y: offset },
+    end: { x: PAGE_WIDTH - offset - size, y: offset },
+    thickness,
+    color: BRAND_ACCENT,
+  });
+  page.drawLine({
+    start: { x: PAGE_WIDTH - offset, y: offset },
+    end: { x: PAGE_WIDTH - offset, y: offset + size },
+    thickness,
+    color: BRAND_ACCENT,
+  });
 }
 
 async function drawQRCode(page: any, data: string, x: number, y: number, size: number) {
@@ -128,7 +168,7 @@ async function drawQRCode(page: any, data: string, x: number, y: number, size: n
     width: size,
     margin: 1,
     color: {
-      dark: "#7ce2f0",
+      dark: "#E9EBEE",
       light: "#07090d00",
     },
   });
@@ -140,9 +180,9 @@ async function drawQRCode(page: any, data: string, x: number, y: number, size: n
     y,
     width: size,
     height: size,
-    color: ZALVY_DARK,
+    color: BRAND_DARK,
     borderWidth: 1,
-    borderColor: ZALVY_ACCENT,
+    borderColor: BRAND_ACCENT,
   });
 
   page.drawText("QR CODE", {
@@ -150,7 +190,7 @@ async function drawQRCode(page: any, data: string, x: number, y: number, size: n
     y: y + size / 2 - 5,
     size: 10,
     font: await page.getFont(),
-    color: ZALVY_ACCENT,
+    color: BRAND_ACCENT,
   });
 }
 
@@ -170,21 +210,21 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
   // Header section
   let y = PAGE_HEIGHT - 100;
 
-  // ZALVY Logo/Wordmark
-  page.drawText("ZALVY", {
+  // Shribhuti wordmark
+  page.drawText("SHRIBHUTI", {
     x: 60,
     y,
     size: 36,
     font: accentFont,
-    color: ZALVY_ACCENT,
+    color: BRAND_ACCENT,
   });
 
-  page.drawText("Building Intelligent Systems. Empowering Future Talent.", {
+  page.drawText("Building What Comes Next.", {
     x: 60,
     y: y - 30,
     size: 12,
     font: regularFont,
-    color: ZALVY_MEDIUM_GRAY,
+    color: BRAND_MEDIUM_GRAY,
   });
 
   // Certificate type badge
@@ -195,14 +235,14 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     y: y - 10,
     width: badgeWidth,
     height: 36,
-    color: ZALVY_ACCENT,
+    color: BRAND_ACCENT,
   });
   page.drawText(badgeText, {
     x: PAGE_WIDTH - 60 - badgeWidth / 2 - boldFont.widthOfTextAtSize(badgeText, 14) / 2,
     y: y + 2,
     size: 14,
     font: boldFont,
-    color: ZALVY_DARK,
+    color: BRAND_DARK,
   });
 
   y -= 100;
@@ -213,7 +253,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     y,
     size: 20,
     font: regularFont,
-    color: ZALVY_LIGHT_GRAY,
+    color: BRAND_LIGHT_GRAY,
   });
 
   y -= 50;
@@ -224,7 +264,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     y,
     size: 36,
     font: boldFont,
-    color: ZALVY_WHITE,
+    color: BRAND_WHITE,
   });
 
   y -= 50;
@@ -235,7 +275,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     y,
     size: 20,
     font: regularFont,
-    color: ZALVY_LIGHT_GRAY,
+    color: BRAND_LIGHT_GRAY,
   });
 
   y -= 40;
@@ -248,7 +288,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
       y,
       size: 28,
       font: boldFont,
-      color: ZALVY_ACCENT,
+      color: BRAND_ACCENT,
     });
     y -= 36;
   }
@@ -262,7 +302,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
       y,
       size: 16,
       font: regularFont,
-      color: ZALVY_MEDIUM_GRAY,
+      color: BRAND_MEDIUM_GRAY,
     });
     y -= 30;
   }
@@ -274,7 +314,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
       y,
       size: 14,
       font: regularFont,
-      color: ZALVY_MEDIUM_GRAY,
+      color: BRAND_MEDIUM_GRAY,
     });
     y -= 25;
   }
@@ -286,7 +326,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
       y,
       size: 14,
       font: regularFont,
-      color: ZALVY_MEDIUM_GRAY,
+      color: BRAND_MEDIUM_GRAY,
     });
     y -= 25;
   }
@@ -306,16 +346,16 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
   for (const detail of details) {
     const i = details.indexOf(detail);
     const x = detailX + i * detailWidth;
-    
+
     // Detail box
     page.drawRectangle({
       x: x - 10,
       y: y - 10,
       width: detailWidth - 10,
       height: 80,
-      color: ZALVY_DARK,
+      color: BRAND_DARK,
       borderWidth: 1,
-      borderColor: ZALVY_ACCENT,
+      borderColor: BRAND_ACCENT,
       opacity: 0.8,
     });
 
@@ -324,7 +364,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
       y: y + 45,
       size: 11,
       font: regularFont,
-      color: ZALVY_MEDIUM_GRAY,
+      color: BRAND_MEDIUM_GRAY,
     });
 
     page.drawText(detail.value, {
@@ -332,27 +372,27 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
       y: y + 15,
       size: 13,
       font: boldFont,
-      color: ZALVY_WHITE,
+      color: BRAND_WHITE,
     });
   }
 
   y -= 120;
 
   // QR Code section
-  const verificationUrl = `https://zalvy.com/verify?id=${data.certificateNumber}`;
+  const verificationUrl = `https://shribhuti.com/verify?id=${data.certificateNumber}`;
   const qrSize = 100;
   const qrX = PAGE_WIDTH / 2 - qrSize / 2;
-  
+
   await drawQRCode(page, verificationUrl, qrX, y, qrSize);
 
   y -= qrSize + 20;
 
-  page.drawText("Scan to verify authenticity", {
-    x: PAGE_WIDTH / 2 - regularFont.widthOfTextAtSize("Scan to verify authenticity", 12) / 2,
+  page.drawText("Scan to verify this credential", {
+    x: PAGE_WIDTH / 2 - regularFont.widthOfTextAtSize("Scan to verify this credential", 12) / 2,
     y,
     size: 12,
     font: regularFont,
-    color: ZALVY_MEDIUM_GRAY,
+    color: BRAND_MEDIUM_GRAY,
   });
 
   page.drawText(verificationUrl, {
@@ -360,12 +400,12 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     y: y - 20,
     size: 10,
     font: regularFont,
-    color: ZALVY_IRIS,
+    color: BRAND_IRIS,
   });
 
   // Footer signatures area
   y = 100;
-  
+
   // Signature lines
   const sigY = y;
   const sigWidth = 200;
@@ -377,14 +417,14 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     start: { x: startX, y: sigY },
     end: { x: startX + sigWidth, y: sigY },
     thickness: 1,
-    color: ZALVY_MEDIUM_GRAY,
+    color: BRAND_MEDIUM_GRAY,
   });
   page.drawText("Program Director", {
     x: startX + sigWidth / 2 - regularFont.widthOfTextAtSize("Program Director", 10) / 2,
     y: sigY - 20,
     size: 10,
     font: regularFont,
-    color: ZALVY_MEDIUM_GRAY,
+    color: BRAND_MEDIUM_GRAY,
   });
 
   // Right signature
@@ -393,24 +433,27 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
     start: { x: rightX, y: sigY },
     end: { x: rightX + sigWidth, y: sigY },
     thickness: 1,
-    color: ZALVY_MEDIUM_GRAY,
+    color: BRAND_MEDIUM_GRAY,
   });
   page.drawText("Technical Lead", {
     x: rightX + sigWidth / 2 - regularFont.widthOfTextAtSize("Technical Lead", 10) / 2,
     y: sigY - 20,
     size: 10,
     font: regularFont,
-    color: ZALVY_MEDIUM_GRAY,
+    color: BRAND_MEDIUM_GRAY,
   });
 
   // Final verification note at bottom
-  page.drawText(`Verification: zalvy.com/verify?id=${data.certificateNumber}  |  Hash: ${data.verificationHash}`, {
-    x: 60,
-    y: 35,
-    size: 8,
-    font: regularFont,
-    color: ZALVY_MEDIUM_GRAY,
-  });
+  page.drawText(
+    `Verification: shribhuti.com/verify?id=${data.certificateNumber}  |  Hash: ${data.verificationHash}`,
+    {
+      x: 60,
+      y: 35,
+      size: 8,
+      font: regularFont,
+      color: BRAND_MEDIUM_GRAY,
+    },
+  );
 
   const pdfBytes = await pdfDoc.save();
   return pdfBytes;

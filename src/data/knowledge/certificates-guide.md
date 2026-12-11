@@ -1,19 +1,20 @@
-# Zalvy Certificate Verification & Cryptographic Ledger
+# Shribhuti Certificate Verification
 
-Every credential issued by Zalvy is cryptographically signed and publicly verifiable to eliminate credential fraud and resume inflation.
+Every credential issued by Shribhuti carries a verification ID and a verification hash. Both are printed on the issued document, encoded in its QR code, and resolvable on the public verification page.
 
 ## Verification Features
 
-- **SHA-256 Digest**: Each certificate carries a unique 64-character hex hash computed over the student's name, track, score, and issue timestamp.
-- **Public Verification Endpoint**: Visit `/verify` and input any certificate hash or scan the credential QR code.
+- **Verification ID**: Each certificate carries a credential ID in the format `SHR-2026-XXXX`.
+- **Verification Hash**: Each certificate records a verification hash alongside its ID.
+- **Public Verification Page**: Visit `/verify` and enter the certificate ID, or scan the credential QR code.
 - **Verifiable Data Attributes**:
-  - Certificate ID & SHA-256 Hash
+  - Certificate ID & Verification Hash
   - Student Full Name
   - Program / Specialization Title
-  - Issue Date & Expiration Status
-  - Issuer Digital Signature
+  - Issue Date & Status
+  - Issuer
   - Verified Skills Checklist
 
 ## For Employers
 
-Employers can verify credentials programmatically using our API endpoint `POST /api/v1/ai/verify` or via the web verification page.
+Employers can verify credentials programmatically using our API endpoint `POST /api/v1/ai/verify` or via the web verification page. The endpoint requires a SHA-256 hash and fails closed: when no matching record is found, the certificate is reported as not verified rather than assumed valid.

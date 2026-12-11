@@ -33,7 +33,7 @@ export function DataTable<T extends object>({
   searchPlaceholder = "Search records...",
   filterOptions,
   onFilterChange,
-  exportFilename = "zalvy-export",
+  exportFilename = "shribhuti-export",
 }: DataTableProps<T>) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("ALL");
@@ -144,11 +144,11 @@ export function DataTable<T extends object>({
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="space-y-4 rounded-2xl border border-border bg-surface p-5 shadow-sm">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="animate-in fade-in slide-in-from-bottom-3 fixed right-6 bottom-6 z-50 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl dark:bg-white dark:text-slate-900">
-          <Check className="h-4 w-4 text-emerald-400 dark:text-emerald-600" />
+        <div className="animate-in fade-in slide-in-from-bottom-3 fixed right-6 bottom-6 z-50 flex items-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-xs font-semibold text-canvas shadow-xl">
+          <Check className="h-4 w-4 text-success" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -157,7 +157,7 @@ export function DataTable<T extends object>({
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
         {/* Search */}
         <div className="relative w-full sm:w-72">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
           <input
             type="text"
             value={searchTerm}
@@ -165,25 +165,25 @@ export function DataTable<T extends object>({
               setSearchTerm(e.target.value);
             }}
             placeholder={searchPlaceholder}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-4 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-indigo-500/40 focus:outline-none dark:border-slate-700/60 dark:bg-slate-800/60 dark:text-white"
+            className="w-full rounded-xl border border-border bg-surface-overlay py-2 pr-4 pl-9 text-xs text-foreground placeholder:text-foreground-subtle focus:ring-2 focus:ring-accent/40 focus:outline-none"
           />
         </div>
 
         {/* Filter & Exports */}
         <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
           {filterOptions && (
-            <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 dark:border-slate-700/60 dark:bg-slate-800/60">
-              <Filter className="h-3.5 w-3.5 text-slate-400" />
+            <div className="relative flex items-center gap-1 rounded-xl border border-border bg-surface-overlay px-3 py-1.5">
+              <Filter className="h-3.5 w-3.5 text-foreground-subtle" />
               <select
                 value={selectedFilter}
                 onChange={(e) => {
                   setSelectedFilter(e.target.value);
                   onFilterChange?.(e.target.value);
                 }}
-                className="cursor-pointer bg-transparent text-xs font-medium text-slate-700 focus:outline-none dark:text-slate-300"
+                className="cursor-pointer bg-transparent text-xs font-medium text-foreground-muted focus:outline-none"
               >
                 {filterOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-white dark:bg-slate-900">
+                  <option key={opt.value} value={opt.value} className="bg-surface">
                     {opt.label}
                   </option>
                 ))}
@@ -194,14 +194,14 @@ export function DataTable<T extends object>({
           <div className="flex items-center gap-1">
             <button
               onClick={exportCSV}
-              className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="flex items-center gap-1.5 rounded-xl bg-surface-overlay px-3 py-2 text-xs font-semibold text-foreground-muted transition-colors hover:bg-border"
             >
               <Download className="h-3.5 w-3.5" />
               <span>CSV</span>
             </button>
             <button
               onClick={exportJSON}
-              className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="flex items-center gap-1.5 rounded-xl bg-surface-overlay px-3 py-2 text-xs font-semibold text-foreground-muted transition-colors hover:bg-border"
             >
               <Download className="h-3.5 w-3.5" />
               <span>JSON</span>
@@ -211,16 +211,16 @@ export function DataTable<T extends object>({
       </div>
 
       {/* Table Element */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-200 bg-slate-50 font-semibold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+          <thead className="border-b border-border bg-surface-overlay font-semibold tracking-wider text-foreground-subtle uppercase">
             <tr>
               <th className="w-10 p-3 text-center">
                 <input
                   type="checkbox"
                   checked={selectedRows.size === paginatedData.length && paginatedData.length > 0}
                   onChange={toggleSelectAll}
-                  className="cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-700"
+                  className="cursor-pointer rounded border-border-strong text-iris focus:ring-accent"
                 />
               </th>
               {columns.map((col, idx) => (
@@ -229,7 +229,7 @@ export function DataTable<T extends object>({
                     onClick={() => {
                       if (col.sortable) handleSort(col.accessorKey);
                     }}
-                    className={`flex items-center gap-1.5 ${col.sortable ? "cursor-pointer hover:text-slate-900 dark:hover:text-white" : ""}`}
+                    className={`flex items-center gap-1.5 ${col.sortable ? "cursor-pointer hover:text-foreground" : ""}`}
                   >
                     <span>{col.header}</span>
                     {col.sortable && <ArrowUpDown className="h-3 w-3 opacity-60" />}
@@ -238,13 +238,13 @@ export function DataTable<T extends object>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 font-medium text-slate-700 dark:divide-slate-800/60 dark:text-slate-300">
+          <tbody className="divide-y divide-border font-medium text-foreground-muted">
             {paginatedData.length > 0 ? (
               paginatedData.map((row, rowIdx) => (
                 <tr
                   key={rowIdx}
-                  className={`transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40 ${
-                    selectedRows.has(rowIdx) ? "bg-indigo-500/5 dark:bg-indigo-500/10" : ""
+                  className={`transition-colors hover:bg-surface-overlay/80 hover:bg-surface-raised/40 ${
+                    selectedRows.has(rowIdx) ? "bg-iris/10" : ""
                   }`}
                 >
                   <td className="p-3 text-center">
@@ -254,7 +254,7 @@ export function DataTable<T extends object>({
                       onChange={() => {
                         toggleSelectRow(rowIdx);
                       }}
-                      className="cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-700"
+                      className="cursor-pointer rounded border-border-strong text-iris focus:ring-accent"
                     />
                   </td>
                   {columns.map((col, colIdx) => (
@@ -270,7 +270,7 @@ export function DataTable<T extends object>({
               ))
             ) : (
               <tr>
-                <td colSpan={columns.length + 1} className="p-8 text-center text-slate-400">
+                <td colSpan={columns.length + 1} className="p-8 text-center text-foreground-subtle">
                   No records matching search or filters.
                 </td>
               </tr>
@@ -280,7 +280,7 @@ export function DataTable<T extends object>({
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex items-center justify-between pt-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between pt-2 text-xs text-foreground-subtle">
         <span>
           Showing {filteredData.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} to{" "}
           {Math.min(currentPage * pageSize, filteredData.length)} of {filteredData.length} records
@@ -291,11 +291,11 @@ export function DataTable<T extends object>({
             onClick={() => {
               setCurrentPage(currentPage - 1);
             }}
-            className="rounded-lg border border-slate-200 p-1.5 transition-colors hover:bg-slate-100 disabled:opacity-40 dark:border-slate-800 dark:hover:bg-slate-800"
+            className="rounded-lg border border-border p-1.5 transition-colors hover:bg-surface-overlay disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="px-3 font-semibold text-slate-900 dark:text-white">
+          <span className="px-3 font-semibold text-foreground">
             Page {currentPage} of {totalPages}
           </span>
           <button
@@ -303,7 +303,7 @@ export function DataTable<T extends object>({
             onClick={() => {
               setCurrentPage(currentPage + 1);
             }}
-            className="rounded-lg border border-slate-200 p-1.5 transition-colors hover:bg-slate-100 disabled:opacity-40 dark:border-slate-800 dark:hover:bg-slate-800"
+            className="rounded-lg border border-border p-1.5 transition-colors hover:bg-surface-overlay disabled:opacity-40"
           >
             <ChevronRight className="h-4 w-4" />
           </button>

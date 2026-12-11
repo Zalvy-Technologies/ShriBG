@@ -7,7 +7,7 @@
       "startServerReadyTimeout": 60000,
       "url": [
         "http://localhost:3000",
-        "http://localhost:3000/platform",
+        "http://localhost:3000/technology",
         "http://localhost:3000/contact",
         "http://localhost:3000/about",
         "http://localhost:3000/verify"
@@ -19,121 +19,121 @@
     "assert": {
       "assertions": {
         "categories:performance": [
-          "warn",
+          "error",
           {
             "minScore": 0.8
           }
         ],
         "categories:accessibility": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "categories:best-practices": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "categories:seo": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "largest-contentful-paint": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 4000
           }
         ],
         "first-input-delay": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 200
           }
         ],
         "cumulative-layout-shift": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 0.2
           }
         ],
         "interactive": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 5000
           }
         ],
         "total-byte-weight": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 2500000
           }
         ],
         "script-bootup-time-is-not-too-long": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 1500
           }
         ],
         "mainthread-work-breakdown": [
-          "warn",
+          "error",
           {
             "maxNumericValue": 4000
           }
         ],
         "uses-long-cache-ttl": [
-          "warn",
+          "error",
           {
             "minScore": 0.8
           }
         ],
         "uses-text-compression": [
-          "warn",
+          "error",
           {
             "minScore": 0.8
           }
         ],
         "offscreen-images": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "modern-image-formats": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "viewport": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "document-title": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "meta-description": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "html-has-lang": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }
         ],
         "image-alt": [
-          "warn",
+          "error",
           {
             "minScore": 0.9
           }

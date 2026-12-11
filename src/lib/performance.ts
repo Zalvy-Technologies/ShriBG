@@ -1,5 +1,5 @@
 /**
- * ZALVY — Performance utilities.
+ * SHRIBHUTI — Performance utilities.
  *
  * Tree-shakeable primitives for:
  *  - Web Vitals reporting (CWV → analytics pipeline)
@@ -9,6 +9,8 @@
  *
  * @module lib/performance
  */
+
+import { csrfHeaders } from "@/lib/security/csrf-client";
 
 // ─────────────────────── PERFORMANCE BUDGET ───────────────────────
 /** Hard limits enforced at build time and monitored at runtime. */
@@ -53,7 +55,11 @@ export interface WebVitalMetric {
 
 /**
  * Sends a Web Vitals metric to the analytics endpoint.
- * Uses `navigator.sendBeacon` for fire-and-forget reliability during unload.
+ *
+ * Uses `fetch` with `keepalive` rather than `sendBeacon`: the proxy enforces
+ * double-submit CSRF on every POST, and `sendBeacon` cannot attach the
+ * `x-csrf-token` header — beacons were silently rejected with 403. `keepalive`
+ * keeps the unload-safe fire-and-forget property.
  *
  * @example
  * ```ts
@@ -74,16 +80,13 @@ export function sendVitalMetric(metric: WebVitalMetric): void {
     ts: Date.now(),
   });
 
-  // Prefer sendBeacon (non-blocking), fall back to fetch with keepalive.
-  if (typeof navigator !== "undefined" && "sendBeacon" in navigator) {
-    navigator.sendBeacon("/api/vitals", body);
-  } else if (typeof fetch !== "undefined") {
+  if (typeof fetch !== "undefined") {
     void fetch("/api/vitals", {
       method: "POST",
       body,
       keepalive: true,
-      headers: { "Content-Type": "application/json" },
-    });
+      headers: { "Content-Type": "application/json", ...csrfHeaders() },
+    }).catch(() => undefined);
   }
 }
 
@@ -96,7 +99,7 @@ export const PRECONNECT_ORIGINS = [
 ] as const;
 
 /** Routes likely to be navigated next — prefetched on idle. */
-export const PREFETCH_ROUTES = ["/services", "/contact", "/platform/agents"] as const;
+export const PREFETCH_ROUTES = ["/companies", "/contact", "/technology"] as const;
 
 /**
  * Injects `<link rel="prefetch">` into `<head>` for a route.
@@ -131,7 +134,7 @@ export function prefetchRoute(href: string): void {
 export const IMAGE_BREAKPOINTS = [640, 750, 828, 1080, 1200, 1920, 2048, 3840] as const;
 
 /**
- * Returns a sizes string optimised for the ZALVY grid layout.
+ * Returns a sizes string optimised for the SHRIBHUTI grid layout.
  * This eliminates layout shift by giving the browser correct size hints.
  */
 export function responsiveSizes(

@@ -87,7 +87,7 @@ describe("Repositories & Domain Services", () => {
     const parseRes = CreateLeadDto.parse({
       intent: "enterprise",
       name: "Bob Dev",
-      email: "bob@zalvy.dev",
+      email: "bob@shribhuti.dev",
       message: "Enterprise inquiry regarding custom AI chatbot development.",
     });
 
@@ -97,7 +97,7 @@ describe("Repositories & Domain Services", () => {
     // First submission
     const firstRes = await leadService.processLead(parseRes.dto, "127.0.0.1");
     expect(firstRes.duplicate).toBe(false);
-    expect(firstRes.response.email).toBe("bob@zalvy.dev");
+    expect(firstRes.response.email).toBe("bob@shribhuti.dev");
 
     // Immediate second submission should mark duplicate
     const secondRes = await leadService.processLead(parseRes.dto, "127.0.0.1");

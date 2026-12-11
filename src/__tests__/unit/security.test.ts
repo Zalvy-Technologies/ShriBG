@@ -36,14 +36,14 @@ describe("Security & Sanitization Suite", () => {
   });
 
   test("sanitizeEmail cleans whitespace and lowercases email", () => {
-    expect(sanitizeEmail("  USER@ZALVY.COM \t")).toBe("user@zalvy.com");
+    expect(sanitizeEmail("  USER@SHRIBHUTI.COM \t")).toBe("user@shribhuti.com");
     expect(sanitizeEmail(123)).toBe("");
   });
 
   test("sanitizeUrl allows only safe HTTP/HTTPS/mailto or relative URLs", () => {
     expect(sanitizeUrl("javascript:alert(1)")).toBe("");
     expect(sanitizeUrl("data:text/html,hack")).toBe("");
-    expect(sanitizeUrl("https://zalvy.com/docs")).toBe("https://zalvy.com/docs");
+    expect(sanitizeUrl("https://shribhuti.com/docs")).toBe("https://shribhuti.com/docs");
     expect(sanitizeUrl("/about")).toBe("/about");
   });
 
@@ -65,13 +65,13 @@ describe("Security & Sanitization Suite", () => {
 
 describe("Validation Primitives", () => {
   test("validateEmail verifies RFC email formats", () => {
-    expect(validateEmail("user@zalvy.com").success).toBe(true);
+    expect(validateEmail("user@shribhuti.com").success).toBe(true);
     expect(validateEmail("invalid-email").success).toBe(false);
     expect(validateEmail("").success).toBe(false);
   });
 
   test("validateName checks min/max length constraints", () => {
-    expect(validateName("Zalvy Engineer").success).toBe(true);
+    expect(validateName("Shribhuti Engineer").success).toBe(true);
     expect(validateName("A", 2, 50).success).toBe(false);
     expect(validateName("A".repeat(300), 2, 200).success).toBe(false);
   });

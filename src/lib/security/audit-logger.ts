@@ -1,5 +1,5 @@
 /**
- * ZALVY — Security Audit Logging & Telemetry Engine.
+ * SHRIBHUTI — Security Audit Logging & Telemetry Engine.
  *
  * Emits structured JSON security audit events suitable for cloud log aggregation
  * (Datadog, GCP Cloud Logging, AWS CloudWatch, Splunk) and SIEM systems.
@@ -49,7 +49,7 @@ export function logAuditEvent(payload: AuditEventPayload): void {
 
   const logRecord = {
     timestamp,
-    service: "zalvy-platform",
+    service: "shribhuti-platform",
     environment: process.env.NODE_ENV,
     eventType: payload.eventType,
     severity: payload.severity,

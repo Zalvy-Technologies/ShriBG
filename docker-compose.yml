@@ -6,7 +6,7 @@ services:
       - "3000:3000"
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://zalvy:${POSTGRES_PASSWORD:-zalvy_dev_password}@db:5432/zalvy?schema=public
+      DATABASE_URL: postgresql://shribhuti:${POSTGRES_PASSWORD:-shribhuti_dev_password}@db:5432/shribhuti?schema=public
       AI_DEFAULT_PROVIDER: ${AI_DEFAULT_PROVIDER:-ollama}
       OLLAMA_BASE_URL: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
@@ -21,14 +21,14 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: zalvy
-      POSTGRES_USER: zalvy
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zalvy_dev_password}
+      POSTGRES_DB: shribhuti
+      POSTGRES_USER: shribhuti
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shribhuti_dev_password}
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./db/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U zalvy -d zalvy"]
+      test: ["CMD-SHELL", "pg_isready -U shribhuti -d shribhuti"]
       interval: 10s
       timeout: 5s
       retries: 5

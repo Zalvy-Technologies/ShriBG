@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /**
- * ZALVY — Web App Manifest.
+ * SHRIBHUTI GROUP — Web App Manifest.
  *
  * Enables PWA install-ability, splash screens, and themed browser chrome.
  * Generated at build time via Next.js App Router convention → `/manifest.webmanifest`.
@@ -10,22 +10,17 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ZALVY — Building Intelligent Systems",
-    short_name: "ZALVY",
+    name: "SHRIBHUTI GROUP — Building What Comes Next.",
+    short_name: "Shribhuti",
     description:
-      "AI agents, enterprise automation, developer tooling, and internship programs. Building intelligent systems, empowering future talent.",
+      "A technology-driven business group creating intelligent technology, developing practical talent, and building scalable ventures.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#07090d",
-    theme_color: "#07090d",
-    categories: ["business", "technology", "productivity"],
+    background_color: "#06070B",
+    theme_color: "#06070B",
+    categories: ["business", "technology", "education"],
     icons: [
-      {
-        src: "/icons/zalvy-final.png",
-        type: "image/png",
-        sizes: "512x512",
-      },
       {
         src: "/icons/favicon.svg",
         type: "image/svg+xml",

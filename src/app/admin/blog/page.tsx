@@ -24,7 +24,7 @@ const mockPosts: BlogPostRecord[] = [
     viewsCount: 4280,
     readTimeMinutes: 5,
     publishedAt: "2026-07-01",
-    metaTitle: "High-Throughput Micro-Frontends Guide | Zalvy",
+    metaTitle: "High-Throughput Micro-Frontends Guide | Shribhuti",
   },
   {
     id: "BLOG-2",
@@ -34,7 +34,7 @@ const mockPosts: BlogPostRecord[] = [
     viewsCount: 2910,
     readTimeMinutes: 4,
     publishedAt: "2026-07-12",
-    metaTitle: "AI Talent Verification Platform | Zalvy Engineering",
+    metaTitle: "AI Talent Verification Platform | Shribhuti Engineering",
   },
   {
     id: "BLOG-3",
@@ -107,8 +107,8 @@ export default function AdminBlogPage() {
       sortable: true,
       cell: (row) => (
         <div>
-          <span className="block font-bold text-slate-900 dark:text-white">{row.title}</span>
-          <span className="font-mono text-[11px] text-slate-400">/{row.slug}</span>
+          <span className="block font-bold text-foreground">{row.title}</span>
+          <span className="font-mono text-[11px] text-foreground-subtle">/{row.slug}</span>
         </div>
       ),
     },
@@ -120,8 +120,8 @@ export default function AdminBlogPage() {
         <span
           className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
             row.status === "PUBLISHED"
-              ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
-              : "border border-amber-500/20 bg-amber-500/10 text-amber-600"
+              ? "border border-success/20 bg-success/10 text-success"
+              : "border border-warning/20 bg-warning/10 text-warning"
           }`}
         >
           {row.status}
@@ -133,7 +133,7 @@ export default function AdminBlogPage() {
       accessorKey: "viewsCount",
       sortable: true,
       cell: (row) => (
-        <span className="font-semibold text-slate-900 dark:text-white">
+        <span className="font-semibold text-foreground">
           {row.viewsCount.toLocaleString()}
         </span>
       ),
@@ -142,7 +142,7 @@ export default function AdminBlogPage() {
       header: "Read Time",
       accessorKey: "readTimeMinutes",
       cell: (row) => (
-        <span className="text-slate-500 dark:text-slate-400">{row.readTimeMinutes} mins</span>
+        <span className="text-foreground-subtle">{row.readTimeMinutes} mins</span>
       ),
     },
     {
@@ -154,8 +154,8 @@ export default function AdminBlogPage() {
           }}
           className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
             row.status === "PUBLISHED"
-              ? "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800"
-              : "bg-indigo-600 text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-500"
+              ? "bg-surface-overlay text-foreground-muted hover:bg-border"
+              : "bg-accent text-accent-foreground shadow-md shadow-accent/20 hover:brightness-105"
           }`}
         >
           {row.status === "PUBLISHED" ? "Unpublish" : "Publish Article"}
@@ -168,10 +168,10 @@ export default function AdminBlogPage() {
     <div className="animate-in fade-in space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Blog CMS & Editorial Studio
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-foreground-subtle">
             Manage editorial posts, SEO metadata, reading times, and publication states.
           </p>
         </div>
@@ -180,7 +180,7 @@ export default function AdminBlogPage() {
           onClick={() => {
             setShowEditorModal(true);
           }}
-          className="flex items-center gap-2 self-start rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-500"
+          className="flex items-center gap-2 self-start rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-accent-foreground shadow-md shadow-accent/20 transition-all hover:brightness-105"
         >
           <Plus className="h-4 w-4" />
           <span>New Article Draft</span>
@@ -191,22 +191,22 @@ export default function AdminBlogPage() {
         data={posts}
         columns={columns}
         searchPlaceholder="Search post titles or slugs..."
-        exportFilename="zalvy-blog-posts"
+        exportFilename="shribhuti-blog-posts"
       />
 
       {showEditorModal && (
-        <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+        <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-surface-overlay/80 p-4 backdrop-blur-sm">
           <form
             onSubmit={handleSavePost}
-            className="w-full max-w-2xl space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+            className="w-full max-w-2xl space-y-4 rounded-3xl border border-border bg-surface p-6 shadow-2xl"
           >
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-bold text-foreground">
               Create New Editorial Article
             </h3>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-slate-500">Article Title</label>
+                <label className="text-xs font-semibold text-foreground-subtle">Article Title</label>
                 <input
                   type="text"
                   required
@@ -215,12 +215,12 @@ export default function AdminBlogPage() {
                     setTitle(e.target.value);
                   }}
                   placeholder="e.g. Scaling Real-Time WebSocket Infrastructure"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:outline-none dark:border-slate-700/60 dark:bg-slate-800/60 dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-overlay px-3.5 py-2 text-xs text-foreground focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-500">
+                <label className="text-xs font-semibold text-foreground-subtle">
                   Content Body (Markdown Supported)
                 </label>
                 <textarea
@@ -230,12 +230,12 @@ export default function AdminBlogPage() {
                     setContent(e.target.value);
                   }}
                   placeholder="Write editorial content here..."
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs text-slate-900 focus:outline-none dark:border-slate-700/60 dark:bg-slate-800/60 dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-overlay p-3.5 font-mono text-xs text-foreground focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-500">SEO Meta Title</label>
+                <label className="text-xs font-semibold text-foreground-subtle">SEO Meta Title</label>
                 <input
                   type="text"
                   value={metaTitle}
@@ -243,24 +243,24 @@ export default function AdminBlogPage() {
                     setMetaTitle(e.target.value);
                   }}
                   placeholder="SEO optimized browser tab title"
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:outline-none dark:border-slate-700/60 dark:bg-slate-800/60 dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-border bg-surface-overlay px-3.5 py-2 text-xs text-foreground focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-slate-100 pt-2 dark:border-slate-800">
+            <div className="flex justify-end gap-2 border-t border-border pt-2">
               <button
                 type="button"
                 onClick={() => {
                   setShowEditorModal(false);
                 }}
-                className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                className="rounded-xl bg-surface-overlay px-4 py-2 text-xs font-semibold text-foreground-muted"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/20"
+                className="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground shadow-md shadow-accent/20"
               >
                 Save Draft
               </button>

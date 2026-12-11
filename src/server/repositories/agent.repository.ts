@@ -1,5 +1,5 @@
 /**
- * ZALVY — AI Agent Repository Pattern.
+ * SHRIBHUTI — AI Agent Repository Pattern.
  *
  * Repository interface and in-memory provider for AI Agent deployments.
  *

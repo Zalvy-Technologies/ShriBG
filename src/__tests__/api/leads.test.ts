@@ -55,7 +55,7 @@ describe("POST /api/leads", () => {
     formData.append("company", "Acme Corp");
     formData.append(
       "message",
-      "We are interested in deploying ZALVY AI Agents across our engineering organization.",
+      "We are interested in deploying SHRIBHUTI AI Agents across our engineering organization.",
     );
 
     const request = new NextRequest("http://localhost:3000/api/leads", {

@@ -23,7 +23,7 @@ const BASE_STYLES = `
   .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
   .card { background: #ffffff; border-radius: 16px; border: 1px solid #e8e4dd; overflow: hidden; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06); }
   .header { background: linear-gradient(135deg, #07090d 0%, #1a1f2e 100%); padding: 32px; text-align: center; }
-  .logo { color: #7ce2f0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .logo { color: #F0F1F3; font-size: 24px; font-weight: 600; letter-spacing: 0.055em; text-decoration: none; display: inline-block; }
   .tagline { color: #96a5b8; font-size: 14px; margin-top: 8px; }
   .content { padding: 32px; }
   .title { font-size: 24px; font-weight: 600; color: #07090d; margin-bottom: 16px; letter-spacing: -0.02em; }
@@ -33,12 +33,12 @@ const BASE_STYLES = `
   .detail-row:last-child { border-bottom: none; }
   .detail-label { color: #718096; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
   .detail-value { color: #1a1a2e; font-size: 14px; font-weight: 500; text-align: right; }
-  .btn { display: inline-block; background: linear-gradient(135deg, #7ce2f0 0%, #60a5fa 100%); color: #07090d; font-weight: 600; font-size: 14px; padding: 14px 28px; border-radius: 10px; text-decoration: none; text-align: center; box-shadow: 0 4px 16px rgba(124, 226, 240, 0.3); }
+  .btn { display: inline-block; background: #111216; color: #ffffff; font-weight: 600; font-size: 14px; padding: 14px 28px; border-radius: 10px; text-decoration: none; text-align: center; box-shadow: 0 4px 16px rgba(17, 18, 22, 0.25); }
   .btn:hover { opacity: 0.95; }
   .footer { padding: 24px 32px; background: #faf9f6; border-top: 1px solid #e8e4dd; text-align: center; }
   .footer-text { color: #96a5b8; font-size: 12px; line-height: 1.6; }
   .footer-links { margin-top: 12px; }
-  .footer-links a { color: #60a5fa; text-decoration: none; margin: 0 8px; font-size: 12px; }
+  .footer-links a { color: #2563EB; text-decoration: underline; margin: 0 8px; font-size: 12px; }
   .badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
   .badge-success { background: #dcfce7; color: #166534; }
   .badge-warning { background: #fef3c7; color: #92400e; }
@@ -64,22 +64,22 @@ function wrapTemplate(content: string, preheader = ""): string {
       <div class="container">
         <div class="card">
           <div class="header">
-            <div class="logo">ZALVY</div>
-            <div class="tagline">Building Intelligent Systems. Empowering Future Talent.</div>
+            <a href="https://shribhuti.com" class="logo">SHRIBHUTI GROUP</a>
+            <div class="tagline">Building What Comes Next.</div>
           </div>
           <div class="content">
             ${content}
           </div>
           <div class="footer">
             <p class="footer-text">
-              This email was sent to you by ZALVY Technologies.<br>
-              © ${new Date().getFullYear()} ZALVY Technologies. All rights reserved.
+              This email was sent to you by Shribhuti Technologies.<br>
+              © ${new Date().getFullYear()} Shribhuti Technologies. All rights reserved.
             </p>
             <div class="footer-links">
-              <a href="https://zalvy.com">Website</a>
-              <a href="https://zalvy.com/legal/privacy">Privacy</a>
-              <a href="https://zalvy.com/legal/terms">Terms</a>
-              <a href="mailto:hello@zalvy.com">Contact</a>
+              <a href="https://shribhuti.com">Website</a>
+              <a href="https://shribhuti.com/legal/privacy">Privacy</a>
+              <a href="https://shribhuti.com/legal/terms">Terms</a>
+              <a href="mailto:hello@shribhuti.com">Contact</a>
             </div>
           </div>
         </div>
@@ -91,8 +91,8 @@ function wrapTemplate(content: string, preheader = ""): string {
 
 export function offerLetterTemplate(data: EmailTemplateData): string {
   const content = `
-    <h1 class="title">Welcome to ZALVY, ${data.recipientName || "Intern"} 🎉</h1>
-    <p class="body">We're thrilled to extend an offer for you to join the <strong>${data.internshipTitle || "ZALVY Internship Program"}</strong>. Your background and potential stood out, and we're excited about what you'll build with us.</p>
+    <h1 class="title">Welcome to Shribhuti, ${data.recipientName || "Intern"}</h1>
+    <p class="body">We're thrilled to extend an offer for you to join the <strong>${data.internshipTitle || "Shribhuti Internship Program"}</strong>. Your background and potential stood out, and we're excited about what you'll build with us.</p>
     
     <div class="divider"></div>
     
@@ -127,19 +127,22 @@ export function offerLetterTemplate(data: EmailTemplateData): string {
     </ol>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.zalvy.com/onboarding"}" class="btn">Accept Offer & Begin Onboarding</a>
+      <a href="${data.dashboardUrl || "https://app.shribhuti.com/onboarding"}" class="btn">Accept Offer & Begin Onboarding</a>
     </div>
     
     <p class="body" style="font-size: 13px; color: #718096;">This offer expires in 7 days. Questions? Reply to this email — a real engineer will respond.</p>
   `;
 
-  return wrapTemplate(content, `ZALVY Offer Letter: ${data.internshipTitle || "Internship Position"}`);
+  return wrapTemplate(
+    content,
+    `Shribhuti Offer Letter: ${data.internshipTitle || "Internship Position"}`,
+  );
 }
 
 export function projectAssignmentTemplate(data: EmailTemplateData): string {
   const content = `
     <h1 class="title">Your Project Assignment: ${data.projectTitle || "New Project"}</h1>
-    <p class="body">Welcome to your project, ${data.recipientName || "Intern"}! Your mentor <strong>${data.mentorName || "your assigned mentor"}</strong> has scoped a production-ready project for you.</p>
+    <p class="body">Welcome to your project, ${data.recipientName || "Intern"}. Your mentor <strong>${data.mentorName || "your assigned mentor"}</strong> has scoped a production-ready project for you.</p>
     
     <div class="divider"></div>
     
@@ -157,7 +160,7 @@ export function projectAssignmentTemplate(data: EmailTemplateData): string {
     </div>
     <div class="detail-row">
       <span class="detail-label">Repository</span>
-      <span class="detail-value">GitHub: zalvy/${data.projectTitle?.toLowerCase().replace(/\s+/g, "-") || "intern-project"}</span>
+      <span class="detail-value">GitHub: shribhuti/${data.projectTitle?.toLowerCase().replace(/\s+/g, "-") || "intern-project"}</span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Timeline</span>
@@ -174,7 +177,7 @@ export function projectAssignmentTemplate(data: EmailTemplateData): string {
     </ol>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://github.com/zalvy"}" class="btn">Open Project Repository</a>
+      <a href="${data.dashboardUrl || "https://github.com/shribhuti"}" class="btn">Open Project Repository</a>
     </div>
   `;
 
@@ -183,8 +186,8 @@ export function projectAssignmentTemplate(data: EmailTemplateData): string {
 
 export function completionEmailTemplate(data: EmailTemplateData): string {
   const content = `
-    <h1 class="title">Congratulations, ${data.recipientName || "Graduate"}! 🎓</h1>
-    <p class="body">You've successfully completed the ZALVY Internship Program. You shipped production code, contributed to our platform, and grew as an engineer. We're proud of what you've accomplished.</p>
+    <h1 class="title">Congratulations, ${data.recipientName || "Graduate"}</h1>
+    <p class="body">You've successfully completed the Shribhuti Internship Program. You shipped production code, contributed to our platform, and grew as an engineer. We're proud of what you've accomplished.</p>
     
     <div class="divider"></div>
     
@@ -194,7 +197,7 @@ export function completionEmailTemplate(data: EmailTemplateData): string {
     
     <div class="detail-row">
       <span class="detail-label">Certificate</span>
-      <span class="detail-value">${data.certificateNumber || "ZLV-2026-XXXX"}</span>
+      <span class="detail-value">${data.certificateNumber || "SHR-2026-XXXX"}</span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Verification Hash</span>
@@ -202,7 +205,7 @@ export function completionEmailTemplate(data: EmailTemplateData): string {
     </div>
     <div class="detail-row">
       <span class="detail-label">Verification URL</span>
-      <span class="detail-value"><a href="${data.verificationUrl || "https://zalvy.com/verify"}" style="color: #60a5fa;">zalvy.com/verify</a></span>
+      <span class="detail-value"><a href="${data.verificationUrl || "https://shribhuti.com/verify"}" style="color: #2563EB;">shribhuti.com/verify</a></span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Project Completed</span>
@@ -211,16 +214,19 @@ export function completionEmailTemplate(data: EmailTemplateData): string {
     
     <div class="divider"></div>
     
-    <p class="body">Your digital certificate is cryptographically signed and verifiable by any employer. Share the verification link above on LinkedIn, your resume, or with recruiters.</p>
+    <p class="body">Your digital certificate carries a verification ID and hash, and any employer can check it at the verification link above. Share that link on LinkedIn, your resume, or with recruiters.</p>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.verificationUrl || "https://zalvy.com/verify"}" class="btn">View & Share Your Certificate</a>
+      <a href="${data.verificationUrl || "https://shribhuti.com/verify"}" class="btn">View & Share Your Certificate</a>
     </div>
     
-    <p class="body">Over 80% of ZALVY interns receive full-time offers. If you're interested in continuing with us, reply to this email and we'll connect you with the hiring team.</p>
+    <p class="body">If you're interested in continuing with us, reply to this email and we'll connect you with the hiring team.</p>
   `;
 
-  return wrapTemplate(content, `ZALVY Internship Completed: ${data.certificateNumber || "Certificate"}`);
+  return wrapTemplate(
+    content,
+    `Shribhuti Internship Completed: ${data.certificateNumber || "Certificate"}`,
+  );
 }
 
 export function paymentReminderTemplate(data: EmailTemplateData): string {
@@ -248,7 +254,7 @@ export function paymentReminderTemplate(data: EmailTemplateData): string {
     <p class="body">Please upload your payment proof (bank screenshot, transaction ID) to the dashboard within 48 hours to avoid delays.</p>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.zalvy.com/payments"}" class="btn">Upload Payment Proof</a>
+      <a href="${data.dashboardUrl || "https://app.shribhuti.com/payments"}" class="btn">Upload Payment Proof</a>
     </div>
   `;
 
@@ -257,7 +263,7 @@ export function paymentReminderTemplate(data: EmailTemplateData): string {
 
 export function paymentVerifiedTemplate(data: EmailTemplateData): string {
   const content = `
-    <h1 class="title">Payment Verified ✅</h1>
+    <h1 class="title">Payment Verified</h1>
     <p class="body">Hi ${data.recipientName || "Intern"}, your payment proof has been verified and your stipend of <strong>${data.stipend || "$9,800"}</strong> has been processed successfully.</p>
     
     <div class="divider"></div>
@@ -281,7 +287,7 @@ export function paymentVerifiedTemplate(data: EmailTemplateData): string {
     
     <div class="divider"></div>
     
-    <p class="body">Funds will appear in your account within 1-2 business days. Thank you for your continued contributions to ZALVY!</p>
+    <p class="body">Funds will appear in your account within 1-2 business days. Thank you for your continued contributions to Shribhuti.</p>
   `;
 
   return wrapTemplate(content, `Payment Confirmed: ${data.stipend || "Stipend"}`);
@@ -289,8 +295,8 @@ export function paymentVerifiedTemplate(data: EmailTemplateData): string {
 
 export function enterpriseLeadNotificationTemplate(data: EmailTemplateData): string {
   const content = `
-    <h1 class="title">New Enterprise Inquiry 📥</h1>
-    <p class="body">A new enterprise lead has been submitted via the ZALVY contact form.</p>
+    <h1 class="title">New Enterprise Inquiry</h1>
+    <p class="body">A new enterprise lead has been submitted via the Shribhuti contact form.</p>
     
     <div class="divider"></div>
     
@@ -300,7 +306,7 @@ export function enterpriseLeadNotificationTemplate(data: EmailTemplateData): str
     </div>
     <div class="detail-row">
       <span class="detail-label">Email</span>
-      <span class="detail-value"><a href="mailto:${data.companyName || "—"}" style="color: #60a5fa;">${data.companyName || "—"}</a></span>
+      <span class="detail-value"><a href="mailto:${data.companyName || "—"}" style="color: #2563EB;">${data.companyName || "—"}</a></span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Company</span>
@@ -317,7 +323,7 @@ export function enterpriseLeadNotificationTemplate(data: EmailTemplateData): str
     <div class="code-block">${data.projectDescription || "No message provided"}</div>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.zalvy.com/admin/leads"}" class="btn">View in Dashboard</a>
+      <a href="${data.dashboardUrl || "https://app.shribhuti.com/admin/leads"}" class="btn">View in Dashboard</a>
     </div>
   `;
 
@@ -326,8 +332,8 @@ export function enterpriseLeadNotificationTemplate(data: EmailTemplateData): str
 
 export function internshipApplicationNotificationTemplate(data: EmailTemplateData): string {
   const content = `
-    <h1 class="title">New Internship Application 📝</h1>
-    <p class="body">A new application has been submitted for the ZALVY Internship Program.</p>
+    <h1 class="title">New Internship Application</h1>
+    <p class="body">A new application has been submitted for the Shribhuti Internship Program.</p>
     
     <div class="divider"></div>
     
@@ -337,11 +343,11 @@ export function internshipApplicationNotificationTemplate(data: EmailTemplateDat
     </div>
     <div class="detail-row">
       <span class="detail-label">Email</span>
-      <span class="detail-value"><a href="mailto:${data.companyName || "—"}" style="color: #60a5fa;">${data.companyName || "—"}</a></span>
+      <span class="detail-value"><a href="mailto:${data.companyName || "—"}" style="color: #2563EB;">${data.companyName || "—"}</a></span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Program</span>
-      <span class="detail-value">${data.internshipTitle || "ZALVY Internship"}</span>
+      <span class="detail-value">${data.internshipTitle || "Shribhuti Internship"}</span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Cohort</span>
@@ -351,7 +357,7 @@ export function internshipApplicationNotificationTemplate(data: EmailTemplateDat
     <div class="divider"></div>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.zalvy.com/admin/applications"}" class="btn">Review Application</a>
+      <a href="${data.dashboardUrl || "https://app.shribhuti.com/admin/applications"}" class="btn">Review Application</a>
     </div>
   `;
 

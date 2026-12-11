@@ -9,16 +9,27 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { Icon } from "@/components/ui/icon";
 import { Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { csrfHeaders } from "@/lib/security/csrf-client";
 
 export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
-  const [emailType, setEmailType] = useState<"offer-letter" | "project-assignment" | "completion" | "payment-reminder" | "payment-verified">("offer-letter");
+  const [emailType, setEmailType] = useState<
+    "offer-letter" | "project-assignment" | "completion" | "payment-reminder" | "payment-verified"
+  >("offer-letter");
   const [recipientEmail, setRecipientEmail] = useState("");
   const [recipientName, setRecipientName] = useState("");
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const fieldsByType: Record<string, { key: string; label: string; type: "text" | "email" | "textarea" | "date"; required?: boolean }[]> = {
+  const fieldsByType: Record<
+    string,
+    {
+      key: string;
+      label: string;
+      type: "text" | "email" | "textarea" | "date";
+      required?: boolean;
+    }[]
+  > = {
     "offer-letter": [
       { key: "internshipTitle", label: "Internship Title", type: "text", required: true },
       { key: "startDate", label: "Start Date", type: "date", required: true },
@@ -34,7 +45,7 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
       { key: "startDate", label: "Start Date", type: "date", required: true },
       { key: "endDate", label: "End Date", type: "date", required: true },
     ],
-    "completion": [
+    completion: [
       { key: "certificateNumber", label: "Certificate Number", type: "text", required: true },
       { key: "verificationHash", label: "Verification Hash", type: "text", required: true },
       { key: "verificationUrl", label: "Verification URL", type: "text", required: true },
@@ -62,7 +73,7 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
     try {
       const response = await fetch("/api/admin/emails", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...csrfHeaders() },
         body: JSON.stringify({
           type: emailType,
           recipientEmail,
@@ -89,8 +100,8 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <GlassCard variant="raised" intensity="strong" className="p-6 max-w-2xl w-full mx-auto">
-      <div className="flex items-center justify-between mb-6">
+    <GlassCard variant="raised" intensity="strong" className="mx-auto w-full max-w-2xl p-6">
+      <div className="mb-6 flex items-center justify-between">
         <h2 className="t-h5 text-foreground">Compose Admin Email</h2>
         <Button variant="ghost" size="icon-sm" onClick={onClose}>
           <Icon icon={AlertCircle} size="sm" />
@@ -100,7 +111,9 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <Select
           value={emailType}
-          onChange={(e) => { setEmailType(e.target.value as typeof emailType); }}
+          onChange={(e) => {
+            setEmailType(e.target.value as typeof emailType);
+          }}
           options={[
             { value: "offer-letter", label: "Offer Letter" },
             { value: "project-assignment", label: "Project Assignment" },
@@ -116,19 +129,23 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
             label="Recipient Email"
             type="email"
             value={recipientEmail}
-            onChange={(e) => { setRecipientEmail(e.target.value); }}
+            onChange={(e) => {
+              setRecipientEmail(e.target.value);
+            }}
             placeholder="intern@example.com"
             required
           />
           <Input
             label="Recipient Name"
             value={recipientName}
-            onChange={(e) => { setRecipientName(e.target.value); }}
+            onChange={(e) => {
+              setRecipientName(e.target.value);
+            }}
             placeholder="Alex Johnson"
           />
         </div>
 
-        <div className="space-y-3 border-t border-border pt-4">
+        <div className="border-border space-y-3 border-t pt-4">
           <h3 className="t-h6 text-foreground">Template Data</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             {currentFields.map((field) => (
@@ -137,7 +154,9 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
                   <Textarea
                     label={field.label}
                     value={formData[field.key] || ""}
-                    onChange={(e) => { setFormData({ ...formData, [field.key]: e.target.value }); }}
+                    onChange={(e) => {
+                      setFormData({ ...formData, [field.key]: e.target.value });
+                    }}
                     placeholder={field.label}
                     required={field.required}
                     rows={3}
@@ -147,7 +166,9 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
                     label={field.label}
                     type={field.type}
                     value={formData[field.key] || ""}
-                    onChange={(e) => { setFormData({ ...formData, [field.key]: e.target.value }); }}
+                    onChange={(e) => {
+                      setFormData({ ...formData, [field.key]: e.target.value });
+                    }}
                     placeholder={field.label}
                     required={field.required}
                   />
@@ -158,14 +179,14 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
         </div>
 
         {status === "error" && (
-          <div className="rounded-xl border border-danger/30 bg-danger/10 p-3 text-sm text-danger flex items-center gap-2">
+          <div className="border-danger/30 bg-danger/10 text-danger flex items-center gap-2 rounded-xl border p-3 text-sm">
             <Icon icon={AlertCircle} size="sm" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {status === "success" && (
-          <div className="rounded-xl border border-success/30 bg-success/10 p-3 text-sm text-success flex items-center gap-2">
+          <div className="border-success/30 bg-success/10 text-success flex items-center gap-2 rounded-xl border p-3 text-sm">
             <Icon icon={CheckCircle2} size="sm" />
             <span>Email sent successfully!</span>
           </div>
@@ -178,7 +199,7 @@ export function AdminEmailComposer({ onClose }: { onClose: () => void }) {
           <Button type="submit" variant="primary" disabled={status === "sending"}>
             {status === "sending" ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Sending...
               </>
             ) : (

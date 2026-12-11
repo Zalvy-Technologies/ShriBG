@@ -1,5 +1,5 @@
 /**
- * ZALVY — AI & Multi-Agent Architecture Type Definitions.
+ * SHRIBHUTI — AI & Multi-Agent Architecture Type Definitions.
  *
  * Core data contracts for AI providers, domain agents, streaming payloads,
  * resume analysis, interview coaching, project recommendations, skill assessments,
@@ -37,7 +37,7 @@ export interface AIStreamChunk {
 }
 
 export type AIAgentId =
-  | "zalvy-assistant"
+  | "shribhuti-assistant"
   | "resume-analyzer"
   | "interview-coach"
   | "project-recommender"

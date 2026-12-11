@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   type ReactNode,
@@ -32,7 +32,7 @@ export interface ThemeProviderProps {
 const THEME_KEY = THEME_STORAGE_KEY;
 
 /**
- * `ThemeProvider` — single client boundary where ZALVY's theme state lives.
+ * `ThemeProvider` — single client boundary where Shribhuti's theme state lives.
  *
  * Theme resolution strategy:
  *  - The stored value is read once via `useSyncExternalStore` (subscribes to

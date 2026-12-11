@@ -1,5 +1,5 @@
 /**
- * ZALVY — Security & Sanitization Utilities.
+ * SHRIBHUTI — Security & Sanitization Utilities.
  *
  * Provides defense-in-depth protection against:
  *  - Cross-Site Scripting (XSS)

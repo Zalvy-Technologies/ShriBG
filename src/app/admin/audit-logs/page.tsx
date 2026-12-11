@@ -75,7 +75,7 @@ export default function AdminAuditLogsPage() {
       header: "Timestamp",
       accessorKey: "createdAt",
       sortable: true,
-      cell: (row) => <span className="font-mono text-slate-500">{row.createdAt}</span>,
+      cell: (row) => <span className="font-mono text-foreground-subtle">{row.createdAt}</span>,
     },
     {
       header: "Actor",
@@ -83,8 +83,8 @@ export default function AdminAuditLogsPage() {
       sortable: true,
       cell: (row) => (
         <div>
-          <span className="block font-bold text-slate-900 dark:text-white">{row.actorName}</span>
-          <span className="font-mono text-[10px] font-semibold text-indigo-500">
+          <span className="block font-bold text-foreground">{row.actorName}</span>
+          <span className="font-mono text-[10px] font-semibold text-iris">
             {row.actorType}
           </span>
         </div>
@@ -95,7 +95,7 @@ export default function AdminAuditLogsPage() {
       accessorKey: "action",
       sortable: true,
       cell: (row) => (
-        <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-1 font-mono text-[10px] font-bold text-indigo-600 dark:text-indigo-400">
+        <span className="rounded-full border border-iris/20 bg-iris/10 px-2.5 py-1 font-mono text-[10px] font-bold text-iris">
           {row.action}
         </span>
       ),
@@ -106,10 +106,10 @@ export default function AdminAuditLogsPage() {
       sortable: true,
       cell: (row) => (
         <div>
-          <span className="block font-semibold text-slate-800 dark:text-slate-200">
+          <span className="block font-semibold text-foreground">
             {row.entityType}
           </span>
-          <span className="block max-w-[120px] truncate font-mono text-[10px] text-slate-400">
+          <span className="block max-w-[120px] truncate font-mono text-[10px] text-foreground-subtle">
             {row.entityId}
           </span>
         </div>
@@ -118,7 +118,7 @@ export default function AdminAuditLogsPage() {
     {
       header: "IP Address",
       accessorKey: "ipAddress",
-      cell: (row) => <span className="font-mono text-slate-500">{row.ipAddress}</span>,
+      cell: (row) => <span className="font-mono text-foreground-subtle">{row.ipAddress}</span>,
     },
     {
       header: "JSON Diff",
@@ -127,7 +127,7 @@ export default function AdminAuditLogsPage() {
           onClick={() => {
             setSelectedDiff({ title: `Audit Event ${row.id} - ${row.action}`, data: row.changes });
           }}
-          className="flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-indigo-600 transition-colors hover:bg-indigo-500/10 dark:bg-slate-800 dark:text-indigo-400"
+          className="flex items-center gap-1 rounded-xl bg-surface-overlay px-3 py-1.5 text-xs font-semibold text-iris transition-colors hover:bg-iris/10"
         >
           <FileJson className="h-3.5 w-3.5" />
           <span>Inspect Diff</span>
@@ -139,12 +139,12 @@ export default function AdminAuditLogsPage() {
   return (
     <div className="animate-in fade-in space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          System Audit Trail Ledger
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          System Audit Trail
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          Immutable security ledger capturing all administrative changes, before/after JSON state
-          diffs, and IP addresses.
+        <p className="mt-1 text-xs text-foreground-subtle">
+          Structured security events for administrative changes, with before/after JSON state
+          diffs, trace IDs, and client IPs.
         </p>
       </div>
 
@@ -152,7 +152,7 @@ export default function AdminAuditLogsPage() {
         data={logs}
         columns={columns}
         searchPlaceholder="Search audit logs by actor, action, or IP..."
-        exportFilename="zalvy-audit-logs"
+        exportFilename="shribhuti-audit-logs"
       />
 
       {selectedDiff && (
