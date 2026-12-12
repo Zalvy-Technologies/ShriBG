@@ -47,6 +47,16 @@ export function RevealController() {
     };
 
     for (const element of elements) {
+      // Content already in the initial viewport is never hidden and replayed:
+      // doing so turns an otherwise fast hero paragraph into a 4-second LCP.
+      // Below-fold content keeps the original reveal behavior.
+      const rect = element.getBoundingClientRect();
+      const initiallyVisible = rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
+      if (initiallyVisible) {
+        element.dataset.reveal = "in";
+        element.style.animation = "none";
+        continue;
+      }
       element.dataset.reveal = "out";
       observerFor(element.dataset.revealRootMargin ?? "0px 0px -64px 0px").observe(element);
     }

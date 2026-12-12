@@ -23,11 +23,22 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
   useEffect(() => {
     setMounted(true);
     try {
-      const consent = localStorage.getItem(storageKey);
-      setIsVisible(!consent);
+      if (localStorage.getItem(storageKey)) return;
     } catch {
-      setIsVisible(false);
+      return;
     }
+
+    // Do not mount a large late text block into the initial LCP window. The
+    // notice appears on the visitor's first deliberate interaction instead.
+    const show = () => setIsVisible(true);
+    document.addEventListener("pointerdown", show, { once: true, passive: true });
+    document.addEventListener("keydown", show, { once: true });
+    document.addEventListener("scroll", show, { once: true, passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", show);
+      document.removeEventListener("keydown", show);
+      document.removeEventListener("scroll", show);
+    };
   }, [storageKey]);
 
   const acceptAll = () => {
