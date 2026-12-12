@@ -271,26 +271,6 @@
   }
 }
 
-@keyframes shribhuti-hero-enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shribhuti-hero-line {
-  from {
-    transform: translateY(112%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
 /* ─── Reusable animation utility classes — JS-free entry animations ─── */
 .a-fade {
   animation: shribhuti-fade-in var(--duration-base) var(--ease-emphasized) both;
@@ -334,13 +314,7 @@
   animation: shribhuti-fade-in var(--duration-base) var(--ease-emphasized) both;
 }
 
-/* Hero entrances and parallax — CSS variables are updated by one passive rAF. */
-.hero-enter {
-  animation: shribhuti-hero-enter var(--duration-deliberate) var(--ease-emphasized) both;
-}
-.hero-line {
-  animation: shribhuti-hero-line 950ms var(--ease-emphasized) both;
-}
+/* Hero parallax — CSS variables are updated by one passive rAF. */
 .hero-content {
   transform: translate3d(0, var(--hero-content-y, 0px), 0);
 }
@@ -456,9 +430,7 @@
   .mega-panel,
   .mobile-drawer,
   .mobile-drawer-panel,
-  .mobile-drawer-stagger,
-  .hero-enter,
-  .hero-line {
+  .mobile-drawer-stagger {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

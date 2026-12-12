@@ -34,8 +34,8 @@ const PROOF_STATS = [
  * right, the "group plate": a graphite lookbook cover carrying the monogram
  * and the group's proof index, which parallaxes away as the page scrolls.
  *
- * Motion is front-loaded and then silent: everything settles within ~1.4s and
- * nothing loops. `prefers-reduced-motion` collapses all of it to static.
+ * Motion is scroll-driven only: no first-load entrance competes with LCP.
+ * `prefers-reduced-motion` collapses the parallax to static.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -111,7 +111,7 @@ export function Hero() {
           {/* ─── Left — the statement ─── */}
           <div className="col-span-12 flex flex-col gap-7 lg:col-span-7 xl:col-span-7">
             <div
-              className="hero-enter flex items-center gap-3"
+              className="flex items-center gap-3"
             >
               <span className="h-px w-8 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
               <span className="t-overline text-foreground-muted text-[0.6875rem]">
@@ -124,19 +124,13 @@ export function Hero() {
               className="text-foreground t-display-1 flex flex-col gap-[0.06em] leading-[0.94] font-[560] tracking-[-0.045em]"
             >
               <span className="block overflow-hidden pb-[0.06em]">
-                <span
-                  className="hero-line block font-[300] tracking-[-0.04em]"
-                  style={{ animationDelay: "100ms" }}
-                >
+                <span className="block font-[300] tracking-[-0.04em]">
                   Building What
                 </span>
               </span>
               {" "}
               <span className="block overflow-hidden pb-[0.06em]">
-                <span
-                  className="hero-line block font-[600]"
-                  style={{ animationDelay: "240ms" }}
-                >
+                <span className="block font-[600]">
                   Comes{" "}
                   <em className="font-serif text-[1.06em] font-normal tracking-[-0.02em] italic">
                     Next.
@@ -145,18 +139,12 @@ export function Hero() {
               </span>
             </h1>
 
-            <p
-              className="hero-enter t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]"
-              style={{ animationDelay: "500ms" }}
-            >
+            <p className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]">
               Four divisions, one engineering standard — the systems, talent, and companies that
               follow, built to outlast the engagement that created them.
             </p>
 
-            <div
-              className="hero-enter flex flex-col gap-3 pt-1 sm:flex-row"
-              style={{ animationDelay: "620ms" }}
-            >
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row">
               <MagneticButton>
                 <Button
                   asChild
@@ -191,7 +179,7 @@ export function Hero() {
 
           {/* ─── Right — the group plate ─── */}
           <div className="hero-plate col-span-12 hidden lg:col-span-5 lg:block">
-            <div className="hero-enter h-full" style={{ animationDelay: "350ms" }}>
+            <div className="h-full">
               <GroupPlate />
             </div>
           </div>
@@ -199,11 +187,7 @@ export function Hero() {
       </Container>
 
       {/* ─── Division strip — the group shape, stated quietly ─── */}
-      <nav
-        aria-label="Divisions"
-        className="hero-enter absolute inset-x-0 bottom-0"
-        style={{ animationDelay: "1050ms" }}
-      >
+      <nav aria-label="Divisions" className="absolute inset-x-0 bottom-0">
         <div className="border-hairline border-t">
           <Container>
             <ul className="grid list-none grid-cols-2 gap-x-6 gap-y-3 p-0 py-4 sm:grid-cols-4 sm:gap-0">
