@@ -26,7 +26,7 @@ export function organizationSchema(): Graph {
     name: site.legalName,
     alternateName: site.name,
     url: SITE_URL,
-    logo: absoluteUrl(site.ogImage),
+    logo: absoluteUrl("/brand/favicon-512.png"),
     description: site.description,
     foundingDate: String(site.founded),
     email: site.contact.email,

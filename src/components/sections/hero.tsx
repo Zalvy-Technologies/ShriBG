@@ -256,7 +256,7 @@ function GroupPlate() {
             className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,rgb(255_255_255/0.05),transparent_70%)]"
           />
           <span className="ease-standard relative transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
-            <Logo markOnly width={172} />
+            <Logo markOnly width={172} animated />
           </span>
         </span>
         {" "}

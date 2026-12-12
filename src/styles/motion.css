@@ -271,6 +271,21 @@
   }
 }
 
+@keyframes shribhuti-logo-draw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.logo-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: shribhuti-logo-draw 1.6s var(--ease-emphasized) forwards;
+}
+
 /* ─── Reusable animation utility classes — JS-free entry animations ─── */
 .a-fade {
   animation: shribhuti-fade-in var(--duration-base) var(--ease-emphasized) both;
@@ -445,5 +460,9 @@
   [data-reveal] {
     opacity: 1 !important;
     animation: none !important;
+  }
+  .logo-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }

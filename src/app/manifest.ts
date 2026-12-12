@@ -17,14 +17,24 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#06070B",
-    theme_color: "#06070B",
+    background_color: "#0B0B0F",
+    theme_color: "#0B0B0F",
     categories: ["business", "technology", "education"],
     icons: [
       {
-        src: "/icons/favicon.svg",
+        src: "/brand/favicon.svg",
         type: "image/svg+xml",
         sizes: "any",
+      },
+      {
+        src: "/brand/favicon-32.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+      {
+        src: "/brand/favicon-512.png",
+        type: "image/png",
+        sizes: "512x512",
       },
     ],
   };
