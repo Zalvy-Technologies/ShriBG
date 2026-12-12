@@ -131,6 +131,7 @@ export function Hero() {
                   Building What
                 </span>
               </span>
+              {" "}
               <span className="block overflow-hidden pb-[0.06em]">
                 <span
                   className="hero-line block font-[600]"

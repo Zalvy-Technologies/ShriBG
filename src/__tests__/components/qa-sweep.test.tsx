@@ -90,6 +90,13 @@ describe("wordmark lockup (Phase 13 F-1)", () => {
   });
 });
 
+describe("hero headline whitespace", () => {
+  it("keeps the two display lines as separate words", () => {
+    render(<Hero />);
+    expect(textOf(screen.getByRole("heading", { level: 1 }))).toBe("Building What Comes Next.");
+  });
+});
+
 describe("hero group plate (Phase 13 F-2/F-4)", () => {
   it("has no aria-label that overrides its visible text", () => {
     render(<Hero />);
