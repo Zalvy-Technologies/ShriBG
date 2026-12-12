@@ -51,6 +51,9 @@ const nextConfig: NextConfig = {
 
   // ─── BUNDLE OPTIMIZATION ───
   experimental: {
+    // Inline the small production CSS payload to remove a render-blocking
+    // request on slow connections. CSP already permits inline styles.
+    inlineCss: true,
     optimizePackageImports: [
       "lucide-react",
       "@radix-ui/react-accordion",
