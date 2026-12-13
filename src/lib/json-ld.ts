@@ -28,7 +28,6 @@ export function organizationSchema(): Graph {
     url: SITE_URL,
     logo: absoluteUrl("/brand/favicon-512.png"),
     description: site.description,
-    foundingDate: String(site.founded),
     email: site.contact.email,
     sameAs: [
       site.social.x,

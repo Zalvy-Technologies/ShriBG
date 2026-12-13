@@ -3,20 +3,13 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-import { DEFAULT_CONTACT_HREF } from "@/config/funnel";
 import { Button } from "@/components/ui/button";
+import { DIVISIONS } from "@/data/divisions";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Logo } from "@/components/layout/logo";
-
-const DIVISIONS = [
-  { index: "01", name: "Technologies", href: "/technology" },
-  { index: "02", name: "Education", href: "/education" },
-  { index: "03", name: "Labs", href: "/labs" },
-  { index: "04", name: "Ventures", href: "/ventures" },
-];
 
 /** Proof index — structural, checkable facts. The plate states evidence, not
  *  a fourth repetition of the division list (nav, strip, and index own that). */
@@ -140,8 +133,8 @@ export function Hero() {
             </h1>
 
             <p className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]">
-              Four divisions, one engineering standard — the systems, talent, and companies that
-              follow, built to outlast the engagement that created them.
+              AI software and intelligent automation for business. Virtual internships with real
+              projects and mentorship for students. One standard: precision in everything we build.
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row">
@@ -152,8 +145,8 @@ export function Hero() {
                   size="lg"
                   className="group h-[3.25rem] min-w-[15rem] font-[560] tracking-[-0.01em]"
                 >
-                  <Link href="/companies">
-                    Explore Our Companies
+                  <Link href="/contact?intent=enterprise">
+                    Start a project
                     <span className="inline-flex size-[1.4rem] items-center justify-center rounded-full bg-[rgb(var(--token-canvas)/0.10)] transition-colors group-hover:bg-[rgb(var(--token-canvas)/0.16)]">
                       <Icon
                         icon={ArrowRight}
@@ -172,7 +165,7 @@ export function Hero() {
                 size="lg"
                 className="h-[3.25rem] min-w-[13rem] bg-surface-raised/40 font-[500] backdrop-blur-md"
               >
-                <Link href={DEFAULT_CONTACT_HREF}>Partner With Us</Link>
+                <Link href="/internships">Apply for an internship</Link>
               </Button>
             </div>
           </div>
@@ -198,7 +191,7 @@ export function Hero() {
                       {division.index}
                     </span>
                     <span className="t-caption text-foreground-muted group-hover:text-foreground truncate transition-colors">
-                      {division.name}
+                      {division.shortName}
                     </span>
                     <Icon
                       icon={ArrowRight}
@@ -241,11 +234,11 @@ function GroupPlate() {
         <span className="flex items-center justify-between border-b border-border px-6 py-4">
           <span className="t-overline text-foreground-muted text-[0.5625rem]">Shribhuti Group</span>
           {/* Whitespace-only text between flex children is not rendered, but it
-              keeps the read-out as "Shribhuti Group EST. 2024" instead of the
-              run-together "Shribhuti GroupEST. 2024" (Phase 13). */}
+              keeps the read-out as "Shribhuti Group AI + EDUCATION" instead of the
+              run-together "Shribhuti GroupAI + EDUCATION" (Phase 13). */}
           {" "}
           <span className="t-num-tabular text-foreground-subtle font-mono text-[0.5625rem] tracking-widest">
-            EST. 2024
+            AI + EDUCATION
           </span>
         </span>
         {" "}

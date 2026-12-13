@@ -158,8 +158,10 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/contact", permanent: true },
       { source: "/pricing/:path*", destination: "/contact", permanent: true },
 
-      { source: "/careers", destination: "/education", permanent: true },
-      { source: "/careers/:path*", destination: "/education", permanent: true },
+      { source: "/careers", destination: "/internships", permanent: true },
+      { source: "/careers/:path*", destination: "/internships", permanent: true },
+      { source: "/education", destination: "/internships", permanent: true },
+      { source: "/education/:path*", destination: "/internships", permanent: true },
 
       { source: "/search", destination: "/", permanent: true },
       { source: "/search/:path*", destination: "/", permanent: true },
