@@ -9,6 +9,8 @@ export interface LogoProps extends HTMLAttributes<HTMLSpanElement> {
   markOnly?: boolean;
   /** Draw the stroke once. Disabled automatically under reduced motion. */
   animated?: boolean;
+  /** Stroke width in viewBox units; smaller values create the hairline variant. */
+  strokeWidth?: number;
   className?: string;
   /** Kept for API compatibility — the monogram is inline SVG, never lazy. */
   priority?: boolean;
@@ -27,6 +29,7 @@ export const Logo = memo(function Logo({
   height,
   markOnly = false,
   animated = false,
+  strokeWidth = 5,
   className,
   priority: _priority,
   ...props
@@ -41,14 +44,14 @@ export const Logo = memo(function Logo({
       height={markHeight}
       aria-hidden="true"
       focusable="false"
-      className="text-foreground shrink-0"
+      className="shrink-0"
       style={{ width: `${String(size)}px`, height: `${String(markHeight)}px` }}
     >
       <path
         d={SHRIBHUTI_MARK_PATH}
         fill="none"
         stroke="currentColor"
-        strokeWidth="5"
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
         pathLength={320}
@@ -60,7 +63,7 @@ export const Logo = memo(function Logo({
   if (markOnly) {
     return (
       <span
-        className={cn("inline-flex shrink-0 items-center justify-center", className)}
+        className={cn("text-foreground inline-flex shrink-0 items-center justify-center", className)}
         {...props}
       >
         {mark}

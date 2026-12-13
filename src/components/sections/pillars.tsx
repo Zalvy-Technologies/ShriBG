@@ -21,6 +21,7 @@ const PILLARS = [
     description:
       "Real projects and mentorship for students, with experience employers can verify.",
     icon: GraduationCap,
+    action: { label: "Apply for an internship", href: "/internships" },
   },
 ];
 
@@ -32,6 +33,7 @@ export function Pillars() {
       eyebrow="What We Do"
       title="Intelligence, applied with precision."
       description="Two audiences. One standard. Software for business, and verifiable experience for students."
+      rhythm="compact"
     >
       <FeatureGrid items={PILLARS} />
     </Section>

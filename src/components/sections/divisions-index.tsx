@@ -44,7 +44,7 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
                   className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--token-iris)/0.06),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:group-hover:opacity-0"
                 />
                 <span className="relative grid grid-cols-12 items-baseline gap-x-4 gap-y-3 py-7 md:py-9">
-                  <span className="t-num-tabular text-foreground-subtle group-hover:text-foreground col-span-2 font-mono text-[0.6875rem] tracking-[0.18em] transition-colors md:col-span-1">
+                  <span className="t-num-tabular text-foreground-subtle group-hover:text-foreground col-span-2 font-mono text-[0.75rem] tracking-[0.18em] transition-colors md:col-span-1">
                     {division.index}
                   </span>
 
@@ -57,11 +57,11 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
                     </span>
                   </span>
 
-                  <span className="col-span-12 flex flex-wrap gap-x-4 gap-y-1 md:col-span-5 md:justify-end">
+                  <span className="col-span-12 flex flex-wrap gap-2 md:col-span-5 md:justify-end">
                     {division.capabilities.map((capability) => (
                       <span
                         key={capability}
-                        className="t-caption text-foreground-subtle tracking-wide"
+                        className="t-caption text-foreground-muted border-border bg-surface/50 rounded-full border px-3 py-1 tracking-wide"
                       >
                         {capability}
                       </span>

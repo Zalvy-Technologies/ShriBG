@@ -23,12 +23,11 @@ const PROOF_STATS = [
  * Home hero — the group's opening statement.
  *
  * Composition: a two-column editorial spread. Left, the headline set in mask
- * reveals (lines rise from behind their own baseline — the Stripe/Apple move);
- * right, the "group plate": a graphite lookbook cover carrying the monogram
- * and the group's proof index, which parallaxes away as the page scrolls.
+ * reveals; right, a large champagne hairline signature over one proof register.
+ * Both columns reserve their geometry in server HTML, so the draw-on animation
+ * and web fonts cannot move the layout.
  *
- * Motion is scroll-driven only: no first-load entrance competes with LCP.
- * `prefers-reduced-motion` collapses the parallax to static.
+ * Scroll parallax and the one-time draw are disabled under reduced motion.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -68,7 +67,7 @@ export function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-headline"
-      className="relative isolate flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden"
+      className="relative isolate flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden lg:min-h-[calc(82dvh-var(--header-h))]"
     >
       {/* ─── Atmosphere — gallery light from above, one cool edge ─── */}
       <div
@@ -97,7 +96,7 @@ export function Hero() {
         <div className="absolute top-[6%] right-[-6%] hidden h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.05),transparent_72%)] lg:block" />
       </div>
 
-      <Container className="relative w-full py-20 sm:py-24 lg:py-28">
+      <Container className="relative w-full py-16 sm:py-20">
         <div
           className="hero-content grid grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-14"
         >
@@ -107,7 +106,7 @@ export function Hero() {
               className="flex items-center gap-3"
             >
               <span className="h-px w-8 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
-              <span className="t-overline text-foreground-muted text-[0.6875rem]">
+              <span className="t-overline text-foreground-muted text-[0.75rem]">
                 Shribhuti Group
               </span>
             </div>
@@ -170,11 +169,9 @@ export function Hero() {
             </div>
           </div>
 
-          {/* ─── Right — the group plate ─── */}
+          {/* ─── Right — brand signature and the single proof register ─── */}
           <div className="hero-plate col-span-12 hidden lg:col-span-5 lg:block">
-            <div className="h-full">
-              <GroupPlate />
-            </div>
+            <GroupPlate />
           </div>
         </div>
       </Container>
@@ -187,7 +184,7 @@ export function Hero() {
               {DIVISIONS.map((division) => (
                 <li key={division.href} className="min-w-0">
                   <Link href={division.href} className="group flex items-baseline gap-2.5 sm:gap-3">
-                    <span className="t-num-tabular text-foreground-subtle font-mono text-[0.625rem] tracking-widest">
+                    <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-widest">
                       {division.index}
                     </span>
                     <span className="t-caption text-foreground-muted group-hover:text-foreground truncate transition-colors">
@@ -210,69 +207,37 @@ export function Hero() {
   );
 }
 
-/** The graphite "lookbook cover" — monogram over the proof index. */
+/** A fixed-size brand signature over the homepage's only proof register. */
 function GroupPlate() {
   return (
-    <Link
-      href="/companies"
-      // No `aria-label` here: axe `label-content-name-mismatch` (Phase 13)
-      // requires the accessible name to contain the link's visible text, and the
-      // plate's visible text is its proof rows. The name therefore comes from
-      // content — prefixed with the destination so the link's purpose is stated
-      // before the plate's own contents.
-      className="group relative mx-auto block aspect-[4/5] w-full max-w-[24.5rem] overflow-hidden rounded-2xl border border-border bg-[rgb(var(--token-surface)/0.72)] shadow-[var(--shadow-premium-card)] backdrop-blur-sm"
-    >
-      <span className="sr-only">Our Companies — </span>
+    <div className="mx-auto flex w-full max-w-[28rem] flex-col gap-8">
+      <div className="hero-signature flex aspect-[3/2] items-center justify-center" aria-hidden>
+        <Logo
+          markOnly
+          width={384}
+          height={256}
+          animated
+          strokeWidth={1.25}
+          className="max-w-full text-[rgb(var(--token-iris))] opacity-30"
+        />
+      </div>
 
-      {/* Inset top highlight — the luxury tell */}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-      />
-
-      <span className="flex h-full flex-col">
-        <span className="flex items-center justify-between border-b border-border px-6 py-4">
-          <span className="t-overline text-foreground-muted text-[0.5625rem]">Shribhuti Group</span>
-          {/* Whitespace-only text between flex children is not rendered, but it
-              keeps the read-out as "Shribhuti Group AI + EDUCATION" instead of the
-              run-together "Shribhuti GroupAI + EDUCATION" (Phase 13). */}
-          {" "}
-          <span className="t-num-tabular text-foreground-subtle font-mono text-[0.5625rem] tracking-widest">
-            AI + EDUCATION
-          </span>
-        </span>
-        {" "}
-
-        <span className="relative flex flex-1 items-center justify-center">
-          <span
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,rgb(255_255_255/0.05),transparent_70%)]"
-          />
-          <span className="ease-standard relative transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
-            <Logo markOnly width={172} animated />
-          </span>
-        </span>
-        {" "}
-
-        <span className="flex flex-col border-t border-border">
-          {PROOF_STATS.map((stat) => (
-            <span
-              key={stat.label}
-              className="flex items-baseline gap-3 border-b border-border px-6 py-3.5 last:border-b-0"
-            >
-              <span className="t-num-tabular text-foreground-subtle font-mono text-[0.625rem] tracking-widest">
-                {stat.value}
-              </span>
-              {" "}
-              <span className="t-caption text-foreground-muted group-hover:text-foreground transition-colors">
-                {stat.label}
-              </span>
-              {/* Separates this row from the next one in the link's read-out. */}
-              {" "}
-            </span>
-          ))}
-        </span>
-      </span>
-    </Link>
+      <dl
+        aria-label="Group facts"
+        className="border-border m-0 grid grid-cols-3 border-y py-5"
+      >
+        {PROOF_STATS.map((stat) => (
+          <div
+            key={stat.label}
+            className="hero-proof-stat border-border flex flex-col gap-2 border-l px-4 first:border-l-0 first:pl-0 last:pr-0"
+          >
+            <dt className="t-caption text-foreground-muted order-2">{stat.label}</dt>
+            <dd className="t-num-tabular text-foreground order-1 m-0 font-mono text-base">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

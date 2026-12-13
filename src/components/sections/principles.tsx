@@ -50,7 +50,7 @@ export function Principles() {
           {PRINCIPLES.map((principle, i) => (
             <Reveal key={principle.index} delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
                   {principle.index}
                 </span>
                 <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">

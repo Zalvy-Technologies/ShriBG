@@ -284,7 +284,7 @@ export function Header() {
                           <div className="grid grid-cols-1 gap-x-2 gap-y-1 p-3 sm:grid-cols-2">
                             {entry.groups.map((group) => (
                               <div key={group.label} className="p-1">
-                                <p className="text-overline t-subtle px-2 pt-1 pb-2 text-[10px] tracking-widest uppercase">
+                                <p className="text-overline t-subtle px-2 pt-1 pb-2 text-xs tracking-widest uppercase">
                                   {group.label}
                                 </p>
                                 <ul role="none" className="flex flex-col gap-0.5">
@@ -311,7 +311,7 @@ export function Header() {
                                             <span className="text-foreground text-[0.875rem] leading-snug font-medium">
                                               {item.label}
                                             </span>
-                                            <span className="t-muted mt-0.5 text-[0.75rem] leading-snug">
+                                            <span className="t-muted mt-0.5 text-sm leading-snug">
                                               {item.description}
                                             </span>
                                           </span>

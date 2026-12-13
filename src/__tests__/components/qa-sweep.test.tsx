@@ -62,11 +62,11 @@ function textOf(el: Element): string {
   return el.textContent.replace(/\s+/g, " ").trim();
 }
 
-/** The plate is the only `/companies` link with the lookbook-cover geometry. */
-function plateLink(): HTMLAnchorElement {
-  const plate = document.querySelector<HTMLAnchorElement>('a[href="/companies"].aspect-\\[4\\/5\\]');
-  if (!plate) throw new Error("group plate missing");
-  return plate;
+/** The hero keeps one semantic register beneath its decorative brand signature. */
+function proofRegister(): HTMLElement {
+  const register = document.querySelector<HTMLElement>('dl[aria-label="Group facts"]');
+  if (!register) throw new Error("hero proof register missing");
+  return register;
 }
 
 describe("wordmark lockup (Phase 13 F-1)", () => {
@@ -97,25 +97,29 @@ describe("hero headline whitespace", () => {
   });
 });
 
-describe("hero group plate (Phase 13 F-2/F-4)", () => {
-  it("has no aria-label that overrides its visible text", () => {
+describe("hero brand signature and proof register", () => {
+  it("renders the decorative signature with fixed geometry and one draw animation", () => {
     render(<Hero />);
-    // An aria-label here would have to repeat every visible token; the name
-    // comes from content instead, prefixed with the destination.
-    expect(plateLink().getAttribute("aria-label")).toBeNull();
+    const svg = document.querySelector(".hero-signature svg");
+    expect(svg?.getAttribute("aria-hidden")).toBe("true");
+    expect(svg?.getAttribute("width")).toBe("384");
+    expect(svg?.getAttribute("height")).toBe("256");
+    expect(svg?.querySelector("path")?.getAttribute("class")).toBe("logo-draw");
   });
 
-  it("states the destination before the plate's own contents", () => {
+  it("keeps one readable instance of each proof value", () => {
     render(<Hero />);
-    expect(textOf(plateLink())).toMatch(/^Our Companies — Shribhuti Group AI \+ EDUCATION/);
+    expect(proofRegister().querySelectorAll(".hero-proof-stat")).toHaveLength(3);
+    expect(screen.getAllByText("Divisions")).toHaveLength(1);
+    expect(screen.getAllByText("Engineering standard")).toHaveLength(1);
+    expect(screen.getAllByText("Credentials verifiable")).toHaveLength(1);
   });
 
-  it("separates the proof rows so they do not run together", () => {
+  it("separates the proof items so they do not run together", () => {
     render(<Hero />);
-    const name = textOf(plateLink());
-    expect(name).toContain("04 Divisions 01 Engineering standard 100% Credentials verifiable");
-    expect(name).not.toContain("Divisions01");
-    expect(name).not.toContain("GroupEST");
+    const name = textOf(proofRegister());
+    expect(name).toContain("Divisions 04 Engineering standard 01 Credentials verifiable 100%");
+    expect(name).not.toContain("Divisions04");
   });
 });
 

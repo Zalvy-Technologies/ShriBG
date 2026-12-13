@@ -45,7 +45,7 @@ export const DIVISIONS: Division[] = [
     body: "Virtual internships and career-readiness programs for students, built around real projects, mentorship, and credentials that employers can verify.",
     capabilities: ["AI/ML", "Web", "Data", "Automation"],
     href: "/internships",
-    cta: "Explore Internships",
+    cta: "Apply for an internship",
     icon: GraduationCap,
   },
   {

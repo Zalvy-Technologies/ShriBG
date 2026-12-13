@@ -78,10 +78,11 @@ export default function CompaniesPage() {
           </>
         }
         description="Shribhuti Group operates four divisions under a single standard — each owning a discipline, each strengthening the others. Technology, talent, and venture formation compound instead of compete."
+        className="pt-[calc(var(--section-gap)*0.35)] pb-[calc(var(--section-gap)*0.4)] md:pt-[calc(var(--section-gap)*0.45)] md:pb-[calc(var(--section-gap)*0.45)]"
       />
 
       {/* ─── Division panels ─── */}
-      <Section id="divisions" rhythm="default">
+      <Section id="divisions" rhythm="compact">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {DIVISIONS.map((division, i) => (
             <Reveal key={division.href} delay={(i % 2) * 90} animation="rise">
@@ -99,7 +100,7 @@ export default function CompaniesPage() {
                 />
 
                 <span className="relative flex items-start justify-between gap-4">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
                     {division.index}
                   </span>
                   <span className="border-border-strong text-foreground-muted group-hover:border-accent group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300">
@@ -125,15 +126,18 @@ export default function CompaniesPage() {
                   {division.body}
                 </span>
 
-                <span className="border-border relative mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t pt-5">
+                <span className="border-border relative mt-auto flex flex-wrap gap-2 border-t pt-5">
                   {division.capabilities.map((capability) => (
-                    <span key={capability} className="t-caption text-foreground-subtle">
+                    <span
+                      key={capability}
+                      className="t-caption text-foreground-muted border-border bg-surface/50 rounded-full border px-3 py-1"
+                    >
                       {capability}
                     </span>
                   ))}
                 </span>
 
-                <span className="text-foreground relative inline-flex items-center gap-2 text-[0.8125rem] font-medium">
+                <span className="text-foreground relative inline-flex items-center gap-2 text-sm font-medium">
                   {division.cta}
                   <Icon
                     icon={ArrowRight}
@@ -162,7 +166,7 @@ export default function CompaniesPage() {
             <Reveal key={step.index} as="li" delay={i * 80} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-3 border-t pt-5">
                 <span className="flex items-center gap-3">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
                     {step.index}
                   </span>
                   <span

@@ -37,7 +37,7 @@ const badgeVariants = cva(
         ].join(" "),
       },
       size: {
-        sm: "h-5 px-2 text-[0.6875rem]",
+        sm: "h-6 px-2.5 text-[0.75rem]",
         md: "h-6 px-2.5",
         lg: "h-7 px-3 text-[0.875rem]",
       },

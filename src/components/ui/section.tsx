@@ -67,7 +67,7 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
             )}
           >
             {eyebrow ? (
-              <span className="t-eyebrow text-[0.6875rem] tracking-[0.18em]" data-eyebrow>
+              <span className="t-eyebrow text-[0.75rem] tracking-[0.18em]" data-eyebrow>
                 {eyebrow}
               </span>
             ) : null}

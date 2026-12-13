@@ -223,7 +223,7 @@ export function ContactForm() {
                       key={step}
                       className="t-body-sm t-muted flex items-start gap-3 leading-snug"
                     >
-                      <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-widest">
+                      <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-widest">
                         0{i + 1}
                       </span>
                       {step}

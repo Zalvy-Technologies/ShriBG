@@ -23,7 +23,7 @@ export function Statement() {
               <span className="t-eyebrow">The Group</span>
             </Reveal>
             <Reveal delay={80} animation="fade" className="mt-6 hidden lg:block">
-              <p className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+              <p className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em] uppercase">
                 01 / Positioning
               </p>
               <p className="t-body-sm t-muted mt-4 max-w-[16rem] leading-relaxed">
