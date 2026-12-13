@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "SHRIBHUTI GROUP — Building What Comes Next.",
     short_name: "Shribhuti",
     description:
-      "A technology-driven business group creating intelligent technology, developing practical talent, and building scalable ventures.",
+      "A premium technology and education company building AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait-primary",

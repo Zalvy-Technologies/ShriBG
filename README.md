@@ -1,6 +1,6 @@
 # SHRIBHUTI GROUP
 
-SHRIBHUTI GROUP is a Next.js 16 application for the group's corporate website — institutional pages for the group and its four divisions (Technologies, Education, Labs, Ventures), enterprise lead intake, and AI-assisted career workflows. It exposes versioned REST endpoints, streams AI chat over Server-Sent Events (SSE), and supports either local Ollama or Gemini.
+SHRIBHUTI GROUP is a Next.js 16 application for the group's corporate website — AI software and intelligent automation for business, virtual internships with real projects and mentorship for students, and four data-driven divisions (Technologies, Internships, Labs, Ventures). The infinity identity and usage rules live at `/brand`; internship details that are not confirmed are marked NEEDS OWNER CONFIRMATION. It exposes versioned REST endpoints, streams AI chat over Server-Sent Events (SSE), and supports either local Ollama or Gemini.
 
 The brand strategy behind the site lives in [`docs/SHRIBHUTI_BRAND_STRATEGY.md`](docs/SHRIBHUTI_BRAND_STRATEGY.md).
 The full documentation map is [`docs/INDEX.md`](docs/INDEX.md).
