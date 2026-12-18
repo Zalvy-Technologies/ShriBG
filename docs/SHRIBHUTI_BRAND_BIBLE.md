@@ -924,7 +924,7 @@ signal. Motion: no field shake; error state transitions at 140ms.
 | Mega menu ("The Group") | Two-column **index** — division name, one-line description, hairline rows. No icon tiles |
 | Mobile | Drawer from right; index rows identical to desktop mega; focus trapped; ESC closes |
 | Search | Not in nav (no search surface ships) |
-| Header CTA | `Start a project` → `/contact` carrying the stage intent; on `/internships` it swaps to `Apply for an internship` → `/contact?intent=education` (the reader is an applicant there) |
+| Header CTA | `Start a project` → `/contact` carrying the stage intent; on `/internships` it swaps to `Apply for an internship` → `#apply`, the on-page application form (the reader is an applicant there) |
 | Z-index | Header `200`, popover `300`, overlay `400`, modal `500` |
 
 Nav contains exactly: **The Group** (mega), **Technology** (`/technology`),
@@ -939,7 +939,7 @@ links (`Our Companies`, `Credential Verification`, …) are navigation, not CTAs
 ## 6.9 Footers
 
 Four columns: **Group** (Who We Are, Our Companies, Capabilities, Insights, Brand,
-Contact) · **Divisions** (Technologies, Education, Labs, Ventures) · **Engage**
+Contact, Staff login) · **Divisions** (Technologies, Education, Labs, Ventures) · **Engage**
 (Start a project, Apply for an internship, Credential Verification, Ventures &
 Investment) · **Legal** (Privacy, Terms, DPA, Verify).
 

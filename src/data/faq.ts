@@ -70,7 +70,7 @@ export const INTERNSHIP_FAQ: FaqItem[] = [
   {
     question: "How long is the program, and how do I apply?",
     answer:
-      "Duration, cohort dates, eligibility, and fees are published here once the program team confirms them — we do not estimate them. Until then, use the internship application link to register your interest; it does not promise a place.",
+      "Duration, cohort dates, eligibility, and fees are published here once the program team confirms them — we do not estimate them. Until then, use the application form below to register your interest; it does not promise a place.",
   },
 ];
 

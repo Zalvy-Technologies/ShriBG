@@ -220,7 +220,15 @@ export function Header() {
         <div className="flex h-full items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus>
-              <Logo />
+              {/*
+                * G5.5 density trade: below `sm` the wordmark yields to the
+                * header CTA — the monogram keeps the home affordance, the
+                * link's aria-label keeps the name, and the full lockup
+                * returns at `sm` and up. Both instances stay in the DOM, so
+                * the extracted wordmark text is unchanged.
+                */}
+              <Logo markOnly className="sm:hidden" />
+              <Logo className="hidden sm:inline-flex" />
             </Link>
             <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
               {megaNav.map((entry) => {
@@ -360,12 +368,14 @@ export function Header() {
                   asChild
                   variant={cta.variant}
                   size="sm"
-                  className="hidden md:inline-flex"
+                  /* G5.5: the CTA is visible at every width — 44px (h-11)
+                   * touch target on mobile, the compact h-8 from md up. */
+                  className="h-11 md:h-8"
                 >
                   <Link
                     href={withIntent(cta.href, stage.intent)}
                     aria-current={isCurrentPath(pathname, cta.href) ? "page" : undefined}
-                    external={!cta.href.startsWith("/")}
+                    external={!cta.href.startsWith("/") && !cta.href.startsWith("#")}
                   >
                     {cta.label}
                   </Link>
@@ -558,7 +568,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
           >
             {navCtasFor(pathname).map((cta) => (
               <Button key={cta.href} asChild variant={cta.variant} size="lg" fullWidth>
-                <Link href={withIntent(cta.href, stage.intent)} external={!cta.href.startsWith("/")} onClick={onClose}>
+                <Link href={withIntent(cta.href, stage.intent)} external={!cta.href.startsWith("/") && !cta.href.startsWith("#")} onClick={onClose}>
                   {cta.label}
                 </Link>
               </Button>

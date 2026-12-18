@@ -75,13 +75,14 @@ export const navCtas: NavCta[] = [
  * Contextual header CTAs (G2). The label set is fixed by brand truth — exactly
  * two engagement labels exist sitewide — but the header tail follows the
  * reader: on `/internships` the visitor is an applicant, so the header offers
- * the application path (`/contact`, which `withIntent` routes to
- * `?intent=education`) instead of the group path. Every other route keeps the
- * default cluster.
+ * the application path instead of the group path. Since G5 that path is the
+ * on-page application form (`#apply`), so the header CTA, the hero CTA, and
+ * the page closer all resolve to one destination — the same form the FAQ
+ * points readers to. Every other route keeps the default cluster.
  */
 export function navCtasFor(pathname: string): NavCta[] {
   if (pathname === "/internships" || pathname.startsWith("/internships/")) {
-    return [{ label: "Apply for an internship", href: "/contact", variant: "primary" }];
+    return [{ label: "Apply for an internship", href: "#apply", variant: "primary" }];
   }
   return navCtas;
 }
@@ -97,6 +98,7 @@ export const footerNav: NavGroup[] = [
       { label: "Insights", href: "/insights" },
       { label: "Brand", href: "/brand" },
       { label: "Contact", href: "/contact" },
+      { label: "Staff login", href: "/login" },
     ],
   },
   {
@@ -118,6 +120,7 @@ export const footerNav: NavGroup[] = [
       { label: "Privacy Policy", href: "/legal/privacy" },
       { label: "Terms of Service", href: "/legal/terms" },
       { label: "Data Processing (DPA)", href: "/legal/dpa" },
+      { label: "Verify", href: "/verify" },
     ],
   },
 ];

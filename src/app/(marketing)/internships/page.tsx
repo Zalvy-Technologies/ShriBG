@@ -6,6 +6,7 @@ import { faqSchema } from "@/lib/json-ld";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumb, FeatureGrid, PageHero } from "@/components/layout/page-primitives";
 import { Section } from "@/components/ui/section";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Icon } from "@/components/ui/icon";
@@ -16,6 +17,7 @@ import { FAQBlock } from "@/components/sections/faq-block";
 import { SectionIndex } from "@/components/ui/section-index";
 import { INTERNSHIP_FAQ } from "@/data/faq";
 import { PROGRAM_DETAILS } from "@/data/program-details";
+import { ApplicationForm } from "./application-form";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Virtual Internships",
@@ -119,6 +121,14 @@ export default function InternshipsPage() {
           </>
         }
         description="Virtual internships and career-readiness programs for students. Build useful work, learn from review, and leave with experience that employers can check."
+        actions={
+          /* G5.2 — the application path sits above the fold, anchored to the
+           * form at `#apply`: header CTA, hero CTA, and page closer all
+           * resolve to the same destination. */
+          <Button asChild variant="primary" size="md">
+            <Link href="#apply">Apply for an internship</Link>
+          </Button>
+        }
         metrics={[
           { label: "Format", value: "Virtual" },
           { label: "Method", value: "Project-based" },
@@ -133,6 +143,7 @@ export default function InternshipsPage() {
           { id: "journey", label: "How It Works" },
           ...(PROGRAM_HAS_DETAILS ? [{ id: "details", label: "Details" }] : []),
           { id: "faq", label: "Questions" },
+          { id: "apply", label: "Apply" },
         ]}
       />
 
@@ -221,13 +232,29 @@ export default function InternshipsPage() {
         items={INTERNSHIP_FAQ}
       />
 
+      {/* G5.3 — the application form: one destination for every "Apply for
+          an internship" CTA on this route (header, hero, closer). */}
+      <Section
+        id="apply"
+        eyebrow="Apply"
+        title="Register your interest."
+        description="A short statement about the work you want to do — and the details we need to reach you."
+        surface="veil"
+      >
+        <Reveal animation="rise">
+          <div className="max-w-3xl">
+            <ApplicationForm />
+          </div>
+        </Reveal>
+      </Section>
+
       <DivisionLinks current="internships" />
 
       <GroupCta
         title="Build experience you can prove."
         description="Apply for a virtual internship with real projects and mentorship, or check an existing credential."
         primaryLabel="Apply for an internship"
-        primaryHref="/contact?intent=education"
+        primaryHref="#apply"
         secondaryLabel="Verify a credential"
         secondaryHref="/verify"
       />

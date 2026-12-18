@@ -56,7 +56,7 @@ describe("G2 — CTA label discipline", () => {
 
   it("offers the application path on /internships and the project path elsewhere", () => {
     expect(navCtasFor("/internships")).toEqual([
-      { label: "Apply for an internship", href: "/contact", variant: "primary" },
+      { label: "Apply for an internship", href: "#apply", variant: "primary" },
     ]);
     expect(navCtasFor("/internships/faq")).toEqual(navCtasFor("/internships"));
     for (const route of ["/", "/technology", "/labs", "/ventures", "/about", "/contact"]) {
