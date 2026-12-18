@@ -22,6 +22,8 @@ const COLOURS = [
 
 const DOWNLOADS = [
   { label: "Mark", href: "/brand/logo-mark.svg" },
+  { label: "Mark (small, 16px+)", href: "/brand/logo-mark-small.svg" },
+  { label: "Mono dark (small, 16px+)", href: "/brand/logo-mono-dark-small.svg" },
   { label: "Horizontal", href: "/brand/logo-horizontal.svg" },
   { label: "Stacked", href: "/brand/logo-stacked.svg" },
   { label: "Mono light", href: "/brand/logo-mono-light.svg" },
@@ -57,7 +59,7 @@ export default function BrandPage() {
         metrics={[
           { label: "Construction", value: "One stroke" },
           { label: "Lockups", value: "Horizontal · stacked · icon" },
-          { label: "Minimum icon", value: "24px" },
+          { label: "Minimum icon", value: "16px" },
         ]}
       />
 
@@ -84,7 +86,7 @@ export default function BrandPage() {
         id="clear-space"
         eyebrow="Clear Space & Size"
         title="Give the mark room to read."
-        description="Keep clear space around every lockup equal to the height of one loop. Do not place text, borders, or other marks inside that space. The icon must be at least 24px wide."
+        description="Keep clear space around every lockup equal to the height of one loop. Do not place text, borders, or other marks inside that space. The icon must be at least 16px wide; between 16px and 24px, use the small-size mark."
         surface="veil"
       >
         <div className="border-border bg-surface inline-flex min-h-64 items-center justify-center rounded-2xl border border-dashed p-12">
@@ -106,8 +108,11 @@ export default function BrandPage() {
           ))}
         </div>
         <p className="t-body-sm t-muted mt-6 max-w-2xl">
-          On light surfaces, interactive champagne states use a darker accessible shade. The mark
-          itself uses <code>currentColor</code> so it follows light, dark, and high-contrast themes.
+          On light surfaces, interactive champagne states use a darker accessible shade. The inline
+          mark uses <code>currentColor</code> so it follows light, dark, and high-contrast themes.
+          The downloaded files ship in fixed ink so they open correctly on any light canvas; on the
+          ink canvas, use <code>logo-mono-dark.svg</code> (and{" "}
+          <code>logo-mono-dark-small.svg</code> below 24px).
         </p>
       </Section>
 
@@ -128,8 +133,14 @@ export default function BrandPage() {
           <div>
             <h3 className="text-foreground mb-4 text-lg font-medium">Do</h3>
             <ul className="t-body-sm t-muted flex list-disc flex-col gap-3 pl-5">
-              <li>Use the supplied SVG artwork and <code>currentColor</code> for themed surfaces.</li>
-              <li>Preserve the loop-height clear space and the 24px minimum icon size.</li>
+              <li>
+                Use the supplied SVG artwork: ink files for light surfaces,{" "}
+                <code>logo-mono-dark.svg</code> for the ink canvas.
+              </li>
+              <li>
+                Preserve the loop-height clear space and the minimum icon size: 16px for the
+                small-size mark, 24px for the standard mark.
+              </li>
               <li>Use the one-colour variant when reproduction is limited.</li>
               <li>Use champagne as an accent on dark ink, with readable text colors for copy.</li>
             </ul>

@@ -21,6 +21,16 @@ export const SHRIBHUTI_MARK_PATH =
   "M60 40C60 15 45 8 32 8C16 8 8 20 8 40C8 60 16 72 32 72C45 72 60 65 60 40C60 15 75 8 88 8C104 8 112 20 112 40C112 60 104 72 88 72C75 72 60 65 60 40Z";
 
 /**
+ * Optical stroke floor for small renders. The standard stroke (5/120) falls
+ * below ~1px under 24px, which breaks the loop apart at favicon sizes; below
+ * that threshold the stroke thickens so the mark still reads at 16px.
+ */
+export function opticalStrokeWidth(size: number, strokeWidth: number): number {
+  if (size >= 24) return strokeWidth;
+  return Math.max(strokeWidth, Math.ceil((1.6 * 120) / size));
+}
+
+/**
  * `Logo` — SHRIBHUTI GROUP's continuous-line infinity mark and wordmark.
  * The decorative SVG inherits currentColor; the words remain real text.
  */
@@ -51,7 +61,7 @@ export const Logo = memo(function Logo({
         d={SHRIBHUTI_MARK_PATH}
         fill="none"
         stroke="currentColor"
-        strokeWidth={strokeWidth}
+        strokeWidth={opticalStrokeWidth(size, strokeWidth)}
         strokeLinecap="round"
         strokeLinejoin="round"
         pathLength={320}

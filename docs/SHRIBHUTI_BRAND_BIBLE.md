@@ -329,7 +329,8 @@ Define **X = the height of one loop**.
 
 - **Clear space:** a minimum of **1X on all four sides** of the complete lockup, kept
   free of type, rules, image edges, and other marks.
-- The icon must be at least 24px wide; never render below that size.
+- The icon must be at least 16px wide, using the small-size mark (heavier stroke);
+  the standard mark starts at 24px and never renders below it.
 - Clear space is measured from the outermost ink of the lockup, not from the SVG box.
 - In page layouts, the lockup additionally sits inside the container gutter — clear
   space is a floor, not a substitute for layout rhythm.
@@ -338,7 +339,8 @@ Define **X = the height of one loop**.
 
 | Application | Minimum mark width | Notes |
 |---|---|---|
-| Screen, mark alone | 24px | Verified legible at 24px; below this do not use the mark |
+| Screen, mark alone (standard) | 24px | Verified legible at 24px; below this use the small-size mark |
+| Screen, mark alone (small-size) | 16px | `logo-mark-small.svg`, stroke 12/120; verified legible at 16px |
 | Screen, full lockup | 96px | Wordmark line 2 must render ≥6px |
 | Print, mark alone | 6mm | One-colour reproduction |
 | Print, full lockup | 28mm | Clear space 1X applies |
