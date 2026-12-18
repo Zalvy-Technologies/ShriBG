@@ -232,9 +232,11 @@ function GroupPlate() {
             className="hero-proof-stat border-border flex flex-col gap-2 border-l px-4 first:border-l-0 first:pl-0 last:pr-0"
           >
             <dt className="t-caption text-foreground-muted order-2">{stat.label}</dt>
+            {" "}
             <dd className="t-num-tabular text-foreground order-1 m-0 font-mono text-base">
               {stat.value}
             </dd>
+            {" "}
           </div>
         ))}
       </dl>
