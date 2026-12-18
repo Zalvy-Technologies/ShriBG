@@ -174,7 +174,6 @@
   --motion-scale-enter: 0.96;
   --motion-opacity-enter: 0;
   --motion-translate-y-enter: 1.25rem;
-  --motion-blur-enter: 8px;
 
   /* ─────────────────────── GRADIENTS — used sparingly ─────────────────────── */
   --gradient-iris: linear-gradient(

@@ -129,7 +129,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const classes = cn(
     buttonVariants({ variant, size, fullWidth }),
-    pulse && "a-pulse-ring [animation:shribhuti-pulse-ring_1.8s_cubic-bezier(0.4,0,0.6,1)_infinite]",
+    pulse && "a-pulse-ring",
     className,
   );
 
