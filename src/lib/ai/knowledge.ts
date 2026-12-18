@@ -37,7 +37,7 @@ Completed work can receive a credential with a verification QR. New ventures are
         source: "src/data/knowledge/internships.md",
         content: `Shribhuti Internships offers virtual, project-based programs across AI/ML, Web, Data, and Automation.
 Participants build real projects with mentorship and can receive a credential with a publicly checkable verification QR.
-Program duration, cohort dates, eligibility, selection criteria, mentor assignments, fees, stipends, and openings: NEEDS OWNER CONFIRMATION.`,
+Program duration, cohort dates, eligibility, selection criteria, mentor assignments, fees, stipends, and openings are not yet confirmed. Do not state, estimate, or promise them — point people to the internships page, where confirmed details are published.`,
       },
       {
         id: "SHRIBHUTI-Certificates",

@@ -114,8 +114,8 @@ export default function AboutPage() {
               </h2>
               <p className="t-body t-muted leading-relaxed">
                 Possibility means little without precision. Shribhuti Group is built to expand:
-                new ventures will inherit the same engineering standard, the same focus on useful
-                work, and the same respect for evidence.
+                new ventures will inherit its engineering discipline, its focus on useful work,
+                and its respect for evidence.
               </p>
             </div>
           </Reveal>
@@ -194,13 +194,13 @@ export default function AboutPage() {
       <FAQBlock
         id="questions"
         title="Before you ask who we are."
-        description="The group, its founding, and how one standard runs through four divisions."
+        description="The group, its founding, and how four divisions work as one."
         items={ABOUT_FAQ}
       />
 
       <CtaCard
         title="See what the group is building."
-        description="Four divisions, one standard. Explore the companies that make up Shribhuti Group — or start a conversation with us directly."
+        description="Explore the four divisions that make up Shribhuti Group — or start a conversation with us directly."
         primary={
           <Button asChild variant="primary" size="lg" className="group">
             <Link href="/companies">

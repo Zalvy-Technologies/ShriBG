@@ -32,7 +32,7 @@ export function Pillars() {
       id="what-we-do"
       eyebrow="What We Do"
       title="Intelligence, applied with precision."
-      description="Two audiences. One standard. Software for business, and verifiable experience for students."
+      description="Three offerings for two audiences: software for business, and verifiable experience for students."
       rhythm="compact"
     >
       <FeatureGrid items={PILLARS} />

@@ -15,6 +15,7 @@ import { GroupCta } from "@/components/sections/group-cta";
 import { FAQBlock } from "@/components/sections/faq-block";
 import { SectionIndex } from "@/components/ui/section-index";
 import { INTERNSHIP_FAQ } from "@/data/faq";
+import { PROGRAM_DETAILS } from "@/data/program-details";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Virtual Internships",
@@ -92,12 +93,7 @@ const JOURNEY = [
   },
 ];
 
-const PENDING_DETAILS = [
-  "Program duration and cohort schedule",
-  "Eligibility and selection criteria",
-  "Mentor assignments and review cadence",
-  "Fees, stipends, and current openings",
-];
+const PROGRAM_HAS_DETAILS = PROGRAM_DETAILS.length > 0;
 
 /** Virtual internships — real projects, mentorship, and verifiable experience. */
 export default function InternshipsPage() {
@@ -135,7 +131,7 @@ export default function InternshipsPage() {
           { id: "program", label: "The Program" },
           { id: "tracks", label: "Tracks" },
           { id: "journey", label: "How It Works" },
-          { id: "details", label: "Details" },
+          ...(PROGRAM_HAS_DETAILS ? [{ id: "details", label: "Details" }] : []),
           { id: "faq", label: "Questions" },
         ]}
       />
@@ -196,24 +192,27 @@ export default function InternshipsPage() {
         </Reveal>
       </Section>
 
-      <Section
-        id="details"
-        eyebrow="Program Details"
-        title="Operational details are being confirmed."
-        description="We do not invent dates, prices, availability, or selection rules. Each item below remains explicitly pending."
-        surface="veil"
-      >
-        <ul className="flex list-none flex-col gap-0 p-0">
-          {PENDING_DETAILS.map((detail) => (
-            <li key={detail} className="border-border flex flex-col gap-2 border-t py-5 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-foreground t-body-sm">{detail}</span>
-              <strong className="t-caption text-foreground-subtle font-mono tracking-wide">
-                NEEDS OWNER CONFIRMATION
-              </strong>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {PROGRAM_HAS_DETAILS && (
+        <Section
+          id="details"
+          eyebrow="Program Details"
+          title="The practical details."
+          description="Confirmed by the program team — dates, eligibility, and how to apply."
+          surface="veil"
+        >
+          <ul className="flex list-none flex-col gap-0 p-0">
+            {PROGRAM_DETAILS.map((detail) => (
+              <li
+                key={detail.label}
+                className="border-border flex flex-col gap-2 border-t py-5 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <span className="text-foreground t-body-sm">{detail.label}</span>
+                <span className="text-foreground t-body-sm font-medium">{detail.value}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <FAQBlock
         id="faq"

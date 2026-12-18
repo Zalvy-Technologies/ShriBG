@@ -23,13 +23,14 @@ test.describe("Homepage Critical Path", () => {
     await expect(page.locator("section").first()).toBeVisible();
   });
 
-  test("presents the four divisions in the hero strip", async ({ page }) => {
-    const strip = page.locator('nav[aria-label="Divisions"]');
-    await expect(strip).toBeVisible();
-    await expect(strip).toContainText("Technologies");
-    await expect(strip).toContainText("Education");
-    await expect(strip).toContainText("Labs");
-    await expect(strip).toContainText("Ventures");
+  test("presents the four divisions in the companies index", async ({ page }) => {
+    const index = page.locator("#companies");
+    await index.scrollIntoViewIfNeeded();
+    await expect(index).toBeVisible();
+    await expect(index).toContainText("Shribhuti Technologies");
+    await expect(index).toContainText("Shribhuti Internships");
+    await expect(index).toContainText("Shribhuti Labs");
+    await expect(index).toContainText("Shribhuti Ventures");
   });
 
   test("navigates to companies page via primary CTA", async ({ page }) => {

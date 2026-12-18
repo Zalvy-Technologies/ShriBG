@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
-import { DIVISIONS } from "@/data/divisions";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
@@ -12,7 +11,7 @@ import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Logo } from "@/components/layout/logo";
 
 /** Proof index — structural, checkable facts. The plate states evidence, not
- *  a fourth repetition of the division list (nav, strip, and index own that). */
+ *  a repetition of the division list (nav and the companies index own that). */
 const PROOF_STATS = [
   { value: "04", label: "Divisions" },
   { value: "01", label: "Engineering standard" },
@@ -133,7 +132,7 @@ export function Hero() {
 
             <p className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]">
               AI software and intelligent automation for business. Virtual internships with real
-              projects and mentorship for students. One standard: precision in everything we build.
+              projects and mentorship for students. Precision in everything we build.
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row">
@@ -176,33 +175,6 @@ export function Hero() {
         </div>
       </Container>
 
-      {/* ─── Division strip — the group shape, stated quietly ─── */}
-      <nav aria-label="Divisions" className="absolute inset-x-0 bottom-0">
-        <div className="border-hairline border-t">
-          <Container>
-            <ul className="grid list-none grid-cols-2 gap-x-6 gap-y-3 p-0 py-4 sm:grid-cols-4 sm:gap-0">
-              {DIVISIONS.map((division) => (
-                <li key={division.href} className="min-w-0">
-                  <Link href={division.href} className="group flex items-baseline gap-2.5 sm:gap-3">
-                    <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-widest">
-                      {division.index}
-                    </span>
-                    <span className="t-caption text-foreground-muted group-hover:text-foreground truncate transition-colors">
-                      {division.shortName}
-                    </span>
-                    <Icon
-                      icon={ArrowRight}
-                      size="xs"
-                      aria-hidden
-                      className="text-foreground-decorative -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </div>
-      </nav>
     </section>
   );
 }

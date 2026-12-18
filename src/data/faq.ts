@@ -70,7 +70,7 @@ export const INTERNSHIP_FAQ: FaqItem[] = [
   {
     question: "How long is the program, and how do I apply?",
     answer:
-      "Duration, cohort dates, eligibility, selection criteria, and current openings are marked NEEDS OWNER CONFIRMATION on this page. You can register your interest through the internship application link without being promised a place.",
+      "Duration, cohort dates, eligibility, and fees are published here once the program team confirms them — we do not estimate them. Until then, use the internship application link to register your interest; it does not promise a place.",
   },
 ];
 
@@ -178,7 +178,7 @@ export const ABOUT_FAQ: FaqItem[] = [
   {
     question: "What is Shribhuti Group?",
     answer:
-      "A technology-driven business group — four divisions held to one engineering standard: intelligent systems, practical talent, and ventures designed to scale.",
+      "A technology-driven business group — four divisions, one discipline: intelligent systems, practical talent, and ventures designed to scale.",
   },
   {
     question: "What governs the group's decisions?",
@@ -191,7 +191,7 @@ export const ABOUT_FAQ: FaqItem[] = [
       "Businesses start a project for AI software or intelligent automation. Students apply for a virtual internship with real projects and mentorship. Both use the same contact form with the topic preselected.",
   },
   {
-    question: "How is one standard applied across four divisions?",
+    question: "How does one discipline run across four divisions?",
     answer:
       "Every engagement runs the same three phases, and every build ships with the same four controls — regardless of size or division.",
   },
