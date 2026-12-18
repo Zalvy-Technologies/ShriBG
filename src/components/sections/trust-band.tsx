@@ -11,7 +11,7 @@ import { TRUST_STATS } from "@/data/trust";
  *
  * The group is young; trust is therefore built from structural facts a
  * visitor can check on this domain (division count, one engineering
- * standard, credentials verifiable at /verify) rather than from logos or
+ * standard, credentials checkable at /verify) rather than from logos or
  * figures the site cannot substantiate. One quiet fade in — no animated
  * counters, no marquee. Restraint is the credibility signal.
  */

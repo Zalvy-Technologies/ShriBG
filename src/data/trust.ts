@@ -24,7 +24,6 @@ export const TRUST_STATS: TrustStat[] = [
   { value: "02", label: "Primary audiences" },
   { value: "04", label: "Divisions" },
   { value: "01", label: "Engineering standard" },
-  { value: "100%", label: "Credentials verifiable" },
 ];
 
 /** Response promise — surfaced in the contact metadata and the contact page. */

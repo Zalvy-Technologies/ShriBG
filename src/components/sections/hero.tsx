@@ -15,7 +15,6 @@ import { Logo } from "@/components/layout/logo";
 const PROOF_STATS = [
   { value: "04", label: "Divisions" },
   { value: "01", label: "Engineering standard" },
-  { value: "100%", label: "Credentials verifiable" },
 ];
 
 /**
@@ -196,7 +195,7 @@ function GroupPlate() {
 
       <dl
         aria-label="Group facts"
-        className="border-border m-0 grid grid-cols-3 border-y py-5"
+        className="border-border m-0 grid grid-cols-2 border-y py-5"
       >
         {PROOF_STATS.map((stat) => (
           <div

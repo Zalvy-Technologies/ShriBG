@@ -37,7 +37,7 @@ describe("review fixes — readability and identity", () => {
 
   it("renders the proof stats once and carries no founding year", () => {
     render(<HomePage />);
-    expect(screen.getAllByText("Credentials verifiable")).toHaveLength(1);
+    expect(screen.getAllByText("Divisions")).toHaveLength(1);
     expect(screen.queryByText("Founded")).toBeNull();
     expect(screen.queryByText("2024")).toBeNull();
   });

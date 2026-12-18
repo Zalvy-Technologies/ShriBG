@@ -106,10 +106,12 @@ export function offerLetterTemplate(data: EmailTemplateData): string {
       <span class="detail-label">Duration</span>
       <span class="detail-value">${data.startDate} – ${data.endDate}</span>
     </div>
-    <div class="detail-row">
+    ${data.stipend
+      ? `<div class="detail-row">
       <span class="detail-label">Stipend</span>
-      <span class="detail-value">${data.stipend || "$9,800/month"}</span>
-    </div>
+      <span class="detail-value">${data.stipend}</span>
+    </div>`
+      : ""}
     <div class="detail-row">
       <span class="detail-label">Location</span>
       <span class="detail-value">INDIA (relocation support provided)</span>
@@ -234,14 +236,16 @@ export function completionEmailTemplate(data: EmailTemplateData): string {
 export function paymentReminderTemplate(data: EmailTemplateData): string {
   const content = `
     <h1 class="title">Payment Reminder: Stipend Processing</h1>
-    <p class="body">Hi ${data.recipientName || "Intern"}, this is a friendly reminder that your monthly stipend of <strong>${data.stipend || "$9,800"}</strong> is scheduled for processing.</p>
+    <p class="body">Hi ${data.recipientName || "Intern"}, this is a friendly reminder that your monthly stipend${data.stipend ? ` of <strong>${data.stipend}</strong>` : ""} is scheduled for processing.</p>
     
     <div class="divider"></div>
     
-    <div class="detail-row">
+    ${data.stipend
+      ? `<div class="detail-row">
       <span class="detail-label">Amount</span>
-      <span class="detail-value">${data.stipend || "$9,800"}</span>
-    </div>
+      <span class="detail-value">${data.stipend}</span>
+    </div>`
+      : ""}
     <div class="detail-row">
       <span class="detail-label">Period</span>
       <span class="detail-value">${data.startDate} – ${data.endDate}</span>
@@ -266,7 +270,7 @@ export function paymentReminderTemplate(data: EmailTemplateData): string {
 export function paymentVerifiedTemplate(data: EmailTemplateData): string {
   const content = `
     <h1 class="title">Payment Verified</h1>
-    <p class="body">Hi ${data.recipientName || "Intern"}, your payment proof has been verified and your stipend of <strong>${data.stipend || "$9,800"}</strong> has been processed successfully.</p>
+    <p class="body">Hi ${data.recipientName || "Intern"}, your payment proof has been verified and your stipend${data.stipend ? ` of <strong>${data.stipend}</strong>` : ""} has been processed successfully.</p>
     
     <div class="divider"></div>
     
@@ -274,10 +278,12 @@ export function paymentVerifiedTemplate(data: EmailTemplateData): string {
       <span class="badge badge-success">PAYMENT CONFIRMED</span>
     </div>
     
-    <div class="detail-row">
+    ${data.stipend
+      ? `<div class="detail-row">
       <span class="detail-label">Amount</span>
-      <span class="detail-value">${data.stipend || "$9,800"}</span>
-    </div>
+      <span class="detail-value">${data.stipend}</span>
+    </div>`
+      : ""}
     <div class="detail-row">
       <span class="detail-label">Transaction ID</span>
       <span class="detail-value" style="font-family: monospace; font-size: 12px;">${data.verificationHash || "TXN-XXXXXX"}</span>
