@@ -208,7 +208,7 @@
   --token-success: 82 196 152;
   --token-warning: 232 184 74;
   --token-danger: 240 116 116;
-  --token-info: 59 130 246;
+  --token-info: 77 141 247; /* lightened for AA on bg-info/10 over dark surface */
 
   --token-canvas: 11 11 15; /* ink black #0B0B0F */
   --token-surface: 15 16 22; /* midnight */
@@ -243,7 +243,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --token-iris: 122 90 36; /* #7A5A24 — AA champagne on ivory */
+  --token-iris: 110 81 32; /* #6E5120 — champagne darkened for AA on ivory AND iris-tinted chips (bg-iris/10–20) */
   --token-iris-foreground: 255 255 255;
   --token-accent: 11 11 15; /* ink — the button is black, Apple-style */
   --token-accent-foreground: 247 243 234;
@@ -253,10 +253,10 @@
   --token-sage: 13 148 108;
   --token-amber: 180 129 14;
   --token-rose: 190 39 100;
-  --token-success: 13 148 108;
-  --token-warning: 180 129 14;
+  --token-success: 11 98 71; /* AA on canvas/surface AND bg-success/10-20 tinted chips */
+  --token-warning: 111 80 5; /* AA on canvas/surface AND bg-warning/10-30 tinted chips */
   --token-danger: 200 44 44;
-  --token-info: 37 99 235;
+  --token-info: 29 78 216; /* AA on canvas/surface AND bg-info/10 tinted chips */
 
   --token-canvas: 247 243 234; /* warm ivory #F7F3EA */
   --token-surface: 255 253 248;
@@ -265,7 +265,7 @@
   --token-foreground: 11 11 15;
   --token-foreground-muted: 76 79 86;
   /* Meaningful small text: >= 4.5:1 on canvas, surface, and overlay. */
-  --token-foreground-subtle: 103 107 115;
+  --token-foreground-subtle: 85 89 95; /* AA on canvas, surface, overlay AND iris/success-tinted cards */
   /* Original faint value, retained only for decorative icons/ornamentation. */
   --token-foreground-decorative: 128 131 138;
   --token-border: 232 232 230;

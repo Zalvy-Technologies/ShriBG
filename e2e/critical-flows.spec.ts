@@ -39,10 +39,20 @@ test.describe("Homepage Critical Path", () => {
     await expect(page.locator("h1")).toContainText("One group");
   });
 
-  test("navigates to contact page via secondary CTA", async ({ page }) => {
-    await page.click('a[href="/contact"]');
-    await page.waitForURL("/contact", { timeout: 30000 });
+  // The approved CTA set (G2): "Start a project" → /contact?intent=enterprise,
+  // "Apply for an internship" → /internships. The hero anchor carries a query
+  // string, so a bare href="/contact" never matches — click by role + name
+  // and assert on the path rather than the query.
+  test("navigates to contact page via Start a project CTA", async ({ page }) => {
+    await page.getByRole("link", { name: "Start a project" }).first().click();
+    await page.waitForURL(/\/contact/, { timeout: 30000 });
     await expect(page.locator("h1")).toContainText("conversation");
+  });
+
+  test("navigates to internships page via Apply for an internship CTA", async ({ page }) => {
+    await page.getByRole("link", { name: "Apply for an internship" }).first().click();
+    await page.waitForURL(/\/internships/, { timeout: 30000 });
+    await expect(page.locator("h1")).toContainText("Real projects");
   });
 });
 

@@ -160,6 +160,7 @@ export function DataTable<T extends object>({
           <Search className="text-foreground-decorative absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <input
             type="text"
+            aria-label={searchPlaceholder || "Search records"}
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
@@ -175,6 +176,7 @@ export function DataTable<T extends object>({
             <div className="relative flex items-center gap-1 rounded-xl border border-border bg-surface-overlay px-3 py-1.5">
               <Filter className="text-foreground-decorative h-3.5 w-3.5" />
               <select
+                aria-label="Filter records"
                 value={selectedFilter}
                 onChange={(e) => {
                   setSelectedFilter(e.target.value);
@@ -218,6 +220,7 @@ export function DataTable<T extends object>({
               <th className="w-10 p-3 text-center">
                 <input
                   type="checkbox"
+                  aria-label="Select all rows"
                   checked={selectedRows.size === paginatedData.length && paginatedData.length > 0}
                   onChange={toggleSelectAll}
                   className="cursor-pointer rounded border-border-strong text-iris focus:ring-accent"
@@ -250,6 +253,7 @@ export function DataTable<T extends object>({
                   <td className="p-3 text-center">
                     <input
                       type="checkbox"
+                      aria-label={`Select row ${String(rowIdx + 1)}`}
                       checked={selectedRows.has(rowIdx)}
                       onChange={() => {
                         toggleSelectRow(rowIdx);
@@ -287,6 +291,7 @@ export function DataTable<T extends object>({
         </span>
         <div className="flex items-center gap-1.5">
           <button
+            aria-label="Previous page"
             disabled={currentPage === 1}
             onClick={() => {
               setCurrentPage(currentPage - 1);
@@ -299,6 +304,7 @@ export function DataTable<T extends object>({
             Page {currentPage} of {totalPages}
           </span>
           <button
+            aria-label="Next page"
             disabled={currentPage === totalPages}
             onClick={() => {
               setCurrentPage(currentPage + 1);

@@ -18,6 +18,14 @@ const isVercel = Boolean(process.env.VERCEL);
 validateEnv();
 
 const nextConfig: NextConfig = {
+  // G8: inline the (public, already validated) origin into the client bundle
+  // too. Client modules reachable from "use client" components — e.g.
+  // contact-form → page-primitives → json-ld → site-url — evaluate
+  // validateEnv() at module scope, and `process.env.SITE_URL` is only
+  // replaced client-side for keys exported here. One source (the same
+  // process.env.SITE_URL the server reads), so server and client JSON-LD
+  // always agree; the validateEnv() call above still fails the build first.
+  env: { SITE_URL: process.env.SITE_URL },
   // Produces a minimal self-contained server used by the production Docker image.
   // Disabled on Vercel as Vercel manages its own serverless output tracing.
   output: isVercel ? undefined : "standalone",

@@ -136,7 +136,9 @@ export function AdminHeader() {
             onClick={() => {
               setShowProfileMenu(!showProfileMenu);
             }}
-            aria-label={showProfileMenu ? "Close profile menu" : "Open profile menu"}
+            /* WCAG 2.5.3: no aria-label — the accessible name must contain the
+             * visible label ("Alex Drake", "Super Admin"); aria-expanded +
+             * aria-controls carry the disclosure semantics instead. */
             aria-expanded={showProfileMenu}
             aria-controls="admin-profile-menu"
             className="hover:bg-surface-overlay flex items-center gap-2.5 rounded-xl p-1.5 transition-colors"

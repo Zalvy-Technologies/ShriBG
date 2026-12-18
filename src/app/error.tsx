@@ -19,7 +19,7 @@ export default function CustomErrorPage({
 
   return (
     <div className="bg-canvas text-foreground flex min-h-screen items-center justify-center p-6 text-center">
-      <div className="surface-raised border-border-strong w-full max-w-md space-y-6 rounded-3xl border p-8">
+      <div className="bg-surface-raised border-border-strong w-full max-w-md space-y-6 rounded-3xl border p-8">
         <div className="bg-danger/10 text-danger mx-auto flex size-16 items-center justify-center rounded-2xl">
           <AlertTriangle className="size-8" />
         </div>

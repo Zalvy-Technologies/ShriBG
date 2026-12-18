@@ -32,7 +32,7 @@ const buttonVariants = cva(
           "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/12 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
         ].join(" "),
         secondary: [
-          "text-foreground surface-raised bg-surface",
+          "text-foreground bg-surface",
           "border-border-strong border",
           "hover:bg-surface-overlay hover:border-border-strong",
           "shadow-sm hover:shadow-md",

@@ -31,6 +31,31 @@ const PUBLIC_ROUTES = [
 
 const THEMES = ["light", "dark", "high-contrast"] as const;
 
+/**
+ * Admin console routes. The suite runs them unauthenticated: the admin tree
+ * ships as a self-contained mock-data dashboard with no session gate (the
+ * repo has no auth session library), so no test credentials are required —
+ * and scanning them is exactly the point: an internal surface still has to
+ * meet WCAG AA.
+ */
+const ADMIN_ROUTES = [
+  "/admin",
+  "/admin/activity",
+  "/admin/ai",
+  "/admin/analytics",
+  "/admin/applications",
+  "/admin/audit-logs",
+  "/admin/blog",
+  "/admin/certificates",
+  "/admin/email-templates",
+  "/admin/logs",
+  "/admin/notifications",
+  "/admin/projects",
+  "/admin/roles",
+  "/admin/settings",
+  "/admin/users",
+] as const;
+
 interface AxeViolation {
   id: string;
   impact: string | null;
@@ -61,7 +86,7 @@ async function settleFullPage(page: Page): Promise<void> {
   });
 }
 
-for (const route of PUBLIC_ROUTES) {
+for (const route of [...PUBLIC_ROUTES, ...ADMIN_ROUTES]) {
   for (const theme of THEMES) {
     test(`${route} — ${theme} — full-page WCAG AA`, async ({ page }) => {
       test.setTimeout(90_000);
