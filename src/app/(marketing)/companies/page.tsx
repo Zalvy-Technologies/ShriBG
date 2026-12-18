@@ -100,7 +100,7 @@ export default function CompaniesPage() {
                 />
 
                 <span className="relative flex items-start justify-between gap-4">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                     {division.index}
                   </span>
                   <span className="border-border-strong text-foreground-muted group-hover:border-accent group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300">
@@ -166,7 +166,7 @@ export default function CompaniesPage() {
             <Reveal key={step.index} as="li" delay={i * 80} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-3 border-t pt-5">
                 <span className="flex items-center gap-3">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                     {step.index}
                   </span>
                   <span
@@ -207,7 +207,7 @@ export default function CompaniesPage() {
             <div className="relative grid grid-cols-12 gap-6">
               <div className="col-span-12 lg:col-span-5">
                 <p className="t-overline text-foreground-muted">On the Horizon</p>
-                <h2 className="text-foreground mt-4 text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.875rem]">
+                <h2 className="text-foreground mt-4 text-2xl font-medium tracking-[-0.02em] md:text-[1.875rem]">
                   The Industrial Platform
                 </h2>
               </div>

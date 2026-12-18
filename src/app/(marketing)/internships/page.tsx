@@ -169,10 +169,10 @@ export default function InternshipsPage() {
           {JOURNEY.map((step, i) => (
             <Reveal key={step.index} as="li" delay={i * 80} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-3.5 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {step.index}
                 </span>
-                <h3 className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {step.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{step.body}</p>

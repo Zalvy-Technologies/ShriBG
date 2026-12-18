@@ -26,7 +26,7 @@ export function TrustBand() {
               {TRUST_STATS.map((stat) => (
                 <div key={stat.label} className="flex min-w-0 flex-col gap-1.5">
                   <dt className="t-caption t-subtle tracking-[0.14em] uppercase">{stat.label}</dt>
-                  <dd className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                  <dd className="text-foreground text-lg font-medium tracking-[-0.015em]">
                     {stat.value}
                   </dd>
                 </div>

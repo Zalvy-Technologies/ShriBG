@@ -94,13 +94,13 @@ export default function InsightsPage() {
                   </span>
                 </span>
                 <span className="flex flex-1 flex-col gap-2">
-                  <span className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-[1.5rem]">
+                  <span className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-2xl">
                     {post.title}
                   </span>
                   <span className="t-body t-muted max-w-[38rem] leading-relaxed">
                     {post.description}
                   </span>
-                  <span className="text-foreground inline-flex items-center gap-1.5 pt-1 text-[0.8125rem] font-medium">
+                  <span className="text-foreground inline-flex items-center gap-1.5 pt-1 t-caption">
                     Read the essay
                     <Icon
                       icon={ArrowRight}

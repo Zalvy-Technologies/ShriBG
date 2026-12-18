@@ -36,7 +36,7 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
               >
                 {isCurrent ? (
                   <div className="flex h-full flex-col gap-2.5 p-6">
-                    <span className="t-overline text-foreground-subtle text-[0.75rem]">
+                    <span className="t-overline text-foreground-subtle text-xs">
                       You are here
                     </span>
                     <span className="text-foreground text-[1.0625rem] font-medium tracking-[-0.01em]">
@@ -53,7 +53,7 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
                     )}
                   >
                     <span className="flex items-center justify-between gap-2">
-                      <span className="t-overline text-foreground-subtle text-[0.75rem]">
+                      <span className="t-overline text-foreground-subtle text-xs">
                         Division
                       </span>
                       <Icon

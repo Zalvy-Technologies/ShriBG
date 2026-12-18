@@ -158,7 +158,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <JsonLd id={`jsonld-breadcrumb-${items[items.length - 1]?.href ?? "root"}`} data={jsonLd} />
-      <ol className="t-subtle flex flex-wrap items-center gap-2 text-[0.8125rem]">
+      <ol className="t-subtle flex flex-wrap items-center gap-2 text-sm">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (

@@ -310,12 +310,12 @@ are public at `/brand`.
 | Mark default render | 30px wide (3:2 view box) |
 | Gap, mark to wordmark | 10px (`gap-2.5`) |
 | Wordmark line 1 | `SHRIBHUTI` — Instrument Serif, 16px, tracking `0.12em` |
-| Wordmark line 2 | `GROUP` — Inter light, 8px, tracking `0.46em`, muted colour |
+| Wordmark line 2 | `GROUP` — Inter light, 12px, tracking `0.28em`, muted colour |
 | Gap between wordmark lines | 3px |
 | Baseline behaviour | Line 1 optically aligned to mark centre; line 2 hangs below |
 
 **Mark-only lockup.** The S alone — favicons, app icons, avatars, watermark positions.
-Used whenever the wordmark would render below 10px tall.
+Used wherever the full lockup does not fit.
 
 **Stacked lockup (print only).** Mark centred above `SHRIBHUTI` above `GROUP`, for
 square formats: business cards' reverse, certificate seals, social profile images.
@@ -341,7 +341,7 @@ Define **X = the height of one loop**.
 |---|---|---|
 | Screen, mark alone (standard) | 24px | Verified legible at 24px; below this use the small-size mark |
 | Screen, mark alone (small-size) | 16px | `logo-mark-small.svg`, stroke 12/120; verified legible at 16px |
-| Screen, full lockup | 96px | Wordmark line 2 must render ≥6px |
+| Screen, full lockup | 96px | Wordmark line 2 renders at its 12px floor |
 | Print, mark alone | 6mm | One-colour reproduction |
 | Print, full lockup | 28mm | Clear space 1X applies |
 | Favicon | 16 / 32 / 48px | Mark only, no wordmark |
@@ -535,16 +535,25 @@ with weight — body weight stays 400.
 
 | Element | Spec |
 |---|---|
-| Button default | `0.9375rem` (md) · `0.875rem` (sm) · `0.8125rem` (xs) · `1rem` (lg/xl) |
-| Input | `0.9375rem`, placeholder in `--token-foreground-subtle` |
-| Label | `0.8125rem`, weight 600, `t-subtle`, 6px below-gap |
-| Helper / error | `0.8125rem`, muted (helper) / danger (error) |
-| Nav links | `0.9375rem`, weight 500 |
-| Badge / pill | `0.75rem`, weight 500, tracking 0.04em |
-| Tooltip | `0.8125rem`, weight 500 |
+| Button default | `0.9375rem` (md) · `0.875rem` (sm, xs) · `1rem` (lg, xl) |
+| Input | `1rem` (`t-body-sm`), placeholder in `--token-foreground-subtle` |
+| Label | `0.875rem` (`t-caption`), weight 600, `t-subtle`, 6px below-gap |
+| Helper / error | `0.875rem` (`t-caption`), muted (helper) / danger (error) |
+| Nav links | `0.875rem`, weight 500 |
+| Badge / pill | `0.875rem`, weight 500, tracking snug |
+| Tooltip | `0.875rem`, weight 500 |
 
 UI text never uses the editorial serif. UI text never uses uppercase except badges and
 overlines.
+
+**Size floor.** No brand-facing surface renders text below `0.75rem` (12px): overlines
+and mono indices sit on the floor, everything else above it. Sizes that fall on the
+Tailwind scale use scale utilities (`text-xs`, `text-sm`, …), not arbitrary literals —
+the only approved arbitrary values are the off-scale brand sizes (15px, 17px, 22px,
+25.6px, 26px, 28px, 30px, 32px, 34px) and `em`-relative serif emphasis. Sub-12px sizes exist only in
+the authenticated admin console (dense internal data UI) and never on public routes.
+The floor is enforced by `src/__tests__/unit/typography-floor.test.ts` and verified
+against rendered pages at 1440px and 375px.
 
 ## 4.6 Numbers
 

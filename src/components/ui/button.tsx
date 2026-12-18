@@ -60,8 +60,8 @@ const buttonVariants = cva(
         ].join(" "),
       },
       size: {
-        xs: "h-7 rounded-md px-2.5 text-[0.8125rem]",
-        sm: "h-8 rounded-md px-3.5 text-[0.875rem]",
+        xs: "h-7 rounded-md px-2.5 text-sm",
+        sm: "h-8 rounded-md px-3.5 text-sm",
         md: "h-10 rounded-md px-5 text-[0.9375rem]",
         lg: "h-12 rounded-lg px-6 text-base",
         xl: "h-14 rounded-xl px-8 text-base",

@@ -35,7 +35,7 @@ export function InsightsTeaser() {
                 {formatInsightDate(post.publishedAt)}
               </span>
               <span className="flex flex-1 flex-col gap-1.5">
-                <span className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <span className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {post.title}
                 </span>
                 <span className="t-body-sm t-muted leading-relaxed">{post.description}</span>

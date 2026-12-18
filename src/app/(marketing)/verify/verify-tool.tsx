@@ -140,7 +140,7 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                         </span>
                         <Badge
                           variant="outline"
-                          className="border-success/30 bg-success/10 text-success text-[10px]"
+                          className="border-success/30 bg-success/10 text-success text-xs"
                         >
                           {activeCert.status}
                         </Badge>
@@ -149,7 +149,7 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                     </div>
                   </div>
 
-                  <span className="text-foreground-subtle font-mono text-[10px] uppercase">
+                  <span className="text-foreground-subtle font-mono text-xs uppercase">
                     Sample record — not an issued credential
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   <div className="space-y-4">
                     <div>
-                      <span className="text-foreground-subtle mb-1 block font-mono text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block font-mono text-xs uppercase">
                         RECIPIENT NAME
                       </span>
                       <div className="t-h2 text-foreground flex items-center gap-2 font-semibold">
@@ -168,14 +168,14 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block font-mono text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block font-mono text-xs uppercase">
                         SPECIALIZATION TRACK
                       </span>
                       <div className="t-body text-accent font-medium">{activeCert.track}</div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block font-mono text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block font-mono text-xs uppercase">
                         ISSUED DATE & AUTHORITY
                       </span>
                       <div className="text-foreground-muted flex items-center gap-2 text-xs">
@@ -189,30 +189,30 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
 
                   <div className="border-hairline space-y-4 rounded-xl border bg-[rgb(var(--token-canvas)/0.4)] p-5 font-mono text-xs">
                     <div>
-                      <span className="text-foreground-subtle mb-1 block flex items-center gap-1 text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block flex items-center gap-1 text-xs uppercase">
                         <Lock className="text-accent h-3 w-3" /> Verification Hash
                       </span>
-                      <div className="text-accent border-hairline rounded border bg-[rgb(var(--token-canvas)/0.6)] p-2 text-[11px] break-all">
+                      <div className="text-accent border-hairline rounded border bg-[rgb(var(--token-canvas)/0.6)] p-2 text-xs break-all">
                         {activeCert.hash}
                       </div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block text-xs uppercase">
                         <FileCode2 className="text-accent mr-1 inline h-3 w-3" /> Sample Project
                       </span>
                       <div className="text-foreground font-medium">{activeCert.projectTitle}</div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block text-xs uppercase">
                         VERIFIED SKILLS MATRIX
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {activeCert.skills.map((skill, idx) => (
                           <span
                             key={idx}
-                            className="bg-accent/10 border-accent/20 text-accent rounded border px-2 py-0.5 text-[10px]"
+                            className="bg-accent/10 border-accent/20 text-accent rounded border px-2 py-0.5 text-xs"
                           >
                             {skill}
                           </span>

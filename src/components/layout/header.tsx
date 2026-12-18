@@ -308,7 +308,7 @@ export function Header() {
                                             <item.icon size={16} strokeWidth={1.75} aria-hidden />
                                           </span>
                                           <span className="flex min-w-0 flex-1 flex-col">
-                                            <span className="text-foreground text-[0.875rem] leading-snug font-medium">
+                                            <span className="text-foreground text-sm leading-snug font-medium">
                                               {item.label}
                                             </span>
                                             <span className="t-muted mt-0.5 text-sm leading-snug">
@@ -522,7 +522,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                         </span>
                         <span className="flex flex-col">
                           <span className="text-foreground text-sm font-medium">{item.label}</span>
-                          <span className="t-muted text-[0.8125rem] leading-snug">
+                          <span className="t-muted text-sm leading-snug">
                             {item.description}
                           </span>
                         </span>

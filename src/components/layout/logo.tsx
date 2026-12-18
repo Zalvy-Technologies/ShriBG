@@ -89,7 +89,7 @@ export const Logo = memo(function Logo({
       {mark}
       <span className="flex flex-col gap-[3px] leading-none">
         <span
-          className="text-foreground font-serif text-[1rem] font-normal"
+          className="text-foreground font-serif text-base leading-none font-normal"
           style={{ letterSpacing: "0.12em" }}
         >
           SHRIBHUTI
@@ -97,8 +97,8 @@ export const Logo = memo(function Logo({
         {/* Keeps the extracted text "SHRIBHUTI GROUP", not one run-together token. */}
         {" "}
         <span
-          className="text-foreground-muted font-display text-[0.5rem] font-light"
-          style={{ letterSpacing: "0.46em" }}
+          className="text-foreground-muted font-display text-xs font-light"
+          style={{ letterSpacing: "0.28em" }}
         >
           GROUP
         </span>

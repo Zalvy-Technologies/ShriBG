@@ -98,7 +98,7 @@ export function Hero() {
 
       <Container className="relative w-full py-16 sm:py-20">
         <div
-          className="hero-content grid grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-14"
+          className="hero-content grid grid-cols-12 items-center gap-x-0 gap-y-10 lg:gap-8 xl:gap-14"
         >
           {/* ─── Left — the statement ─── */}
           <div className="col-span-12 flex flex-col gap-7 lg:col-span-7 xl:col-span-7">
@@ -106,7 +106,7 @@ export function Hero() {
               className="flex items-center gap-3"
             >
               <span className="h-px w-8 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
-              <span className="t-overline text-foreground-muted text-[0.75rem]">
+              <span className="t-overline text-foreground-muted text-xs">
                 Shribhuti Group
               </span>
             </div>
@@ -184,7 +184,7 @@ export function Hero() {
               {DIVISIONS.map((division) => (
                 <li key={division.href} className="min-w-0">
                   <Link href={division.href} className="group flex items-baseline gap-2.5 sm:gap-3">
-                    <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-widest">
+                    <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-widest">
                       {division.index}
                     </span>
                     <span className="t-caption text-foreground-muted group-hover:text-foreground truncate transition-colors">

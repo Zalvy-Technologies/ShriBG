@@ -123,10 +123,10 @@ export default function TechnologyPage() {
           {ENGAGEMENT.map((phase, i) => (
             <Reveal key={phase.index} as="li" delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {phase.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {phase.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{phase.body}</p>
@@ -162,7 +162,7 @@ export default function TechnologyPage() {
           {POSTURE.map((item, i) => (
             <Reveal key={item.title} delay={(i % 2) * 80} animation="rise">
               <div className="border-border flex h-full flex-col gap-3 border-t pt-6">
-                <h3 className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {item.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>

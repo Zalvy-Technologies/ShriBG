@@ -44,12 +44,12 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
                   className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--token-iris)/0.06),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:group-hover:opacity-0"
                 />
                 <span className="relative grid grid-cols-12 items-baseline gap-x-4 gap-y-3 py-7 md:py-9">
-                  <span className="t-num-tabular text-foreground-subtle group-hover:text-foreground col-span-2 font-mono text-[0.75rem] tracking-[0.18em] transition-colors md:col-span-1">
+                  <span className="t-num-tabular text-foreground-subtle group-hover:text-foreground col-span-2 font-mono text-xs tracking-[0.18em] transition-colors md:col-span-1">
                     {division.index}
                   </span>
 
                   <span className="col-span-10 md:col-span-5">
-                    <span className="text-foreground block text-[1.25rem] font-medium tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 md:text-[1.5rem]">
+                    <span className="text-foreground block text-xl font-medium tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 md:text-2xl">
                       {division.name}
                     </span>
                     <span className="t-body-sm t-muted mt-1.5 block leading-snug">

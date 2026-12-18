@@ -125,7 +125,7 @@ export function CapabilityGrid({
                 className="group hover:bg-surface-overlay relative flex h-full flex-col gap-4 p-6 transition-colors duration-300 motion-reduce:transition-none md:p-7"
               >
                 <span className="flex items-center justify-between">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.75rem] tracking-[0.18em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.18em]">
                     {capability.index}
                   </span>
                   <span
@@ -133,7 +133,7 @@ export function CapabilityGrid({
                     className="bg-accent/40 h-px w-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
                 </span>
-                <h3 className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {capability.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{capability.outcome}</p>

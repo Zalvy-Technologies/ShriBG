@@ -91,7 +91,7 @@ export default function AboutPage() {
                 className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
               />
               <p className="t-overline text-foreground-muted">Mission</p>
-              <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
+              <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
                 Apply intelligence without losing precision.
               </h2>
               <p className="t-body t-muted leading-relaxed">
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
               />
               <p className="t-overline text-foreground-muted">Vision</p>
-              <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
+              <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
                 Intelligence without limits.
               </h2>
               <p className="t-body t-muted leading-relaxed">
@@ -135,7 +135,7 @@ export default function AboutPage() {
           {PHILOSOPHY.map((item, i) => (
             <Reveal key={item.word} delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <h3 className="text-foreground font-serif text-[1.5rem] font-normal tracking-[-0.01em] italic">
+                <h3 className="text-foreground font-serif text-2xl font-normal tracking-[-0.01em] italic">
                   {item.word}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
@@ -147,7 +147,7 @@ export default function AboutPage() {
 
       {/* ─── Founder ─── */}
       <Section id="founder" eyebrow="Founder" rhythm="default">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-7">
             <Reveal as="h2" animation="rise" className="t-h2 text-foreground is-balanced">
               Founded on a single conviction: capability compounds.
@@ -175,7 +175,7 @@ export default function AboutPage() {
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
                 />
-                <p className="text-foreground font-serif text-[1.25rem] leading-[1.5] italic md:text-[1.375rem]">
+                <p className="text-foreground font-serif text-xl leading-[1.5] italic md:text-[1.375rem]">
                   Technology for business. Experience for students. New ventures on the same
                   standard.
                 </p>

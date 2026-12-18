@@ -92,7 +92,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
           <div className="mt-10 flex flex-col gap-10">
             {post.sections.map((section) => (
               <Reveal key={section.heading} animation="rise" className="flex flex-col gap-4">
-                <h2 className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-[1.5rem]">
+                <h2 className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-2xl">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph) => (
