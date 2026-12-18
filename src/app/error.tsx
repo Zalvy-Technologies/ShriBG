@@ -39,10 +39,10 @@ export default function CustomErrorPage({
         </div>
 
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-          <Button onClick={reset} variant="primary" className="gap-2">
+          <Button onClick={reset} variant="primary" className="h-11 gap-2">
             <RefreshCw className="size-4" /> Try Again
           </Button>
-          <Button asChild variant="secondary" className="gap-2">
+          <Button asChild variant="secondary" className="h-11 gap-2">
             <Link href="/">
               <Home className="size-4" /> Return Home
             </Link>

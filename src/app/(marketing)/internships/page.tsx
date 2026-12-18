@@ -125,7 +125,7 @@ export default function InternshipsPage() {
           /* G5.2 — the application path sits above the fold, anchored to the
            * form at `#apply`: header CTA, hero CTA, and page closer all
            * resolve to the same destination. */
-          <Button asChild variant="primary" size="md">
+          <Button asChild variant="primary" size="md" className="h-11">
             <Link href="#apply">Apply for an internship</Link>
           </Button>
         }

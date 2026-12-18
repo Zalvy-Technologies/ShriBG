@@ -170,7 +170,9 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
               ) : (
                 <a
                   href={item.href}
-                  className="hover:text-foreground duration-quick transition-colors"
+                  /* G7.2: crumbs read at ~20px tall; the ::after stretches the
+                   * hit area to 44px without moving a pixel of the layout. */
+                  className="hover:text-foreground relative duration-quick transition-colors after:absolute after:-inset-3 after:content-['']"
                 >
                   {item.label}
                 </a>

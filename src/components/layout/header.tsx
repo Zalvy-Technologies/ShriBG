@@ -219,7 +219,7 @@ export function Header() {
       >
         <div className="flex h-full items-center justify-between gap-4">
           <div className="flex items-center gap-6">
-            <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus>
+            <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus className="inline-flex min-h-11 min-w-11 items-center justify-center">
               {/*
                 * G5.5 density trade: below `sm` the wordmark yields to the
                 * header CTA — the monogram keeps the home affordance, the
@@ -368,9 +368,10 @@ export function Header() {
                   asChild
                   variant={cta.variant}
                   size="sm"
-                  /* G5.5: the CTA is visible at every width — 44px (h-11)
-                   * touch target on mobile, the compact h-8 from md up. */
-                  className="h-11 md:h-8"
+                  /* G7.2: 44px (h-11) through every touch range — mobile and
+                   * tablet — with the compact h-8 only from lg up, where the
+                   * pointer-precise desktop nav takes over. */
+                  className="h-11 lg:h-8"
                 >
                   <Link
                     href={withIntent(cta.href, stage.intent)}
@@ -391,7 +392,7 @@ export function Header() {
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="sm:hidden"
+              className="size-11 sm:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="shribhuti-mobile-menu"
@@ -407,7 +408,7 @@ export function Header() {
               type="button"
               variant="ghost"
               size="icon"
-              className="hidden sm:inline-flex lg:hidden"
+              className="hidden size-11 sm:inline-flex lg:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="shribhuti-mobile-menu"
@@ -495,7 +496,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
       >
         <div className="relative z-10 flex h-[var(--header-h)] items-center justify-between px-4">
           <Logo markOnly />
-          <Button variant="ghost" size="icon-sm" aria-label="Close menu" onClick={onClose}>
+          <Button variant="ghost" size="icon-sm" className="size-11" aria-label="Close menu" onClick={onClose}>
             <Icon icon={X} size="sm" aria-hidden />
           </Button>
         </div>
@@ -553,7 +554,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                   external={route.external}
                   aria-current={isCurrentPath(pathname, route.href) ? "page" : undefined}
                   className={cn(
-                    "text-foreground hover:bg-surface-overlay block rounded-lg px-3 py-2.5 text-sm font-medium",
+                    "text-foreground hover:bg-surface-overlay block min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium",
                     isCurrentPath(pathname, route.href) && "bg-surface-overlay",
                   )}
                 >

@@ -120,23 +120,30 @@ test.describe("Navigation", () => {
   });
 
   test("mega menu opens on hover", async ({ page }) => {
-    await page.hover('button:has-text("Companies")');
+    await page.hover('button:has-text("The Group")');
     // Wait for animation
     await page.waitForTimeout(200);
-    await expect(page.locator('[role="menu"]')).toBeVisible();
-    await expect(page.locator('[role="menu"]')).toContainText("Shribhuti Technologies");
+    // Disclosure pattern (aria-expanded/aria-controls), not role="menu" —
+    // WAI-ARIA reserves that role for application menus, not site navigation.
+    await expect(page.locator("#mega-the-group-panel")).toBeVisible();
+    await expect(page.locator("#mega-the-group-panel")).toContainText("Shribhuti Technologies");
   });
 
   test("mobile menu opens and closes", async ({ page }) => {
     // Resize to mobile
     await page.setViewportSize({ width: 375, height: 667 });
 
-    await page.click('[aria-label="Open menu"]');
+    const trigger = page.locator('[aria-label="Open menu"]').first();
+    await trigger.click();
     await expect(page.locator("#shribhuti-mobile-menu")).toBeVisible();
 
-    // Close via header close button (not backdrop)
-    await page.click('#shribhuti-mobile-menu header button[aria-label="Close menu"]');
+    // Close via the panel's header-bar close button (not the backdrop,
+    // which carries the same aria-label outside the panel)
+    await page.click('#shribhuti-mobile-menu .mobile-drawer-panel button[aria-label="Close menu"]');
     await expect(page.locator("#shribhuti-mobile-menu")).toBeHidden();
+
+    // Focus returns to the trigger that opened the drawer (F-P3-2)
+    await expect(trigger).toBeFocused();
   });
 });
 

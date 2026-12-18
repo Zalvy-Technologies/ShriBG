@@ -65,7 +65,7 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
     <aside
       role="region"
       aria-label="Cookie Privacy Preferences"
-      className="surface-raised border-border-strong animate-in fade-in slide-in-from-bottom-4 fixed right-6 bottom-6 z-[300] w-[calc(100vw-3rem)] max-w-md rounded-2xl border p-6 shadow-2xl backdrop-blur-xl transition-all duration-300"
+      className="surface-raised border-border-strong animate-in fade-in slide-in-from-bottom-4 fixed right-6 bottom-6 z-[300] mr-[env(safe-area-inset-right)] mb-[env(safe-area-inset-bottom)] w-[calc(100vw-3rem)] max-w-md rounded-2xl border p-6 shadow-2xl backdrop-blur-xl transition-all duration-300"
     >
       <div className="mb-3 flex items-start justify-between gap-4">
         <div className="text-foreground font-display flex items-center gap-2.5 text-base font-semibold">
@@ -75,7 +75,7 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
         <button
           onClick={acceptEssential}
           aria-label="Dismiss cookie notice"
-          className="text-foreground-decorative hover:text-foreground rounded-md p-1 transition-colors"
+          className="text-foreground-decorative hover:text-foreground grid size-11 shrink-0 place-items-center rounded-md transition-colors"
         >
           <X className="size-4" />
         </button>
@@ -90,10 +90,10 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
       </p>
 
       <div className="flex flex-col items-center gap-2 sm:flex-row">
-        <Button onClick={acceptAll} variant="primary" size="sm" fullWidth>
+        <Button onClick={acceptAll} variant="primary" size="sm" fullWidth className="h-11">
           Accept All
         </Button>
-        <Button onClick={acceptEssential} variant="secondary" size="sm" fullWidth>
+        <Button onClick={acceptEssential} variant="secondary" size="sm" fullWidth className="h-11">
           Essential Only
         </Button>
       </div>

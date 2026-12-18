@@ -145,7 +145,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a
           href="#main"
-          className="focus:rounded-pill focus:bg-surface focus:text-foreground focus:border-border sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[var(--z-toast)] focus:border focus:px-4 focus:py-2 focus:shadow-lg"
+          className="focus:rounded-pill focus:bg-surface focus:text-foreground focus:border-border sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[var(--z-toast)] focus:border focus:px-4 focus:py-3 focus:shadow-lg"
         >
           Skip to content
         </a>

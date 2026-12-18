@@ -57,7 +57,7 @@ export function OperatingStandard() {
       <Reveal delay={80} animation="fade">
         <Link
           href="/technology#posture"
-          className="group text-foreground t-body-sm mt-10 inline-flex items-center gap-2 font-medium"
+          className="group text-foreground t-body-sm mt-10 inline-flex min-h-11 items-center gap-2 font-medium"
         >
           See the full operating posture
           <Icon
