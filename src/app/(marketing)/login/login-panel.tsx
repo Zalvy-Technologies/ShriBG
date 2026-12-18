@@ -94,7 +94,7 @@ export function LoginPanel() {
               href="/contact?intent=media"
               className="text-accent hover:text-iris underline underline-offset-2"
             >
-              Talk to us
+              Contact us
             </Link>
             .
           </p>

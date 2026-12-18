@@ -924,17 +924,24 @@ signal. Motion: no field shake; error state transitions at 140ms.
 | Mega menu ("The Group") | Two-column **index** — division name, one-line description, hairline rows. No icon tiles |
 | Mobile | Drawer from right; index rows identical to desktop mega; focus trapped; ESC closes |
 | Search | Not in nav (no search surface ships) |
+| Header CTA | `Start a project` → `/contact` carrying the stage intent; on `/internships` it swaps to `Apply for an internship` → `/contact?intent=education` (the reader is an applicant there) |
 | Z-index | Header `200`, popover `300`, overlay `400`, modal `500` |
 
-Nav contains exactly: **The Group** (mega), **Capabilities** (`/technology`), **Talent
-Programs** (`/internships`), **Insights** (`/insights`), **Contact**. Divisions live
+Nav contains exactly: **The Group** (mega), **Technology** (`/technology`),
+**Internships** (`/internships`), **Labs** (`/labs`), **Ventures** (`/ventures`),
+**Insights** (`/insights`), plus the contextual header CTA above. Divisions live
 inside the mega as an index — the nav never duplicates what the mega already lists.
+
+Engagement CTAs use exactly two labels sitewide — **Start a project** and **Apply
+for an internship** — on the header, in page closers, and in the footer. Explore
+links (`Our Companies`, `Credential Verification`, …) are navigation, not CTAs.
 
 ## 6.9 Footers
 
-Four columns: **Group** (About, Companies, Insights, Contact) · **Divisions**
-(Technologies, Education, Labs, Ventures) · **Connect** (social, email) · **Legal**
-(Privacy, Terms, DPA, Verify).
+Four columns: **Group** (Who We Are, Our Companies, Capabilities, Insights, Brand,
+Contact) · **Divisions** (Technologies, Education, Labs, Ventures) · **Engage**
+(Start a project, Apply for an internship, Credential Verification, Ventures &
+Investment) · **Legal** (Privacy, Terms, DPA, Verify).
 
 Specs: top hairline full-bleed; canvas background; columns at `0.9375rem`; column
 titles as overlines (0.75rem, tracked, uppercase, muted); bottom bar carries the

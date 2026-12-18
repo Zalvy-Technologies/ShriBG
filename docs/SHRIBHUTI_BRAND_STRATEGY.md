@@ -80,7 +80,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 
 > **Building What Comes Next.**
 > Shribhuti Group creates intelligent technology, develops practical talent, and builds scalable ventures that solve real-world problems.
-> `Explore Our Companies` · `Partner With Us`
+> `Start a project` · `Apply for an internship`
 
 **Spine statement (home + about)**
 
@@ -116,7 +116,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 ## 5. UX Improvements
 
 - **Narrative sequencing:** Hero → spine statement → division index → capability grid → operating principles → founder vision → CTA. Trust is built structurally before any ask.
-- **Two clear paths** on every page: _explore the group_ (Companies) and _engage the group_ (Partner With Us).
+- **Two clear paths** on every page: _explore the group_ (Companies) and _engage the group_ (Start a project).
 - **Mega menu as orientation device:** visitors instantly see the group shape without scrolling.
 - **Division cross-linking:** every division page links sideways (Technology ↔ Education ↔ Labs ↔ Ventures) so the ecosystem is felt, not just claimed.
 - **Form as qualification:** contact form asks for organization and intent (enterprise / talent) so inquiries route correctly on first touch.

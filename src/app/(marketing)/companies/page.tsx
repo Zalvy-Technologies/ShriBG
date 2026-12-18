@@ -241,7 +241,7 @@ export default function CompaniesPage() {
       <GroupCta
         title="Engage the group."
         description="Enterprise partnership, investment, education, or venture collaboration — every conversation starts in the same place."
-        primaryLabel="Partner With Us"
+        primaryLabel="Start a project"
         primaryHref="/contact?intent=partnership"
         secondaryLabel="Who We Are"
         secondaryHref="/about"

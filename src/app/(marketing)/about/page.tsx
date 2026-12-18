@@ -216,7 +216,7 @@ export default function AboutPage() {
         }
         secondary={
           <Button asChild variant="secondary" size="lg">
-            <Link href="/contact?intent=partnership">Partner With Us</Link>
+            <Link href="/contact?intent=partnership">Start a project</Link>
           </Button>
         }
       />

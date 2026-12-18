@@ -68,8 +68,23 @@ export const navRoutes: NavItem[] = [
 
 /** CTA cluster rendered at the header tail. */
 export const navCtas: NavCta[] = [
-  { label: "Partner With Us", href: "/contact", variant: "primary" },
+  { label: "Start a project", href: "/contact", variant: "primary" },
 ];
+
+/**
+ * Contextual header CTAs (G2). The label set is fixed by brand truth — exactly
+ * two engagement labels exist sitewide — but the header tail follows the
+ * reader: on `/internships` the visitor is an applicant, so the header offers
+ * the application path (`/contact`, which `withIntent` routes to
+ * `?intent=education`) instead of the group path. Every other route keeps the
+ * default cluster.
+ */
+export function navCtasFor(pathname: string): NavCta[] {
+  if (pathname === "/internships" || pathname.startsWith("/internships/")) {
+    return [{ label: "Apply for an internship", href: "/contact", variant: "primary" }];
+  }
+  return navCtas;
+}
 
 /** Footer navigation grouped by column. */
 export const footerNav: NavGroup[] = [
@@ -91,7 +106,7 @@ export const footerNav: NavGroup[] = [
   {
     label: "Engage",
     items: [
-      { label: "Partner With Us", href: "/contact" },
+      { label: "Start a project", href: "/contact" },
       { label: "Apply for an internship", href: "/internships" },
       { label: "Credential Verification", href: "/verify" },
       { label: "Ventures & Investment", href: "/ventures" },

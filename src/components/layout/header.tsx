@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
-import { megaNav, navCtas, navRoutes } from "@/config/navigation";
+import { megaNav, navCtasFor, navRoutes } from "@/config/navigation";
 import { stageForPath, withIntent } from "@/config/funnel";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
@@ -353,7 +353,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:inline-flex" />
-            {navCtas.map((cta) => {
+            {navCtasFor(pathname).map((cta) => {
               const btn = (
                 <Button
                   key={cta.href}
@@ -556,7 +556,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
             className="mobile-drawer-stagger mt-6 flex flex-col gap-2 px-3"
             style={{ animationDelay: "320ms" }}
           >
-            {navCtas.map((cta) => (
+            {navCtasFor(pathname).map((cta) => (
               <Button key={cta.href} asChild variant={cta.variant} size="lg" fullWidth>
                 <Link href={withIntent(cta.href, stage.intent)} external={!cta.href.startsWith("/")} onClick={onClose}>
                   {cta.label}
