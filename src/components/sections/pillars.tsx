@@ -1,20 +1,20 @@
-import { Cpu, GraduationCap, Workflow } from "lucide-react";
+import { Cpu, GraduationCap, Package } from "lucide-react";
 
 import { FeatureGrid } from "@/components/layout/page-primitives";
 import { Section } from "@/components/ui/section";
 
 const PILLARS = [
   {
-    title: "AI Software",
+    title: "AI and Automation Services",
     description:
-      "AI-powered software and products for businesses and individuals, engineered for real operations.",
+      "AI-as-a-Service and Automation-as-a-Service — agents, retrieval, decision support, and workflows operated as managed services, with audit trails, cost lines, and human oversight.",
     icon: Cpu,
   },
   {
-    title: "Automation",
+    title: "SaaS and Software",
     description:
-      "Intelligent automation that removes repetitive work while keeping people in control.",
-    icon: Workflow,
+      "Custom software shaped around how your business works, and group SaaS products built once and refined in production with real users.",
+    icon: Package,
   },
   {
     title: "Virtual Internships",

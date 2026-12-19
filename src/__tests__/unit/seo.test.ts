@@ -161,3 +161,14 @@ describe("English-first acceptance (G14, Phase 12)", () => {
     expect(found).toEqual([]);
   });
 });
+
+describe("No ambiguous 'AaaS' abbreviation — source", () => {
+  it("ships no occurrence of 'AaaS' anywhere in shipped source", () => {
+    const files = collectSourceFiles(path.join(repoRoot, "src")).filter(
+      (file) => !file.includes("__tests__"),
+    );
+    // This test names the forbidden token, so test files are excluded from the scan.
+    const offenders = files.filter((file) => readFileSync(file, "utf8").includes("AaaS"));
+    expect(offenders).toEqual([]);
+  });
+});

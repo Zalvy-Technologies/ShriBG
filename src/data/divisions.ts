@@ -2,6 +2,55 @@ import { Cpu, FlaskConical, GraduationCap, Rocket, type LucideIcon } from "lucid
 
 export type DivisionKey = "technology" | "internships" | "labs" | "ventures";
 
+export type DeliveryModelKey =
+  | "custom-software"
+  | "saas-products"
+  | "ai-as-a-service"
+  | "automation-as-a-service";
+
+export interface DeliveryModel {
+  key: DeliveryModelKey;
+  index: string;
+  name: string;
+  body: string;
+}
+
+/**
+ * The group's four delivery models — the same typed source that feeds the
+ * `/technology` "How we deliver" cards and the Service JSON-LD, so the models
+ * can grow without copy edits elsewhere.
+ */
+export const DELIVERY_MODELS: DeliveryModel[] = [
+  {
+    key: "custom-software",
+    index: "01",
+    name: "Custom Software",
+    body:
+      "Applications shaped around how your business actually works, engineered for the decade, not the demo.",
+  },
+  {
+    key: "saas-products",
+    index: "02",
+    name: "SaaS Products",
+    body:
+      "Subscription products from the group, built once and refined in production with real users.",
+  },
+  {
+    key: "ai-as-a-service",
+    index: "03",
+    name: "AI-as-a-Service",
+    body:
+      "Agents, retrieval, and decision support delivered as a managed service, with audit trails, cost lines, and human oversight.",
+  },
+  {
+    key: "automation-as-a-service",
+    index: "04",
+    name: "Automation-as-a-Service",
+    body:
+      "Workflows designed, run, and monitored for you, from request to resolution across the systems you already own.",
+  },
+];
+
 export interface Division {
   key: DivisionKey;
   index: string;
@@ -28,9 +77,9 @@ export const DIVISIONS: Division[] = [
     name: "Shribhuti Technologies",
     shortName: "Technologies",
     headline: "AI software and intelligent automation for business.",
-    mandate: "Build intelligent systems that businesses can operate with confidence.",
-    body: "AI-powered software, products, and intelligent automation for businesses and individuals — engineered for production, with clear controls and human oversight.",
-    capabilities: ["AI Software", "Automation", "Products", "Integration"],
+    mandate: "Intelligent systems, built to operate.",
+    body: "AI software, SaaS, AI-as-a-Service, and Automation-as-a-Service for businesses and individuals, engineered for production with clear controls and human oversight.",
+    capabilities: ["AI Software", "SaaS", "AI-as-a-Service", "Automation-as-a-Service", "Integration"],
     href: "/technology",
     cta: "Explore Technology",
     icon: Cpu,
