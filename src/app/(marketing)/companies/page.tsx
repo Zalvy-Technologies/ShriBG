@@ -18,7 +18,7 @@ import { DIVISIONS } from "@/data/divisions";
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Companies",
   description:
-    "Shribhuti Group operates four divisions under one standard — Technologies, Internships, Labs, and Ventures — forming an ecosystem where capability compounds.",
+    "Shribhuti Group operates under one standard — Technologies, Internships, Labs, and Ventures — forming an ecosystem where capability compounds.",
   path: "/companies",
 });
 
@@ -73,11 +73,11 @@ export default function CompaniesPage() {
         eyebrow="Our Companies"
         title={
           <>
-            One group. Four{" "}
-            <em className="font-serif text-[1.06em] font-normal italic">disciplines.</em>
+            One group. One{" "}
+            <em className="font-serif text-[1.06em] font-normal italic">standard.</em>
           </>
         }
-        description="Shribhuti Group operates four divisions under a single standard — each owning a discipline, each strengthening the others. Technology, talent, and venture formation compound instead of compete."
+        description="Shribhuti Group operates under a single standard — each owning a discipline, each strengthening the others. Technology, talent, and venture formation compound instead of compete."
         className="pt-[calc(var(--section-gap)*0.35)] pb-[calc(var(--section-gap)*0.4)] md:pt-[calc(var(--section-gap)*0.45)] md:pb-[calc(var(--section-gap)*0.45)]"
       />
 
@@ -215,7 +215,7 @@ export default function CompaniesPage() {
                 <p className="t-body-lg t-muted leading-[1.65]">
                   The group&rsquo;s next chapter: an industrial platform that connects intelligent
                   systems, operational talent, and venture capacity to real-world industry. It
-                  inherits everything the four divisions prove first — and it is being built
+                  inherits everything the divisions prove first — and it is being built
                   quietly, until it is ready to be seen.
                 </p>
                 <p className="t-caption text-foreground-subtle mt-5 inline-flex items-center gap-2">

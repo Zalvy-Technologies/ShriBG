@@ -27,7 +27,7 @@ export function Statement() {
                 01 / Positioning
               </p>
               <p className="t-body-sm t-muted mt-4 max-w-[16rem] leading-relaxed">
-                A technology-driven business group. Four divisions, one standard, a long horizon.
+                A technology-driven business group. One standard, a long horizon.
               </p>
             </Reveal>
           </div>

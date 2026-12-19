@@ -27,7 +27,7 @@ export class InMemoryKnowledgeStore implements IKnowledgeStore {
         id: "Shribhuti-overview",
         title: "Shribhuti Platform Overview & Vision",
         source: "src/data/knowledge/platform-overview.md",
-        content: `Shribhuti Group is a premium technology and education company operating four divisions: Technologies, Internships, Labs, and Ventures.
+        content: `Shribhuti Group is a premium technology and education company operating its divisions: Technologies, Internships, Labs, and Ventures.
 We build AI-powered software and intelligent automation for business, and virtual internships with real projects and mentorship for students.
 Completed work can receive a credential with a verification QR. New ventures are added under the same brand and operating standard.`,
       },

@@ -172,3 +172,30 @@ describe("No ambiguous 'AaaS' abbreviation — source", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("No fixed division counts — source", () => {
+  const FORBIDDEN_PHRASES = [
+    "four divisions",
+    "Four divisions",
+    "four disciplines",
+    "Four disciplines",
+    "How many divisions",
+  ];
+
+  it("ships no fixed division count phrases anywhere in shipped source", () => {
+    const files = collectSourceFiles(path.join(repoRoot, "src")).filter(
+      (file) => !file.includes("__tests__"),
+    );
+    // This test names the forbidden phrases, so test files are excluded from the scan.
+    const offenders: string[] = [];
+    for (const file of files) {
+      const content = readFileSync(file, "utf8");
+      for (const phrase of FORBIDDEN_PHRASES) {
+        if (content.includes(phrase)) {
+          offenders.push(`${file} → "${phrase}"`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});

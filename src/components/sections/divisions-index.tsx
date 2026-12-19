@@ -22,7 +22,7 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
               <span className="t-eyebrow">Our Companies</span>
             </Reveal>
             <Reveal as="h2" delay={60} className="t-h2 text-foreground is-balanced">
-              Four divisions. One group.
+              One group. One standard.
             </Reveal>
             <Reveal delay={120} animation="rise">
               <p className="t-body-lg t-muted max-w-[36rem] leading-relaxed">

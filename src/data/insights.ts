@@ -49,7 +49,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "A loop, not a lineup",
         paragraphs: [
-          "Shribhuti is organized as four divisions that feed each other. Technologies builds production systems. Internships develop engineers on those systems. Labs tests what is worth building next. Ventures turns proven capability into independent companies.",
+          "Shribhuti is organized as a group of divisions that feed each other. Technologies builds production systems. Internships develop engineers on those systems. Labs tests what is worth building next. Ventures turns proven capability into independent companies.",
           "The order matters. Capability created in one division becomes advantage in the next: curricula are written from systems that are actually running, engineers arrive having shipped, and ventures start with infrastructure that already exists rather than a blank repository.",
         ],
       },

@@ -11,6 +11,8 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
 
+import HomePage from "@/app/(marketing)/page";
+import AboutPage from "@/app/(marketing)/about/page";
 import CompaniesPage from "@/app/(marketing)/companies/page";
 import TechnologyPage from "@/app/(marketing)/technology/page";
 
@@ -57,4 +59,31 @@ describe("rendered output contains no 'AaaS'", () => {
     const text = renderedText(makeSurface());
     expect(text).not.toMatch(/AaaS/);
   });
+});
+
+const FIXED_COUNT_SURFACES: [string, () => ReactElement][] = [
+  ["/", () => <HomePage />],
+  ["/about", () => <AboutPage />],
+  ["/companies", () => <CompaniesPage />],
+  ["/technology", () => <TechnologyPage />],
+];
+
+const FORBIDDEN_PHRASES = [
+  "four divisions",
+  "Four divisions",
+  "four disciplines",
+  "Four disciplines",
+  "How many divisions",
+];
+
+describe("rendered output contains no fixed division counts", () => {
+  it.each(FIXED_COUNT_SURFACES)(
+    "%s renders no fixed division count phrases",
+    (_path, makeSurface) => {
+      const text = renderedText(makeSurface());
+      for (const phrase of FORBIDDEN_PHRASES) {
+        expect(text).not.toContain(phrase);
+      }
+    },
+  );
 });

@@ -154,13 +154,8 @@ export const VENTURES_FAQ: FaqItem[] = [
   },
 ];
 
-/** `/companies` — how the four divisions fit together. */
+/** `/companies` — how the divisions fit together. */
 export const COMPANIES_FAQ: FaqItem[] = [
-  {
-    question: "How many divisions does the group have?",
-    answer:
-      "Four — Shribhuti Technologies, Shribhuti Internships, Shribhuti Labs, and Shribhuti Ventures — each owning a discipline, all held to one engineering standard.",
-  },
   {
     question: "Why does the group exist as a group?",
     answer:
@@ -178,7 +173,7 @@ export const ABOUT_FAQ: FaqItem[] = [
   {
     question: "What is Shribhuti Group?",
     answer:
-      "A technology-driven business group — four divisions, one discipline: intelligent systems, practical talent, and ventures designed to scale.",
+      "A technology-driven business group — one discipline: intelligent systems, practical talent, and ventures designed to scale.",
   },
   {
     question: "What governs the group's decisions?",
@@ -191,7 +186,7 @@ export const ABOUT_FAQ: FaqItem[] = [
       "Businesses start a project for AI software or intelligent automation. Students apply for a virtual internship with real projects and mentorship. Both use the same contact form with the topic preselected.",
   },
   {
-    question: "How does one discipline run across four divisions?",
+    question: "How does one discipline run across the divisions?",
     answer:
       "Every engagement runs the same three phases, and every build ships with the same four controls — regardless of size or division.",
   },

@@ -75,7 +75,6 @@ export default function AboutPage() {
         description="Shribhuti Group is a premium technology and education company. We build AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students."
         metrics={[
           { label: "Focus", value: "AI + Education" },
-          { label: "Divisions", value: "04" },
           { label: "Standard", value: "One group" },
           { label: "Audiences", value: "Business + students" },
         ]}
@@ -194,13 +193,13 @@ export default function AboutPage() {
       <FAQBlock
         id="questions"
         title="Before you ask who we are."
-        description="The group, its founding, and how four divisions work as one."
+        description="The group, its founding, and how the divisions work as one."
         items={ABOUT_FAQ}
       />
 
       <CtaCard
         title="See what the group is building."
-        description="Explore the four divisions that make up Shribhuti Group — or start a conversation with us directly."
+        description="Explore the divisions that make up Shribhuti Group — or start a conversation with us directly."
         primary={
           <Button asChild variant="primary" size="lg" className="group">
             <Link href="/companies">
