@@ -101,7 +101,7 @@ export function ApplicationForm() {
 
   if (status === "success") {
     return (
-      <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-7 md:p-10">
+      <div className="atelier-panel relative overflow-hidden rounded-3xl border p-7 md:p-10">
         <div className="flex min-h-[22rem] flex-col items-center justify-center gap-5 py-8 text-center">
           <span
             aria-hidden
@@ -127,11 +127,7 @@ export function ApplicationForm() {
   }
 
   return (
-    <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-7 md:p-10">
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-      />
+    <div className="atelier-panel relative overflow-hidden rounded-3xl border p-7 md:p-10">
 
       <form
         onSubmit={(e) => {

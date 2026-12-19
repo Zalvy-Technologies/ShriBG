@@ -131,22 +131,26 @@ export function CapabilityGrid({
               animation="fade"
               className="bg-surface"
             >
-              <Link
-                href={`/technology#${capability.slug}`}
+              <div
                 id={capability.slug}
                 className="group hover:bg-surface-overlay relative flex h-full flex-col gap-4 p-6 transition-colors duration-300 motion-reduce:transition-none md:p-7"
               >
                 <span className="flex items-center justify-between">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.18em]">
+                  <span className="t-num-tabular font-mono text-xs tracking-[0.2em] text-[rgb(var(--token-iris))]">
                     {capability.index}
                   </span>
                   <span
                     aria-hidden
-                    className="bg-accent/40 h-px w-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="h-px w-8 bg-[var(--token-champagne-rule)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
                 </span>
                 <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
-                  {capability.title}
+                  <Link
+                    href={`/technology#${capability.slug}`}
+                    className="after:absolute after:inset-0 focus-visible:outline-none"
+                  >
+                    {capability.title}
+                  </Link>
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{capability.outcome}</p>
                 <div className="mt-auto flex flex-col gap-2 pt-2 leading-snug">
@@ -160,7 +164,7 @@ export function CapabilityGrid({
                     </p>
                   ) : null}
                   {capability.delivery ? (
-                    <p className="t-caption text-foreground-subtle flex items-center gap-2">
+                    <p className="t-caption text-foreground-subtle relative z-10 flex items-center gap-2">
                       <span
                         aria-hidden
                         className="inline-block size-1 shrink-0 rounded-full bg-[rgb(var(--token-iris))]"
@@ -168,7 +172,7 @@ export function CapabilityGrid({
                       Delivered as <span className="font-medium">{capability.delivery.label}</span>{" "}
                       <Link
                         href={capability.delivery.href}
-                        className="inline-flex items-center justify-center px-3 py-1 min-h-[1.5rem] min-w-[1.5rem] text-caption text-foreground-subtle underline underline-offset-4 hover:no-underline"
+                        className="inline-flex min-h-[1.5rem] min-w-[1.5rem] items-center justify-center px-3 py-1 text-caption text-foreground-subtle underline underline-offset-4 hover:no-underline"
                         aria-label={`Delivered as ${capability.delivery.label}`}
                       >
                         →
@@ -176,7 +180,7 @@ export function CapabilityGrid({
                     </p>
                   ) : null}
                 </div>
-              </Link>
+              </div>
             </Reveal>
           ))}
         </ul>

@@ -88,22 +88,18 @@ export default function CompaniesPage() {
             <Reveal key={division.href} delay={(i % 2) * 90} animation="rise">
               <Link
                 href={division.href}
-                className="group border-border bg-surface-raised/60 hover:border-border-strong hover:bg-surface-overlay relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl border p-7 transition-[border-color,background-color,transform] duration-300 hover:shadow-lg motion-reduce:hover:shadow-none md:p-9"
+                className="atelier-panel group hover:border-[var(--token-champagne-hairline)] relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl border p-7 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 md:p-9"
               >
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_100%_0%,rgb(var(--token-iris)/0.05),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:group-hover:opacity-0"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_100%_0%,rgb(var(--token-iris)/0.08),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:group-hover:opacity-0"
                 />
 
                 <span className="relative flex items-start justify-between gap-4">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
+                  <span className="t-num-tabular font-mono text-xs tracking-[0.2em] text-[rgb(var(--token-iris))]">
                     {division.index}
                   </span>
-                  <span className="border-border-strong text-foreground-muted group-hover:border-accent group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300">
+                  <span className="border-border-strong text-foreground-muted group-hover:border-[rgb(var(--token-iris))] group-hover:bg-[rgb(var(--token-iris)/0.1)] group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300">
                     <Icon
                       icon={ArrowRight}
                       size="xs"
@@ -195,11 +191,7 @@ export default function CompaniesPage() {
       {/* ─── Horizon ─── */}
       <Section id="horizon" rhythm="default">
         <Reveal animation="rise">
-          <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-8 md:p-12">
-            <span
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-            />
+          <div className="atelier-panel relative overflow-hidden rounded-3xl border p-8 md:p-12">
             <span
               aria-hidden
               className="absolute inset-0 bg-[radial-gradient(ellipse_55%_75%_at_85%_100%,rgb(var(--token-iris)/0.06),transparent_65%)]"

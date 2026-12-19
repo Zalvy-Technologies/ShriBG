@@ -5,9 +5,11 @@ import { SITE_URL } from "@/lib/site-url";
 import { graphSchema, organizationSchema, websiteSchema } from "@/lib/json-ld";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Hero } from "@/components/sections/hero";
+import { Statement } from "@/components/sections/statement";
 import { Pillars } from "@/components/sections/pillars";
 import { DivisionsIndex } from "@/components/sections/divisions-index";
 import { OperatingStandard } from "@/components/sections/operating-standard";
+import { Principles } from "@/components/sections/principles";
 import { EvidenceSection } from "@/components/sections/evidence-card";
 import { Testimonials } from "@/components/sections/testimonials";
 import { LogoWall } from "@/components/sections/logo-wall";
@@ -61,9 +63,11 @@ export default function HomePage() {
     <>
       <JsonLd id="jsonld-home" data={graphSchema([organizationSchema(), websiteSchema()])} />
       <Hero />
+      <Statement />
       <Pillars />
       <DivisionsIndex />
       <OperatingStandard />
+      <Principles />
       <EvidenceSection />
       <Testimonials />
       <LogoWall />

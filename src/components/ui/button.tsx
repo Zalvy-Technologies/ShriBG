@@ -26,15 +26,15 @@ const buttonVariants = cva(
       variant: {
         primary: [
           "text-accent-foreground bg-accent",
-          "shadow-[0_0_0_1px_rgb(var(--token-accent)/0.2),0_4px_16px_-2px_rgb(var(--token-accent)/0.25)]",
-          "hover:shadow-[0_0_0_1px_rgb(var(--token-accent)/0.3),0_8px_24px_-4px_rgb(var(--token-accent)/0.35)]",
+          "shadow-[0_0_0_1px_rgb(var(--token-accent)/0.22),0_4px_18px_-2px_rgb(var(--token-iris)/0.28)]",
+          "hover:shadow-[0_0_0_1px_rgb(var(--token-iris)/0.4),0_10px_28px_-4px_rgb(var(--token-iris)/0.38)]",
           "hover:brightness-[1.06] active:brightness-[0.97]",
-          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/12 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
+          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/15 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
         ].join(" "),
         secondary: [
-          "text-foreground bg-surface",
+          "text-foreground bg-surface-raised/85",
           "border-border-strong border",
-          "hover:bg-surface-overlay hover:border-border-strong",
+          "hover:bg-surface-overlay hover:border-[var(--token-champagne-hairline)]",
           "shadow-sm hover:shadow-md",
         ].join(" "),
         gradient: [

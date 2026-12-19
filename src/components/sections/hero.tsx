@@ -90,8 +90,9 @@ export function Hero() {
         {/* Horizon hairline under the header */}
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-hairline),transparent)]" />
 
-        {/* One restrained signal: electric blue, right horizon */}
-        <div className="absolute top-[6%] right-[-6%] hidden h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.05),transparent_72%)] lg:block" />
+        {/* One restrained signal: champagne gold aura, right horizon */}
+        <div className="absolute top-[4%] right-[-6%] hidden h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.11),transparent_70%)] lg:block" />
+        <div className="absolute bottom-[-18%] left-[-8%] hidden h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.05),transparent_72%)] lg:block" />
       </div>
 
       <Container className="relative w-full py-16 sm:py-20">
@@ -100,11 +101,13 @@ export function Hero() {
         >
           {/* ─── Left — the statement ─── */}
           <div className="col-span-12 flex flex-col gap-7 lg:col-span-7 xl:col-span-7">
-            <div
-              className="flex items-center gap-3"
-            >
-              <span className="h-px w-8 bg-[rgb(var(--token-accent)/0.45)]" aria-hidden />
-              <span className="t-overline text-foreground-muted text-xs">
+            <div className="flex items-center gap-3">
+              <span
+                className="inline-flex size-1.5 rounded-full bg-[rgb(var(--token-iris))] shadow-[0_0_10px_rgb(var(--token-iris)/0.75)]"
+                aria-hidden
+              />
+              <span className="h-px w-8 bg-[linear-gradient(90deg,rgb(var(--token-iris)/0.75),rgb(var(--token-accent)/0.2))]" aria-hidden />
+              <span className="t-overline text-foreground-muted text-xs tracking-[0.22em]">
                 Shribhuti Group
               </span>
             </div>
@@ -122,29 +125,29 @@ export function Hero() {
               <span className="block overflow-hidden pb-[0.06em]">
                 <span className="block font-[600]">
                   Comes{" "}
-                  <em className="font-serif text-[1.06em] font-normal tracking-[-0.02em] italic">
+                  <em className="t-gradient-iris font-serif text-[1.08em] font-normal tracking-[-0.02em] italic">
                     Next.
                   </em>
                 </span>
               </span>
             </h1>
 
-            <p className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.6]">
+            <p className="t-body-lg t-muted max-w-[34rem] text-[1.0625rem] leading-[1.65]">
               AI software and intelligent automation for business. Virtual internships with real
               projects and mentorship for students. Precision in everything we build.
             </p>
 
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <MagneticButton>
                 <Button
                   asChild
                   variant="primary"
                   size="lg"
-                  className="group h-[3.25rem] min-w-[15rem] font-[560] tracking-[-0.01em]"
+                  className="group h-[3.35rem] min-w-[15rem] rounded-xl font-[560] tracking-[-0.01em]"
                 >
                   <Link href="/contact?intent=enterprise">
                     Start a project
-                    <span className="inline-flex size-[1.4rem] items-center justify-center rounded-full bg-[rgb(var(--token-canvas)/0.10)] transition-colors group-hover:bg-[rgb(var(--token-canvas)/0.16)]">
+                    <span className="inline-flex size-[1.45rem] items-center justify-center rounded-full bg-[rgb(var(--token-canvas)/0.12)] transition-colors group-hover:bg-[rgb(var(--token-canvas)/0.2)]">
                       <Icon
                         icon={ArrowRight}
                         size="xs"
@@ -160,7 +163,7 @@ export function Hero() {
                 asChild
                 variant="secondary"
                 size="lg"
-                className="h-[3.25rem] min-w-[13rem] bg-surface-raised/40 font-[500] backdrop-blur-md"
+                className="bg-surface-raised/60 hover:border-[var(--token-champagne-hairline)] h-[3.35rem] min-w-[13rem] rounded-xl font-[500] backdrop-blur-md"
               >
                 <Link href="/internships">Apply for an internship</Link>
               </Button>
@@ -178,33 +181,54 @@ export function Hero() {
   );
 }
 
-/** A fixed-size brand signature over the homepage's only proof register. */
+/** A fixed-size brand signature framed in an obsidian-and-champagne atelier vitrine. */
 function GroupPlate() {
   return (
-    <div className="mx-auto flex w-full max-w-[28rem] flex-col gap-8">
-      <div className="hero-signature flex aspect-[3/2] items-center justify-center" aria-hidden>
+    <div className="atelier-panel mx-auto flex w-full max-w-[29rem] flex-col gap-7 overflow-hidden rounded-3xl border p-7 xl:p-8">
+      {/* Subtle architectural corner ticks */}
+      <span aria-hidden className="pointer-events-none absolute top-4 left-4 size-3 border-t border-l border-[var(--token-champagne-hairline)]" />
+      <span aria-hidden className="pointer-events-none absolute top-4 right-4 size-3 border-t border-r border-[var(--token-champagne-hairline)]" />
+      <span aria-hidden className="pointer-events-none absolute bottom-4 left-4 size-3 border-b border-l border-[var(--token-champagne-hairline)]" />
+      <span aria-hidden className="pointer-events-none absolute bottom-4 right-4 size-3 border-b border-r border-[var(--token-champagne-hairline)]" />
+
+      {/* Atelier register header */}
+      <div className="relative flex items-center justify-between border-b border-[var(--token-hairline)] pb-4">
+        <span className="t-overline text-foreground-subtle text-xs tracking-[0.22em]">
+          Atelier Crest
+        </span>
+        <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-[rgb(var(--token-iris))]">
+          <span className="size-1.5 rounded-full bg-[rgb(var(--token-iris))]" aria-hidden />
+          MARK I
+        </span>
+      </div>
+
+      {/* Monogram vitrine with concentric orbital hairlines */}
+      <div className="hero-signature relative flex aspect-[3/2] items-center justify-center" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.14),transparent_72%)]" />
+        <div className="pointer-events-none absolute size-52 rounded-full border border-[rgb(var(--token-iris)/0.14)]" />
+        <div className="pointer-events-none absolute size-68 rounded-full border border-dashed border-[var(--token-hairline)]" />
         <Logo
           markOnly
           width={384}
           height={256}
           animated
           strokeWidth={1.25}
-          className="max-w-full text-[rgb(var(--token-iris))] opacity-30"
+          className="relative max-w-full text-[rgb(var(--token-iris))] opacity-75 drop-shadow-[0_0_24px_rgb(var(--token-iris)/0.25)]"
         />
       </div>
 
       <dl
         aria-label="Group facts"
-        className="border-border m-0 grid grid-cols-2 border-y py-5"
+        className="border-hairline m-0 grid grid-cols-2 border-t pt-5"
       >
         {PROOF_STATS.map((stat) => (
           <div
             key={stat.label}
-            className="hero-proof-stat border-border flex flex-col gap-2 border-l px-4 first:border-l-0 first:pl-0 last:pr-0"
+            className="hero-proof-stat border-hairline flex flex-col gap-1.5 border-l px-4 first:border-l-0 first:pl-0 last:pr-0"
           >
             <dt className="t-caption text-foreground-muted order-2">{stat.label}</dt>
             {" "}
-            <dd className="t-num-tabular text-foreground order-1 m-0 font-mono text-base">
+            <dd className="t-num-tabular text-foreground order-1 m-0 font-mono text-xl font-medium tracking-[-0.02em]">
               {stat.value}
             </dd>
             {" "}

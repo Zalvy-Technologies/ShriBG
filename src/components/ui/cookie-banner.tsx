@@ -65,11 +65,11 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
     <aside
       role="region"
       aria-label="Cookie Privacy Preferences"
-      className="surface-raised border-border-strong animate-in fade-in slide-in-from-bottom-4 fixed right-6 bottom-6 z-[300] mr-[env(safe-area-inset-right)] mb-[env(safe-area-inset-bottom)] w-[calc(100vw-3rem)] max-w-md rounded-2xl border p-6 shadow-2xl backdrop-blur-xl transition-all duration-300"
+      className="atelier-panel border-border-strong animate-in fade-in slide-in-from-bottom-4 fixed right-6 bottom-6 z-[300] mr-[env(safe-area-inset-right)] mb-[env(safe-area-inset-bottom)] w-[calc(100vw-3rem)] max-w-md rounded-2xl border p-6 shadow-2xl backdrop-blur-xl transition-all duration-300"
     >
       <div className="mb-3 flex items-start justify-between gap-4">
         <div className="text-foreground font-display flex items-center gap-2.5 text-base font-semibold">
-          <ShieldCheck className="text-accent size-5 shrink-0" />
+          <ShieldCheck className="size-5 shrink-0 text-[rgb(var(--token-iris))]" />
           <span>Privacy & Data Sovereignty</span>
         </div>
         <button

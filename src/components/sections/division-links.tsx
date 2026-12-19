@@ -35,8 +35,8 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
                 className="bg-surface"
               >
                 {isCurrent ? (
-                  <div className="flex h-full flex-col gap-2.5 p-6">
-                    <span className="t-overline text-foreground-subtle text-xs">
+                  <div className="flex h-full flex-col gap-2.5 bg-[rgb(var(--token-iris)/0.05)] p-6">
+                    <span className="t-overline text-xs text-[rgb(var(--token-iris))]">
                       You are here
                     </span>
                     <span className="text-foreground text-[1.0625rem] font-medium tracking-[-0.01em]">
@@ -60,7 +60,7 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
                         icon={ArrowRight}
                         size="xs"
                         aria-hidden
-                        className="text-foreground-decorative transition-transform duration-300 group-hover:translate-x-0.5"
+                        className="text-foreground-decorative transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[rgb(var(--token-iris))]"
                       />
                     </span>
                     <span className="text-foreground text-[1.0625rem] font-medium tracking-[-0.01em]">

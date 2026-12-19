@@ -249,11 +249,7 @@ export function ContactForm() {
           {/* Right — form */}
           <div className="col-span-12 lg:col-span-8">
             <Reveal delay={60} animation="rise">
-              <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-7 md:p-10">
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-                />
+              <div className="atelier-panel relative overflow-hidden rounded-3xl border p-7 md:p-10">
 
                 {status === "success" ? (
                   <div className="flex min-h-[26rem] flex-col items-center justify-center gap-5 py-8 text-center">

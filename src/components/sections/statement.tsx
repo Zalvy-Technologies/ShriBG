@@ -33,9 +33,14 @@ export function Statement() {
           </div>
 
           <div className="col-span-12 lg:col-span-8">
-            <Reveal as="h2" delay={60} className="t-display-3 text-foreground is-balanced">
+            <Reveal
+              as="h2"
+              id="statement-title"
+              delay={60}
+              className="t-display-3 text-foreground is-balanced"
+            >
               Technology. Talent.{" "}
-              <em className="font-serif text-[1.08em] font-normal tracking-[-0.015em] italic">
+              <em className="t-gradient-iris font-serif text-[1.08em] font-normal tracking-[-0.015em] italic">
                 Transformation.
               </em>
             </Reveal>

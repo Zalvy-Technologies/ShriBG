@@ -24,9 +24,9 @@ function isCurrentPath(pathname: string, href: string): boolean {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
 
-/** Active-route indicator: a 1px rule under the label. */
+/** Active-route indicator: a crisp champagne 1px rule under the label. */
 const activeRule =
-  "relative after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:content-[''] after:bg-foreground";
+  "relative after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:content-[''] after:bg-[rgb(var(--token-iris))]";
 
 /**
  * The trigger button that controls a mega panel, addressed through the panel's
@@ -208,8 +208,8 @@ export function Header() {
         className={cn(
           "pointer-events-none absolute inset-x-0 top-0 h-px transition-opacity duration-300",
           scrolled
-            ? "opacity-0"
-            : "bg-gradient-to-r from-transparent via-[rgb(var(--token-accent)/0.5)] to-transparent opacity-100",
+            ? "opacity-40 bg-[var(--token-champagne-rule)]"
+            : "bg-[var(--token-champagne-rule)] opacity-100",
         )}
       />
 
@@ -280,7 +280,7 @@ export function Header() {
                           id={`${id}-panel`}
                           onKeyDown={onPanelKeyDown}
                           className={cn(
-                            "mega-panel",
+                            "mega-panel atelier-panel",
                             "absolute top-full left-0 mt-2",
                             "w-[560px] max-w-[calc(100vw-2rem)]",
                             "rounded-2xl",
@@ -313,7 +313,7 @@ export function Header() {
                                             itemCurrent && "bg-surface-overlay",
                                           )}
                                         >
-                                          <span className="bg-accent-subtle text-accent ring-accent/15 mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-md ring-1 ring-inset">
+                                          <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-[rgb(var(--token-iris)/0.10)] text-[rgb(var(--token-iris))] ring-1 ring-inset ring-[rgb(var(--token-iris)/0.22)]">
                                             <item.icon size={16} strokeWidth={1.75} aria-hidden />
                                           </span>
                                           <span className="flex min-w-0 flex-1 flex-col">

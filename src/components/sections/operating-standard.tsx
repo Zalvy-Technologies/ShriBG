@@ -28,10 +28,13 @@ export function OperatingStandard() {
       <ol className="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
         {ENGAGEMENT.map((phase, i) => (
           <Reveal key={phase.index} as="li" delay={i * 90} animation="rise">
-            <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-              <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
-                {phase.index}
-              </span>
+            <div className="atelier-panel flex h-full flex-col gap-4 overflow-hidden rounded-2xl border p-7">
+              <div className="flex items-center justify-between">
+                <span className="t-num-tabular font-mono text-xs tracking-[0.2em] text-[rgb(var(--token-iris))]">
+                  {phase.index}
+                </span>
+                <span aria-hidden className="h-px w-8 bg-[rgb(var(--token-iris)/0.35)]" />
+              </div>
               <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                 {phase.title}
               </h3>
@@ -45,7 +48,11 @@ export function OperatingStandard() {
         {POSTURE.map((item, i) => (
           <Reveal key={item.title} delay={i * 60} animation="fade">
             <div className="flex flex-col gap-2">
-              <h3 className="text-foreground text-base font-medium tracking-[-0.01em]">
+              <h3 className="text-foreground flex items-center gap-2 text-base font-medium tracking-[-0.01em]">
+                <span
+                  aria-hidden
+                  className="size-1.5 shrink-0 rounded-full bg-[rgb(var(--token-iris))]"
+                />
                 {item.title}
               </h3>
               <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>

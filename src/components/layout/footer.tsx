@@ -42,11 +42,15 @@ const socialLinks: SocialLink[] = [
  */
 export function Footer() {
   return (
-    <footer className="border-border bg-surface/30 relative mt-[var(--section-gap)] border-t">
-      {/* Gallery light behind the footer; noninteractive, decorative. */}
+    <footer className="border-border bg-surface/40 relative mt-[var(--section-gap)] border-t">
+      {/* Champagne top specular rule + gallery light behind the footer; noninteractive, decorative. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 -translate-y-1/2 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgb(255_255_255/0.06),transparent_70%)] opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[var(--token-champagne-rule)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 -translate-y-1/2 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgb(var(--token-iris)/0.07),transparent_70%)] opacity-80"
       />
 
       <Container className="relative">
@@ -65,14 +69,14 @@ export function Footer() {
             <p className="t-body-sm t-muted max-w-xs">
               Intelligent technology. Practical talent. Ventures built to last.
             </p>
-            <div className="mt-2 flex items-center gap-1">
+            <div className="mt-2 flex items-center gap-1.5">
               {socialLinks.map((social) => (
                 <Link
                   key={social.href}
                   href={social.href}
                   external
                   aria-label={`Shribhuti Group on ${social.label}`}
-                  className="text-foreground-muted hover:text-foreground hover:bg-surface-overlay inline-flex size-9 items-center justify-center rounded-md transition-colors"
+                  className="text-foreground-muted border-border hover:border-[var(--token-champagne-hairline)] hover:text-foreground hover:bg-surface-overlay inline-flex size-9 items-center justify-center rounded-lg border transition-colors"
                 >
                   <social.Icon aria-hidden />
                 </Link>

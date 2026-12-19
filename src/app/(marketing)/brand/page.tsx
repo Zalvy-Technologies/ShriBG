@@ -70,13 +70,13 @@ export default function BrandPage() {
         description="Use the horizontal lockup for navigation and documents, the stacked lockup for centered compositions, and the icon alone where space is constrained."
       >
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          <Reveal className="border-border bg-surface-raised/60 flex min-h-56 items-center justify-center rounded-2xl border p-8">
+          <Reveal className="atelier-panel flex min-h-56 items-center justify-center overflow-hidden rounded-2xl border p-8">
             <Logo width={48} />
           </Reveal>
-          <Reveal delay={70} className="border-border bg-surface-raised/60 flex min-h-56 items-center justify-center rounded-2xl border p-8">
+          <Reveal delay={70} className="atelier-panel flex min-h-56 items-center justify-center overflow-hidden rounded-2xl border p-8">
             <Logo width={64} className="flex-col" />
           </Reveal>
-          <Reveal delay={140} className="border-border bg-surface-raised/60 flex min-h-56 items-center justify-center rounded-2xl border p-8">
+          <Reveal delay={140} className="atelier-panel flex min-h-56 items-center justify-center overflow-hidden rounded-2xl border p-8">
             <Logo markOnly width={72} />
           </Reveal>
         </div>
@@ -97,11 +97,11 @@ export default function BrandPage() {
       <Section id="colours" eyebrow="Colour" title="Ink, ivory, and one restrained accent.">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {COLOURS.map((colour) => (
-            <div key={colour.hex} className="border-border overflow-hidden rounded-2xl border">
-              <div className="h-32" style={{ backgroundColor: colour.hex }} aria-hidden />
-              <div className="bg-surface flex flex-col gap-2 p-5">
+            <div key={colour.hex} className="atelier-panel overflow-hidden rounded-2xl border">
+              <div className="h-32 border-b border-[var(--token-hairline)]" style={{ backgroundColor: colour.hex }} aria-hidden />
+              <div className="flex flex-col gap-2 p-5">
                 <span className="text-foreground font-medium">{colour.name}</span>
-                <code className="t-caption text-foreground-muted">{colour.hex}</code>
+                <code className="t-caption text-foreground-muted w-fit">{colour.hex}</code>
                 <span className="t-body-sm t-muted">{colour.usage}</span>
               </div>
             </div>

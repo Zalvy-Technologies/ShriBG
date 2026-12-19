@@ -184,14 +184,10 @@ export default function VenturesPage() {
       {/* ─── Horizon ─── */}
       <Section id="horizon" rhythm="default" surface="veil">
         <Reveal animation="rise">
-          <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-8 md:p-14">
+          <div className="atelier-panel relative overflow-hidden rounded-3xl border p-8 md:p-14">
             <span
               aria-hidden
-              className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-            />
-            <span
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_15%_100%,rgb(var(--token-iris)/0.06),transparent_65%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_15%_100%,rgb(var(--token-iris)/0.08),transparent_65%)]"
             />
             <div className="relative mx-auto max-w-[46rem] text-center">
               <p className="t-overline text-foreground-muted">Built to expand.</p>

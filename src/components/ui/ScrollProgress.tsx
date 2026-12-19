@@ -49,7 +49,7 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       aria-hidden
-      className="fixed top-0 right-0 left-0 z-[var(--z-header)] h-px origin-left bg-gradient-to-r from-[rgb(var(--token-accent))] via-[rgb(var(--token-iris))] to-[rgb(var(--token-accent))] opacity-80"
+      className="fixed top-0 right-0 left-0 z-[var(--z-header)] h-[2px] origin-left bg-gradient-to-r from-[rgb(var(--token-iris))] via-[rgb(var(--token-accent))] to-[rgb(var(--token-iris))] opacity-85"
     />
   );
 }

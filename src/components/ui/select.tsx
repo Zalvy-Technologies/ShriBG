@@ -33,9 +33,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           `${error ? errorId : ""} ${helperText ? helperId : ""}`.trim() || undefined
         }
         className={cn(
-          "border-border bg-surface/50 text-body-sm text-foreground placeholder:text-foreground-subtle w-full rounded-xl border px-3.5 py-2.5",
+          "border-border bg-surface/75 text-body-sm text-foreground placeholder:text-foreground-subtle w-full rounded-xl border px-3.5 py-2.5 shadow-[inset_0_1px_0_0_var(--token-hairline)]",
           "duration-quick transition-all",
-          "focus:ring-accent/40 focus:border-accent focus:ring-2 focus:outline-none",
+          "focus:ring-[rgb(var(--token-iris)/0.25)] focus:border-[rgb(var(--token-iris))] focus:ring-2 focus:outline-none",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "hover:border-border-strong",
           error && "border-danger focus:ring-danger/40 focus:border-danger",

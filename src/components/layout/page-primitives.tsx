@@ -56,15 +56,15 @@ export function PageHero({
       )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="a-aurora absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.16),transparent_70%)] opacity-40 motion-reduce:animate-none" />
-        <div className="a-aurora absolute top-[-10%] right-[-15%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_72%)] opacity-30 motion-reduce:animate-none" />
+        <div className="a-aurora absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.12),transparent_70%)] opacity-45 motion-reduce:animate-none" />
+        <div className="a-aurora absolute top-[-10%] right-[-15%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.14),transparent_72%)] opacity-45 motion-reduce:animate-none" />
         <div
           aria-hidden
-          className="absolute inset-0 h-full opacity-[0.035]"
+          className="absolute inset-0 h-full opacity-[0.03]"
           style={{
             backgroundImage:
               "linear-gradient(rgb(var(--token-foreground)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--token-foreground)) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
+            backgroundSize: "72px 72px",
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%)",
             WebkitMaskImage:
               "radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%)",
@@ -214,12 +214,17 @@ export function FeatureGrid({ items, columns = 3 }: FeatureGridProps) {
     >
       {items.map((item, i) => (
         <Reveal as="li" key={item.title} delay={i * 60} animation="blur-in" className="rounded-2xl">
-          <div className="group bg-surface-raised border-border hover:border-border-strong hover:bg-surface-overlay relative flex h-full flex-col gap-3 rounded-2xl border p-6 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:shadow-lg motion-reduce:transition-none md:p-7">
-            <span className="bg-accent-subtle ring-accent/15 text-accent inline-flex size-10 items-center justify-center rounded-xl ring-1 ring-inset">
-              <Icon icon={item.icon} aria-hidden />
-            </span>
-            <h3 className="t-h4 text-foreground is-balanced">{item.title}</h3>
-            <p className="t-body-sm t-muted leading-snug">{item.description}</p>
+          <div className="atelier-panel group hover:border-[var(--token-champagne-hairline)] relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl border p-6 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-7">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[rgb(var(--token-iris)/0.10)] text-[rgb(var(--token-iris))] ring-1 ring-inset ring-[rgb(var(--token-iris)/0.22)]">
+                <Icon icon={item.icon} aria-hidden />
+              </span>
+              <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
+                0{i + 1}
+              </span>
+            </div>
+            <h3 className="t-h4 text-foreground is-balanced pt-1">{item.title}</h3>
+            <p className="t-body-sm t-muted leading-relaxed">{item.description}</p>
             {item.action ? (
               <Link
                 href={item.action.href}
@@ -292,9 +297,9 @@ export function CtaCard({ title, description, primary, secondary }: CtaCardProps
   return (
     <section className="py-20 md:py-28">
       <Container>
-        <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-8 md:p-14">
+        <div className="atelier-panel relative overflow-hidden rounded-3xl border p-8 md:p-14">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="a-aurora absolute top-0 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.2),transparent_70%)] opacity-30 motion-reduce:animate-none" />
+            <div className="a-aurora absolute top-0 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_70%)] opacity-40 motion-reduce:animate-none" />
           </div>
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
             <h2 className="t-h2 text-foreground is-balanced">{title}</h2>

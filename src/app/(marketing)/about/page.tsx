@@ -84,11 +84,7 @@ export default function AboutPage() {
       <Section id="mission" eyebrow="Mission & Vision" rhythm="default">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Reveal animation="rise">
-            <div className="border-border bg-surface-raised/60 relative flex h-full flex-col gap-5 rounded-2xl border p-7 md:p-9">
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-              />
+            <div className="atelier-panel relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl border p-7 md:p-9">
               <p className="t-overline text-foreground-muted">Mission</p>
               <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
                 Apply intelligence without losing precision.
@@ -102,11 +98,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={90} animation="rise">
-            <div className="border-border bg-surface-raised/60 relative flex h-full flex-col gap-5 rounded-2xl border p-7 md:p-9">
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-              />
+            <div className="atelier-panel relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl border p-7 md:p-9">
               <p className="t-overline text-foreground-muted">Vision</p>
               <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
                 Intelligence without limits.
@@ -169,11 +161,7 @@ export default function AboutPage() {
 
           <div className="col-span-12 lg:col-span-5">
             <Reveal delay={140} animation="rise">
-              <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-2xl border p-7 md:p-8">
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-                />
+              <div className="atelier-panel relative overflow-hidden rounded-2xl border p-7 md:p-8">
                 <p className="text-foreground font-serif text-xl leading-[1.5] italic md:text-[1.375rem]">
                   Technology for business. Experience for students. New ventures on the same
                   standard.

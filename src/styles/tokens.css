@@ -141,6 +141,8 @@
    * Both tokens are already complete `rgb(...)` values (theme-aware). */
   --color-hairline: var(--token-hairline);
   --color-inset-hi: var(--token-inset-hi);
+  --color-champagne-hairline: var(--token-champagne-hairline);
+  --color-champagne-glow: var(--token-champagne-glow);
 
   /* ─────────────────────── ELEVATION / SHADOWS ─────────────────────── */
   --shadow-xs: 0 1px 2px 0 rgb(var(--token-shadow-rgb) / 0.04);
@@ -166,6 +168,11 @@
   --shadow-premium-card:
     0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 8px 32px -12px rgb(0 0 0 / 0.45),
     0 2px 8px -2px rgb(0 0 0 / 0.3);
+  --shadow-atelier-card:
+    0 1px 0 0 var(--token-inset-hi) inset,
+    0 0 0 1px rgb(var(--token-iris) / 0.08),
+    0 24px 56px -18px rgb(var(--token-shadow-rgb) / 0.55),
+    0 6px 18px -6px rgb(var(--token-shadow-rgb) / 0.35);
 
   /* ─────────────────────── FOCUS RING ─────────────────────── */
   --focus-ring: 0 0 0 2px var(--color-canvas), 0 0 0 4px rgb(var(--token-accent) / 0.7);
@@ -229,11 +236,19 @@
   /* Inset top highlight on raised panels — the "luxury tell". Theme-aware so
    * the highlight survives light mode (a hardcoded white line does not). */
   --token-inset-hi: rgb(255 255 255 / 0.14);
+  --token-champagne-hairline: rgb(201 169 110 / 0.24);
+  --token-champagne-glow: rgb(201 169 110 / 0.11);
+  --token-champagne-rule: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(201 169 110 / 0.5) 50%,
+    transparent 100%
+  );
 
-  /* Gallery light: a soft bloom from above, one cool edge at the horizon. */
+  /* Gallery light: a soft bloom from above, one warm champagne edge at the horizon. */
   --token-gradient-canvas:
     radial-gradient(ellipse 120% 90% at 50% -25%, rgb(255 255 255 / 0.055) 0%, transparent 58%),
-    radial-gradient(ellipse 55% 40% at 100% 0%, rgb(var(--token-iris) / 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, rgb(var(--token-iris) / 0.065) 0%, transparent 55%),
     linear-gradient(to bottom, transparent 0%, rgb(var(--token-canvas)) 96%);
 }
 
@@ -275,6 +290,14 @@
   --token-grain-opacity: 0.015;
   --token-hairline: rgb(15 23 42 / 0.08);
   --token-inset-hi: rgb(15 23 42 / 0.08);
+  --token-champagne-hairline: rgb(110 81 32 / 0.22);
+  --token-champagne-glow: rgb(110 81 32 / 0.08);
+  --token-champagne-rule: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(110 81 32 / 0.4) 50%,
+    transparent 100%
+  );
 
   --token-gradient-canvas:
     radial-gradient(ellipse 120% 85% at 50% -15%, rgb(17 18 22 / 0.045) 0%, transparent 60%),
@@ -317,6 +340,14 @@
   --token-grain-opacity: 0;
   --token-hairline: rgb(255 255 255 / 0.5);
   --token-inset-hi: rgb(255 255 255 / 0.6);
+  --token-champagne-hairline: rgb(147 197 253 / 0.65);
+  --token-champagne-glow: rgb(147 197 253 / 0.18);
+  --token-champagne-rule: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(147 197 253 / 0.8) 50%,
+    transparent 100%
+  );
 
   --token-gradient-canvas: none;
 }
