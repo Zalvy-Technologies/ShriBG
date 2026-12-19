@@ -5,6 +5,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { megaNav, navCtasFor, navRoutes } from "@/config/navigation";
+import { NavRouteLinks } from "@/components/layout/HeaderLinks";
 import { stageForPath, withIntent } from "@/config/funnel";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
@@ -337,25 +338,7 @@ export function Header() {
                 );
               })}
 
-              {navRoutes.map((route) => {
-                const isCurrent = isCurrentPath(pathname, route.href);
-                return (
-                  <Link
-                    key={route.href}
-                    href={route.href}
-                    aria-current={isCurrent ? "page" : undefined}
-                    className={cn(
-                      "inline-flex h-9 items-center rounded-md px-3 py-2 text-sm font-medium",
-                      "text-foreground-muted hover:text-foreground hover:bg-surface-overlay",
-                      "duration-quick transition-colors",
-                      isCurrent && cn("text-foreground", activeRule),
-                    )}
-                    external={route.external}
-                  >
-                    {route.label}
-                  </Link>
-                );
-              })}
+              <NavRouteLinks pathname={pathname} activeRule={activeRule} />
             </nav>
           </div>
 
