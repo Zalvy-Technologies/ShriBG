@@ -107,6 +107,7 @@ export default function InternshipsPage() {
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
+            { label: "Education", href: "/education" },
             { label: "Internships", href: "/internships", current: true },
           ]}
         />

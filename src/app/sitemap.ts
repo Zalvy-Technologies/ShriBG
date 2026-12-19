@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/about", priority: 0.9, changeFrequency: "monthly" },
     { path: "/companies", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/education", priority: 0.8, changeFrequency: "monthly" },
     ...DIVISIONS.map((division) => ({
       path: division.href,
       priority: 0.8,

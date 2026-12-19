@@ -60,6 +60,7 @@ export const megaNav: NavMega[] = [
 /** Top-level paths that appear as simple inline links. */
 export const navRoutes: NavItem[] = [
   { label: "Technology", href: "/technology" },
+  { label: "Education", href: "/education" },
   { label: "Internships", href: "/internships" },
   { label: "Labs", href: "/labs" },
   { label: "Ventures", href: "/ventures" },
@@ -94,6 +95,7 @@ export const footerNav: NavGroup[] = [
     items: [
       { label: "Who We Are", href: "/about" },
       { label: "Our Companies", href: "/companies" },
+      { label: "Education", href: "/education" },
       { label: "Capabilities", href: "/technology" },
       { label: "Insights", href: "/insights" },
       { label: "Brand", href: "/brand" },
@@ -111,7 +113,7 @@ export const footerNav: NavGroup[] = [
       { label: "Start a project", href: "/contact" },
       { label: "Apply for an internship", href: "/internships" },
       { label: "Credential Verification", href: "/verify" },
-      { label: "Ventures & Investment", href: "/ventures" },
+      { label: "Ventures", href: "/ventures" },
     ],
   },
   {

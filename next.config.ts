@@ -168,8 +168,6 @@ const nextConfig: NextConfig = {
 
       { source: "/careers", destination: "/internships", permanent: true },
       { source: "/careers/:path*", destination: "/internships", permanent: true },
-      { source: "/education", destination: "/internships", permanent: true },
-      { source: "/education/:path*", destination: "/internships", permanent: true },
 
       { source: "/search", destination: "/", permanent: true },
       { source: "/search/:path*", destination: "/", permanent: true },
