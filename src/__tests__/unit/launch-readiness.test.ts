@@ -52,11 +52,12 @@ const OPERATIONAL_FILES = [
 /** Variables the platform sets for us — never part of the operator's contract. */
 const PLATFORM_PROVIDED = new Set(["NODE_ENV", "VERCEL"]);
 
-/** The 13 current-canon documents (the V10 phase records are derived below). */
+/** The 14 current-canon documents (the V10 phase records are derived below). */
 const CURRENT_CANON = [
   "INDEX.md",
   "LAUNCH_CHECKLIST.md",
   "LEGACY_DOCUMENTATION.md",
+  "OFFERING_MODEL_OWNER_CONFIRMATION.md",
   "PROOF_COLLECTION_SYSTEM.md",
   "PROOF_GAP.md",
   "SEO_BASELINE.md",
