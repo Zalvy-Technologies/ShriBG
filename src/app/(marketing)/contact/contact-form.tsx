@@ -173,7 +173,7 @@ export function ContactForm() {
             className="t-body-lg t-muted mt-6 max-w-[36rem] leading-[1.65]"
           >
             Enterprise partnerships, investment, education, or ventures — one form, routed to the
-            right desk. A member of the group responds within one business day.
+            right desk. A member of the group responds to every inquiry.
           </Reveal>
         </div>
       </Container>
@@ -217,7 +217,7 @@ export function ContactForm() {
                 <ol className="flex list-none flex-col gap-3 p-0">
                   {[
                     "Your note is routed to the division that owns it.",
-                    "A person — not a bot — replies within one business day.",
+                    "A person — not a bot — replies to every inquiry.",
                   ].map((step, i) => (
                     <li
                       key={step}
@@ -265,7 +265,7 @@ export function ContactForm() {
                     </span>
                     <h2 className="t-h3 text-foreground">We received your note.</h2>
                     <p className="t-body t-muted max-w-sm">
-                      A member of the group will respond within one business day — from the desk
+                      A member of the group will respond — from the desk
                       that owns your inquiry.
                     </p>
                     <Button

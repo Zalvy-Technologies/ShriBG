@@ -28,7 +28,7 @@ export const TRUST_STATS: TrustStat[] = [
 
 /** Response promise — surfaced in the contact metadata and the contact page. */
 export const SLA_LINE =
-  "Every inquiry receives a response within one business day — from a person who can act on it.";
+  "Every inquiry receives a response from a person who can act on it.";
 
 export interface StandardPhase {
   index: string;

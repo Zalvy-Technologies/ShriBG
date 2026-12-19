@@ -21,7 +21,7 @@ export const CONTACT_FAQ: FaqItem[] = [
   {
     question: "How quickly will I hear back?",
     answer:
-      "Every inquiry receives a response within one business day — from a person who can act on it, not an autoresponder.",
+      "Every inquiry receives a response from a person who can act on it, not an autoresponder.",
   },
   {
     question: "Who reads my message?",
@@ -36,7 +36,7 @@ export const CONTACT_FAQ: FaqItem[] = [
   {
     question: "Do you work with institutions as well as enterprises?",
     answer:
-      "Yes. Colleges and training institutions engage the education division for program partnerships — through the same form, with the same one-business-day response.",
+      "Yes. Colleges and training institutions engage the education division for program partnerships — through the same form.",
   },
   {
     question: "Can I verify a credential the group has issued?",
@@ -164,7 +164,7 @@ export const COMPANIES_FAQ: FaqItem[] = [
   {
     question: "Where does a conversation start?",
     answer:
-      "One place for every engagement type — enterprise partnership, investment, education, or venture collaboration — through the same contact form, with a response within one business day.",
+      "One place for every engagement type — enterprise partnership, investment, education, or venture collaboration — through the same contact form.",
   },
 ];
 

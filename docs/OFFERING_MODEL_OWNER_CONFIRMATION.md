@@ -17,6 +17,10 @@ confirmation before they are stated as fact in public copy:
    managed delivery (audit trails, cost lines, human oversight) and makes no
    claim about SLAs, uptime, response times, or ongoing support.
 
+4. **Response time commitments — NEEDS OWNER CONFIRMATION.**
+   No "within one business day" or other response-time claims appear in public
+   copy until the owner confirms them.
+
 Until the owner confirms these items, public copy describes each delivery
 model and makes no claims about live products, customers, uptime, SLAs,
 pricing, or turnaround times. Proof stays data-gated and empty until the
