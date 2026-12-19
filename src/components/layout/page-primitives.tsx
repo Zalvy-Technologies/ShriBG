@@ -1,10 +1,11 @@
 import { type ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Link } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
 import { breadcrumbSchema } from "@/lib/json-ld";
 import { cn } from "@/lib/cn";
@@ -20,6 +21,8 @@ interface PageHeroProps {
   actions?: ReactNode;
   /** Optional stat row — a quiet engineering colophon under the hero. */
   metrics?: { label: string; value: string }[];
+  /** Per-route spacing adjustment without changing the shared hero composition. */
+  className?: string;
 }
 
 /**
@@ -35,22 +38,33 @@ interface PageHeroProps {
  * The component is server-safe (no client behavior). Animations are gated by
  * `prefers-reduced-motion` in motion.css. JS reveal is opt-in via <Reveal>.
  */
-export function PageHero({ eyebrow, badge, title, description, actions, metrics }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  badge,
+  title,
+  description,
+  actions,
+  metrics,
+  className,
+}: PageHeroProps) {
   return (
     <section
       aria-labelledby="page-hero-title"
-      className="relative overflow-hidden pt-[calc(var(--section-gap)*0.6)] pb-[calc(var(--section-gap)*0.7)] md:pt-[calc(var(--section-gap)*0.8)] md:pb-[calc(var(--section-gap)*0.9)]"
+      className={cn(
+        "relative overflow-hidden pt-[calc(var(--section-gap)*0.6)] pb-[calc(var(--section-gap)*0.7)] md:pt-[calc(var(--section-gap)*0.8)] md:pb-[calc(var(--section-gap)*0.9)]",
+        className,
+      )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="a-aurora absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.16),transparent_70%)] opacity-40 motion-reduce:animate-none" />
-        <div className="a-aurora absolute top-[-10%] right-[-15%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_72%)] opacity-30 motion-reduce:animate-none" />
+        <div className="a-aurora absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.12),transparent_70%)] opacity-45 motion-reduce:animate-none" />
+        <div className="a-aurora absolute top-[-10%] right-[-15%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.14),transparent_72%)] opacity-45 motion-reduce:animate-none" />
         <div
           aria-hidden
-          className="absolute inset-0 h-full opacity-[0.035]"
+          className="absolute inset-0 h-full opacity-[0.03]"
           style={{
             backgroundImage:
               "linear-gradient(rgb(var(--token-foreground)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--token-foreground)) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
+            backgroundSize: "72px 72px",
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%)",
             WebkitMaskImage:
               "radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%)",
@@ -144,7 +158,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <JsonLd id={`jsonld-breadcrumb-${items[items.length - 1]?.href ?? "root"}`} data={jsonLd} />
-      <ol className="t-subtle flex flex-wrap items-center gap-2 text-[0.8125rem]">
+      <ol className="t-subtle flex flex-wrap items-center gap-2 text-sm">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
@@ -156,13 +170,15 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
               ) : (
                 <a
                   href={item.href}
-                  className="hover:text-foreground duration-quick transition-colors"
+                  /* G7.2: crumbs read at ~20px tall; the ::after stretches the
+                   * hit area to 44px without moving a pixel of the layout. */
+                  className="hover:text-foreground relative duration-quick transition-colors after:absolute after:-inset-3 after:content-['']"
                 >
                   {item.label}
                 </a>
               )}
               {!last ? (
-                <span aria-hidden className="text-foreground-subtle/50">
+                <span aria-hidden className="text-foreground-decorative/50">
                   /
                 </span>
               ) : null}
@@ -175,7 +191,12 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 }
 
 interface FeatureGridProps {
-  items: { title: string; description: string; icon: LucideIcon }[];
+  items: {
+    title: string;
+    description: string;
+    icon: LucideIcon;
+    action?: { label: string; href: string };
+  }[];
   columns?: 2 | 3;
 }
 
@@ -193,12 +214,31 @@ export function FeatureGrid({ items, columns = 3 }: FeatureGridProps) {
     >
       {items.map((item, i) => (
         <Reveal as="li" key={item.title} delay={i * 60} animation="blur-in" className="rounded-2xl">
-          <div className="group bg-surface-raised border-border hover:border-border-strong hover:bg-surface-overlay relative flex h-full flex-col gap-3 rounded-2xl border p-6 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:shadow-lg motion-reduce:transition-none md:p-7">
-            <span className="bg-accent-subtle ring-accent/15 text-accent inline-flex size-10 items-center justify-center rounded-xl ring-1 ring-inset">
-              <Icon icon={item.icon} aria-hidden />
-            </span>
-            <h3 className="t-h4 text-foreground is-balanced">{item.title}</h3>
-            <p className="t-body-sm t-muted leading-snug">{item.description}</p>
+          <div className="atelier-panel group hover:border-[var(--token-champagne-hairline)] relative flex h-full flex-col gap-3.5 overflow-hidden rounded-2xl border p-6 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-7">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[rgb(var(--token-iris)/0.10)] text-[rgb(var(--token-iris))] ring-1 ring-inset ring-[rgb(var(--token-iris)/0.22)]">
+                <Icon icon={item.icon} aria-hidden />
+              </span>
+              <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
+                0{i + 1}
+              </span>
+            </div>
+            <h3 className="t-h4 text-foreground is-balanced pt-1">{item.title}</h3>
+            <p className="t-body-sm t-muted leading-relaxed">{item.description}</p>
+            {item.action ? (
+              <Link
+                href={item.action.href}
+                className="group/link text-foreground mt-auto inline-flex items-center gap-2 pt-3 text-sm font-medium"
+              >
+                {item.action.label}
+                <Icon
+                  icon={ArrowRight}
+                  size="xs"
+                  aria-hidden
+                  className="transition-transform duration-200 group-hover/link:translate-x-0.5 motion-reduce:group-hover/link:translate-x-0"
+                />
+              </Link>
+            ) : null}
           </div>
         </Reveal>
       ))}
@@ -257,9 +297,9 @@ export function CtaCard({ title, description, primary, secondary }: CtaCardProps
   return (
     <section className="py-20 md:py-28">
       <Container>
-        <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-8 md:p-14">
+        <div className="atelier-panel relative overflow-hidden rounded-3xl border p-8 md:p-14">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="a-aurora absolute top-0 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.2),transparent_70%)] opacity-30 motion-reduce:animate-none" />
+            <div className="a-aurora absolute top-0 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_70%)] opacity-40 motion-reduce:animate-none" />
           </div>
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
             <h2 className="t-h2 text-foreground is-balanced">{title}</h2>

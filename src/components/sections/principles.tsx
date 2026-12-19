@@ -36,7 +36,7 @@ export function Principles() {
           <Reveal animation="fade">
             <span className="t-eyebrow">How We Operate</span>
           </Reveal>
-          <Reveal as="h2" delay={60} className="t-h2 text-foreground is-balanced">
+          <Reveal as="h2" id="principles-title" delay={60} className="t-h2 text-foreground is-balanced">
             Standards before scale.
           </Reveal>
           <Reveal delay={120} animation="rise">
@@ -46,14 +46,14 @@ export function Principles() {
           </Reveal>
         </header>
 
-        <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {PRINCIPLES.map((principle, i) => (
             <Reveal key={principle.index} delay={i * 90} animation="rise">
-              <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+              <div className="atelier-panel flex h-full flex-col gap-4 overflow-hidden rounded-2xl border p-7 md:p-8">
+                <span className="t-num-tabular font-mono text-xs tracking-[0.2em] text-[rgb(var(--token-iris))]">
                   {principle.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {principle.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{principle.body}</p>

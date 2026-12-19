@@ -34,16 +34,23 @@ const socialLinks: SocialLink[] = [
  * SHRIBHUTI GROUP `Footer` — the group's colophon.
  *
  * Four quiet columns (Group · Divisions · Engage · Legal) over a single
- * structural line of legal + provenance. No newsletter grab, no chat bubble,
- * no urgency — institutions end pages the way annual reports end chapters.
+ * structural line of provenance. Every policy destination appears exactly
+ * once — the Legal column owns Privacy, Terms, DPA, plus the canonical
+ * Verify link; the colophon carries no link row at all. No newsletter grab,
+ * no chat bubble, no urgency — institutions end pages the way annual
+ * reports end chapters.
  */
 export function Footer() {
   return (
-    <footer className="border-border bg-surface/30 relative mt-[var(--section-gap)] border-t">
-      {/* Gallery light behind the footer; noninteractive, decorative. */}
+    <footer className="border-border bg-surface/40 relative mt-[var(--section-gap)] border-t">
+      {/* Champagne top specular rule + gallery light behind the footer; noninteractive, decorative. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 -translate-y-1/2 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgb(255_255_255/0.06),transparent_70%)] opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[var(--token-champagne-rule)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 -translate-y-1/2 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,rgb(var(--token-iris)/0.07),transparent_70%)] opacity-80"
       />
 
       <Container className="relative">
@@ -62,14 +69,14 @@ export function Footer() {
             <p className="t-body-sm t-muted max-w-xs">
               Intelligent technology. Practical talent. Ventures built to last.
             </p>
-            <div className="mt-2 flex items-center gap-1">
+            <div className="mt-2 flex items-center gap-1.5">
               {socialLinks.map((social) => (
                 <Link
                   key={social.href}
                   href={social.href}
                   external
                   aria-label={`Shribhuti Group on ${social.label}`}
-                  className="text-foreground-muted hover:text-foreground hover:bg-surface-overlay inline-flex size-9 items-center justify-center rounded-md transition-colors"
+                  className="text-foreground-muted border-border hover:border-[var(--token-champagne-hairline)] hover:text-foreground hover:bg-surface-overlay inline-flex size-9 items-center justify-center rounded-lg border transition-colors"
                 >
                   <social.Icon aria-hidden />
                 </Link>
@@ -129,7 +136,7 @@ function FooterColophon(): ReactNode {
               aria-hidden
               className="bg-accent inline-flex size-1.5 rounded-full shadow-[0_0_8px_0_rgb(var(--token-accent))]"
             />
-            Founded {site.founded} · Built in India
+            AI software · Automation · Virtual internships
           </dd>
           <dd className="inline-flex items-center gap-1.5">
             <span
@@ -139,21 +146,6 @@ function FooterColophon(): ReactNode {
             Technology · Talent · Transformation
           </dd>
         </dl>
-      </div>
-
-      <div className="t-caption t-subtle flex flex-wrap gap-x-5 gap-y-1">
-        <Link href="/legal/privacy" className="hover:text-foreground transition-colors">
-          Privacy
-        </Link>
-        <Link href="/legal/terms" className="hover:text-foreground transition-colors">
-          Terms
-        </Link>
-        <Link href="/legal/dpa" className="hover:text-foreground transition-colors">
-          DPA
-        </Link>
-        <Link href="/verify" className="hover:text-foreground transition-colors">
-          Verification
-        </Link>
       </div>
     </div>
   );

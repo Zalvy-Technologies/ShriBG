@@ -7,7 +7,7 @@
  *    `/technology` engagement + posture blocks, and the contact SLA all state
  *    the same facts. Duplicated arrays drift; a buyer who reads two versions
  *    of "one engineering standard" stops believing either.
- *  - Every value here is structural or checkable — founded date, division
+ *  - Every value here is structural or checkable — division count, audience
  *    count, verifiable credentials, named operating controls. Claims of scale
  *    that cannot be verified on this domain do not belong in this file.
  */
@@ -21,15 +21,14 @@ export interface TrustStat {
 
 /** Proof band under the homepage hero. */
 export const TRUST_STATS: TrustStat[] = [
-  { value: "2024", label: "Founded" },
+  { value: "02", label: "Primary audiences" },
   { value: "04", label: "Divisions" },
   { value: "01", label: "Engineering standard" },
-  { value: "100%", label: "Credentials verifiable" },
 ];
 
 /** Response promise — surfaced in the contact metadata and the contact page. */
 export const SLA_LINE =
-  "Every inquiry receives a response within one business day — from a person who can act on it.";
+  "Every inquiry receives a response from a person who can act on it.";
 
 export interface StandardPhase {
   index: string;

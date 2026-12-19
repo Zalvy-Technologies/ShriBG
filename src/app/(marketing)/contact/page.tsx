@@ -12,7 +12,7 @@ import { ContactForm } from "./contact-form";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
-    "Talk to Shribhuti Group about enterprise deployments, partnerships, talent programs, or ventures — every inquiry receives a response within one business day.",
+    "Talk to Shribhuti Group about enterprise deployments, partnerships, talent programs, or ventures — every inquiry receives a response from a person who can act on it.",
   path: "/contact",
 });
 

@@ -77,9 +77,10 @@ describe("FAQ voice compliance", () => {
     }
   });
 
-  it("keeps every contact answer committed to the one-business-day promise", () => {
+  it("contains no one-business-day response-time promise (owner confirmation pending)", () => {
     const sla = CONTACT_FAQ.find((item) => item.question.includes("quickly"));
-    expect(sla?.answer).toContain("one business day");
+    expect(sla?.answer).not.toContain("one business day");
+    expect(sla?.answer).not.toContain("one-business-day");
   });
 
   it("answers a non-empty, distinct set on each page", () => {

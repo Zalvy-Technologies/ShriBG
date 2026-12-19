@@ -41,9 +41,9 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
 
   const variantMap = {
     default: "",
-    raised: "shadow-[var(--shadow-premium-card)]",
+    raised: "shadow-[var(--shadow-atelier-card)]",
     overlay: "",
-    premium: "shadow-[var(--shadow-premium-card)] relative overflow-hidden",
+    premium: "atelier-panel shadow-[var(--shadow-atelier-card)] relative overflow-hidden",
   };
 
   return (
@@ -55,9 +55,9 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
         variantMap[variant],
         border && "border-hairline border",
         glow &&
-          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgb(var(--token-accent)/0.055),transparent_62%)] before:opacity-60",
+          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgb(var(--token-iris)/0.09),transparent_62%)] before:opacity-75",
         animated &&
-          "hover:-translate-y-[1px] hover:border-inset-hi hover:shadow-[var(--shadow-premium-card)] motion-reduce:hover:translate-y-0",
+          "hover:-translate-y-[1px] hover:border-[var(--token-champagne-hairline)] hover:shadow-[var(--shadow-atelier-card)] motion-reduce:hover:translate-y-0",
         className,
       )}
       {...rest}

@@ -25,7 +25,7 @@ or history?*
 
 ---
 
-## 2. Current canon — 13 documents
+## 2. Current canon — 14 documents
 
 These are authoritative. If one of them and the code disagree, the code is the
 truth and the document is a bug.
@@ -45,6 +45,7 @@ truth and the document is a bug.
 |---|---|
 | [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md) | Everything between "green in CI" and "announced" — DNS, secrets, database, smoke test, rollback |
 | [`V10_ROADMAP.md`](V10_ROADMAP.md) | The closing report of the V10 programme: what shipped, what was deliberately not built, what comes next and on what trigger |
+| [`OFFERING_MODEL_OWNER_CONFIRMATION.md`](OFFERING_MODEL_OWNER_CONFIRMATION.md) | Outstanding owner confirmations for the four delivery models — which SaaS products exist today, pricing tiers, and managed-service support commitments |
 | [`PROOF_COLLECTION_SYSTEM.md`](PROOF_COLLECTION_SYSTEM.md) | How real case studies, testimonials, and logos enter the site — and why the arrays ship empty |
 | [`PROOF_GAP.md`](PROOF_GAP.md) | *(Superseded pointer)* the historical gap list; points to the system above |
 

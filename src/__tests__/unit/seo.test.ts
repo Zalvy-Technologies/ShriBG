@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 
 /**
  * G10 (Phase 11) — canonical and per-route metadata regression net.
@@ -106,7 +107,7 @@ describe("buildPageMetadata", () => {
 
   it("emits an absolute OpenGraph URL", () => {
     const meta = buildPageMetadata({ title: "T", description: "D", path: "/about" });
-    expect(meta.openGraph?.url).toBe(new URL("/about", site.url).toString());
+    expect(meta.openGraph?.url).toBe(absoluteUrl("/about"));
   });
 
   it("indexes by default and honours indexable: false", () => {
@@ -158,5 +159,43 @@ describe("English-first acceptance (G14, Phase 12)", () => {
     const i18nLibs = ["next-intl", "react-intl", "@lingui/react", "i18next", "react-i18next"];
     const found = i18nLibs.filter((lib) => lib in deps);
     expect(found).toEqual([]);
+  });
+});
+
+describe("No ambiguous 'AaaS' abbreviation — source", () => {
+  it("ships no occurrence of 'AaaS' anywhere in shipped source", () => {
+    const files = collectSourceFiles(path.join(repoRoot, "src")).filter(
+      (file) => !file.includes("__tests__"),
+    );
+    // This test names the forbidden token, so test files are excluded from the scan.
+    const offenders = files.filter((file) => readFileSync(file, "utf8").includes("AaaS"));
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("No fixed division counts — source", () => {
+  const FORBIDDEN_PHRASES = [
+    "four divisions",
+    "Four divisions",
+    "four disciplines",
+    "Four disciplines",
+    "How many divisions",
+  ];
+
+  it("ships no fixed division count phrases anywhere in shipped source", () => {
+    const files = collectSourceFiles(path.join(repoRoot, "src")).filter(
+      (file) => !file.includes("__tests__"),
+    );
+    // This test names the forbidden phrases, so test files are excluded from the scan.
+    const offenders: string[] = [];
+    for (const file of files) {
+      const content = readFileSync(file, "utf8");
+      for (const phrase of FORBIDDEN_PHRASES) {
+        if (content.includes(phrase)) {
+          offenders.push(`${file} → "${phrase}"`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
   });
 });

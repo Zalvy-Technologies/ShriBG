@@ -15,6 +15,8 @@ import {
 import { Container } from "@/components/ui/container";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/layout/logo";
 
 interface CertificateData {
   id: string;
@@ -79,19 +81,25 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
   return (
     <div className="space-y-16 py-16">
       <Container width="narrow">
-        <div className="space-y-4 text-center">
-          <div className="border-accent/20 bg-accent/10 text-accent inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-semibold">
+        <div className="space-y-5 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--token-champagne-hairline)] bg-[rgb(var(--token-iris)/0.08)] px-4 py-1.5 font-mono text-xs font-semibold tracking-[0.14em] text-[rgb(var(--token-iris))] uppercase">
             <ShieldCheck className="h-4 w-4" />
             <span>Credential Verification</span>
           </div>
-          <h1 className="t-h1 text-foreground">Certificate Verification Engine</h1>
+          <h1 className="t-h1 text-foreground is-balanced">
+            Certificate Verification{" "}
+            <em className="t-gradient-iris font-serif text-[1.06em] font-normal italic">Engine</em>
+          </h1>
           <p className="t-body-lg text-foreground-muted mx-auto max-w-xl">
             Look up Shribhuti AI Engineering diplomas, internship completions, and enterprise
             system credentials by certificate ID.
           </p>
 
           {/* Search Form */}
-          <form onSubmit={handleFormSubmit} className="mx-auto mt-8 flex max-w-lg gap-2">
+          <form
+            onSubmit={handleFormSubmit}
+            className="atelier-panel mx-auto mt-8 flex max-w-lg flex-col gap-2.5 rounded-2xl border p-2 sm:flex-row"
+          >
             <div className="relative flex-1">
               <Search className="text-foreground-subtle absolute top-3.5 left-4 h-4 w-4" />
               <input
@@ -103,15 +111,12 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                 aria-label="Certificate ID"
                 placeholder="Enter Certificate ID (e.g. SHR-2026-X892)"
                 required
-                className="text-foreground placeholder:text-foreground-subtle focus:border-accent focus:ring-accent w-full rounded-xl border border-hairline bg-[rgb(var(--token-canvas)/0.6)] py-3 pr-4 pl-11 font-mono text-xs focus:ring-1 focus:outline-none"
+                className="text-foreground placeholder:text-foreground-subtle focus:border-[rgb(var(--token-iris))] focus:ring-[rgb(var(--token-iris)/0.25)] w-full rounded-xl border border-transparent bg-[rgb(var(--token-canvas)/0.6)] py-3 pr-4 pl-11 font-mono text-xs focus:ring-2 focus:outline-none"
               />
             </div>
-            <button
-              type="submit"
-              className="bg-accent shadow-accent/20 text-accent-foreground shrink-0 rounded-xl px-6 py-3 text-xs font-semibold shadow-md transition-all hover:opacity-90"
-            >
+            <Button type="submit" variant="primary" size="lg" className="h-11 shrink-0 rounded-xl px-6">
               Verify Credential
-            </button>
+            </Button>
           </form>
           <p className="t-caption t-subtle mt-3">
             Demo registry — records shown are sample data. Lookup runs against this local sample
@@ -124,11 +129,18 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
           <div className="mt-12">
             {activeCert ? (
               <GlassCard
-                variant="raised"
+                variant="premium"
                 intensity="strong"
-                className="border-accent/40 relative space-y-6 overflow-hidden border p-8 shadow-2xl"
+                glow
+                className="relative space-y-6 overflow-hidden border-[var(--token-champagne-hairline)] p-8 shadow-2xl"
               >
-                <div className="border-hairline flex flex-wrap items-center justify-between gap-4 border-b pb-6">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute right-6 bottom-6 opacity-[0.045]"
+                >
+                  <Logo markOnly width={220} height={147} strokeWidth={1.25} className="text-[rgb(var(--token-iris))]" />
+                </span>
+                <div className="border-hairline relative flex flex-wrap items-center justify-between gap-4 border-b pb-6">
                   <div className="flex items-center gap-3">
                     <div className="bg-success/10 text-success border-success/20 flex h-12 w-12 items-center justify-center rounded-2xl border">
                       <CheckCircle2 className="h-6 w-6" />
@@ -140,7 +152,7 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                         </span>
                         <Badge
                           variant="outline"
-                          className="border-success/30 bg-success/10 text-success text-[10px]"
+                          className="border-success/30 bg-success/10 text-success text-xs"
                         >
                           {activeCert.status}
                         </Badge>
@@ -149,37 +161,37 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                     </div>
                   </div>
 
-                  <span className="text-foreground-subtle font-mono text-[10px] uppercase">
+                  <span className="text-foreground-subtle font-mono text-xs uppercase">
                     Sample record — not an issued credential
                   </span>
                 </div>
 
                 {/* Recipient Details */}
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="relative grid grid-cols-1 gap-6 md:grid-cols-2">
                   <div className="space-y-4">
                     <div>
-                      <span className="text-foreground-subtle mb-1 block font-mono text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block font-mono text-xs uppercase">
                         RECIPIENT NAME
                       </span>
                       <div className="t-h2 text-foreground flex items-center gap-2 font-semibold">
-                        <User className="text-accent h-5 w-5" />
+                        <User className="h-5 w-5 text-[rgb(var(--token-iris))]" />
                         <span>{activeCert.recipientName}</span>
                       </div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block font-mono text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block font-mono text-xs uppercase">
                         SPECIALIZATION TRACK
                       </span>
-                      <div className="t-body text-accent font-medium">{activeCert.track}</div>
+                      <div className="t-body font-medium text-[rgb(var(--token-iris))]">{activeCert.track}</div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block font-mono text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block font-mono text-xs uppercase">
                         ISSUED DATE & AUTHORITY
                       </span>
                       <div className="text-foreground-muted flex items-center gap-2 text-xs">
-                        <Calendar className="text-foreground-subtle h-4 w-4" />
+                        <Calendar className="text-foreground-decorative h-4 w-4" />
                         <span>
                           {activeCert.issueDate} — {activeCert.issuer}
                         </span>
@@ -187,32 +199,32 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                     </div>
                   </div>
 
-                  <div className="border-hairline space-y-4 rounded-xl border bg-[rgb(var(--token-canvas)/0.4)] p-5 font-mono text-xs">
+                  <div className="border-hairline space-y-4 rounded-xl border bg-[rgb(var(--token-canvas)/0.45)] p-5 font-mono text-xs">
                     <div>
-                      <span className="text-foreground-subtle mb-1 block flex items-center gap-1 text-[10px] uppercase">
-                        <Lock className="text-accent h-3 w-3" /> Verification Hash
+                      <span className="text-foreground-subtle mb-1 block flex items-center gap-1 text-xs uppercase">
+                        <Lock className="h-3 w-3 text-[rgb(var(--token-iris))]" /> Verification Hash
                       </span>
-                      <div className="text-accent border-hairline rounded border bg-[rgb(var(--token-canvas)/0.6)] p-2 text-[11px] break-all">
+                      <div className="text-foreground border-hairline rounded border bg-[rgb(var(--token-canvas)/0.65)] p-2 text-xs break-all">
                         {activeCert.hash}
                       </div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block text-[10px] uppercase">
-                        <FileCode2 className="text-accent mr-1 inline h-3 w-3" /> Sample Project
+                      <span className="text-foreground-subtle mb-1 block text-xs uppercase">
+                        <FileCode2 className="mr-1 inline h-3 w-3 text-[rgb(var(--token-iris))]" /> Sample Project
                       </span>
                       <div className="text-foreground font-medium">{activeCert.projectTitle}</div>
                     </div>
 
                     <div>
-                      <span className="text-foreground-subtle mb-1 block text-[10px] uppercase">
+                      <span className="text-foreground-subtle mb-1 block text-xs uppercase">
                         VERIFIED SKILLS MATRIX
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {activeCert.skills.map((skill, idx) => (
                           <span
                             key={idx}
-                            className="bg-accent/10 border-accent/20 text-accent rounded border px-2 py-0.5 text-[10px]"
+                            className="rounded border border-[var(--token-champagne-hairline)] bg-[rgb(var(--token-iris)/0.08)] px-2 py-0.5 text-xs text-foreground"
                           >
                             {skill}
                           </span>

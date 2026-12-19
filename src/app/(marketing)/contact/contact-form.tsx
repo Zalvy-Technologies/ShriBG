@@ -173,14 +173,14 @@ export function ContactForm() {
             className="t-body-lg t-muted mt-6 max-w-[36rem] leading-[1.65]"
           >
             Enterprise partnerships, investment, education, or ventures — one form, routed to the
-            right desk. A member of the group responds within one business day.
+            right desk. A member of the group responds to every inquiry.
           </Reveal>
         </div>
       </Container>
 
       {/* ─── Channels + form ─── */}
       <Container className="pb-[var(--section-gap)]">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           {/* Left — direct channels */}
           <div className="col-span-12 lg:col-span-4">
             <Reveal animation="rise">
@@ -203,7 +203,7 @@ export function ContactForm() {
                         icon={ArrowRight}
                         size="xs"
                         aria-hidden
-                        className="text-foreground-subtle -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                        className="text-foreground-decorative -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                       />
                     </Link>
                   </li>
@@ -217,13 +217,13 @@ export function ContactForm() {
                 <ol className="flex list-none flex-col gap-3 p-0">
                   {[
                     "Your note is routed to the division that owns it.",
-                    "A person — not a bot — replies within one business day.",
+                    "A person — not a bot — replies to every inquiry.",
                   ].map((step, i) => (
                     <li
                       key={step}
                       className="t-body-sm t-muted flex items-start gap-3 leading-snug"
                     >
-                      <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-widest">
+                      <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-widest">
                         0{i + 1}
                       </span>
                       {step}
@@ -249,11 +249,7 @@ export function ContactForm() {
           {/* Right — form */}
           <div className="col-span-12 lg:col-span-8">
             <Reveal delay={60} animation="rise">
-              <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-7 md:p-10">
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-                />
+              <div className="atelier-panel relative overflow-hidden rounded-3xl border p-7 md:p-10">
 
                 {status === "success" ? (
                   <div className="flex min-h-[26rem] flex-col items-center justify-center gap-5 py-8 text-center">
@@ -265,7 +261,7 @@ export function ContactForm() {
                     </span>
                     <h2 className="t-h3 text-foreground">We received your note.</h2>
                     <p className="t-body t-muted max-w-sm">
-                      A member of the group will respond within one business day — from the desk
+                      A member of the group will respond — from the desk
                       that owns your inquiry.
                     </p>
                     <Button

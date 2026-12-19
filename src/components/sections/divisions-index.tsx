@@ -4,45 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
-
-interface Division {
-  index: string;
-  name: string;
-  headline: string;
-  capabilities: string[];
-  href: string;
-}
-
-export const DIVISIONS: Division[] = [
-  {
-    index: "01",
-    name: "Shribhuti Technologies",
-    headline: "Intelligent systems for enterprises.",
-    capabilities: ["AI Systems", "Automation", "Software", "Integration"],
-    href: "/technology",
-  },
-  {
-    index: "02",
-    name: "Shribhuti Education",
-    headline: "Industry-ready talent, built by practice.",
-    capabilities: ["Projects", "Training", "Portfolios", "Placement"],
-    href: "/education",
-  },
-  {
-    index: "03",
-    name: "Shribhuti Labs",
-    headline: "Research that becomes product.",
-    capabilities: ["Research", "Prototypes", "Invention"],
-    href: "/labs",
-  },
-  {
-    index: "04",
-    name: "Shribhuti Ventures",
-    headline: "New companies from group capability.",
-    capabilities: ["Founding", "Backing", "Scale"],
-    href: "/ventures",
-  },
-];
+import { DIVISIONS } from "@/data/divisions";
 
 /**
  * `DivisionsIndex` — the group's operating companies as an annual-report
@@ -59,8 +21,8 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
             <Reveal animation="fade">
               <span className="t-eyebrow">Our Companies</span>
             </Reveal>
-            <Reveal as="h2" delay={60} className="t-h2 text-foreground is-balanced">
-              Four divisions. One group.
+            <Reveal as="h2" id="companies-title" delay={60} className="t-h2 text-foreground is-balanced">
+              One group. One standard.
             </Reveal>
             <Reveal delay={120} animation="rise">
               <p className="t-body-lg t-muted max-w-[36rem] leading-relaxed">
@@ -76,18 +38,22 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
           {DIVISIONS.map((division, i) => (
             <Reveal key={division.href} delay={i * 70} animation="rise">
               <Link href={division.href} className="group border-border relative block border-t">
-                {/* Hover wash — sweeps in from the left */}
+                {/* Hover wash — champagne shimmer sweeps in from the left */}
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--token-iris)/0.06),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:group-hover:opacity-0"
+                  className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--token-iris)/0.08),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:group-hover:opacity-0"
+                />
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-[var(--token-champagne-rule)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 />
                 <span className="relative grid grid-cols-12 items-baseline gap-x-4 gap-y-3 py-7 md:py-9">
-                  <span className="t-num-tabular text-foreground-subtle group-hover:text-foreground col-span-2 font-mono text-[0.6875rem] tracking-[0.18em] transition-colors md:col-span-1">
+                  <span className="t-num-tabular text-foreground-subtle group-hover:text-[rgb(var(--token-iris))] col-span-2 font-mono text-xs tracking-[0.2em] transition-colors md:col-span-1">
                     {division.index}
                   </span>
 
                   <span className="col-span-10 md:col-span-5">
-                    <span className="text-foreground block text-[1.25rem] font-medium tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 md:text-[1.5rem]">
+                    <span className="text-foreground block text-xl font-medium tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 md:text-2xl">
                       {division.name}
                     </span>
                     <span className="t-body-sm t-muted mt-1.5 block leading-snug">
@@ -95,11 +61,11 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
                     </span>
                   </span>
 
-                  <span className="col-span-12 flex flex-wrap gap-x-4 gap-y-1 md:col-span-5 md:justify-end">
+                  <span className="col-span-12 flex flex-wrap gap-2 md:col-span-5 md:justify-end">
                     {division.capabilities.map((capability) => (
                       <span
                         key={capability}
-                        className="t-caption text-foreground-subtle tracking-wide"
+                        className="t-caption text-foreground-muted border-border bg-surface/60 group-hover:border-[var(--token-champagne-hairline)] rounded-full border px-3 py-1 tracking-wide transition-colors duration-300"
                       >
                         {capability}
                       </span>
@@ -107,7 +73,7 @@ export function DivisionsIndex({ showHeader = true }: { showHeader?: boolean }) 
                   </span>
 
                   <span className="col-span-12 flex md:col-span-1 md:justify-end">
-                    <span className="border-border-strong text-foreground-muted group-hover:border-accent group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300 md:size-10">
+                    <span className="border-border-strong text-foreground-muted group-hover:border-[rgb(var(--token-iris))] group-hover:bg-[rgb(var(--token-iris)/0.1)] group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300 md:size-10">
                       <Icon
                         icon={ArrowRight}
                         size="xs"

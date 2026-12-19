@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { CapabilityGrid, CAPABILITIES } from "@/components/sections/capability-grid";
+import { DELIVERY_MODELS } from "@/data/divisions";
 import { FAQBlock } from "@/components/sections/faq-block";
 import { GroupCta } from "@/components/sections/group-cta";
 import { DivisionLinks } from "@/components/sections/division-links";
@@ -16,12 +17,19 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { TECHNOLOGY_FAQ } from "@/data/faq";
 import { ENGAGEMENT, POSTURE } from "@/data/trust";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Technology Services",
+const technologyMeta = buildPageMetadata({
+  title:
+    "Technology | AI-as-a-Service, Automation-as-a-Service and SaaS | Shribhuti Group",
   description:
-    "Six enterprise capabilities from Shribhuti Technologies — AI systems, workflow automation, enterprise software, data intelligence, cloud solutions, and business integration.",
+    "Custom software, SaaS products, AI-as-a-Service, and Automation-as-a-Service for businesses and individuals — engineered for production with clear controls and human oversight.",
   path: "/technology",
 });
+
+/** `absolute` keeps the root layout's brand template from doubling the name. */
+export const metadata: Metadata = {
+  ...technologyMeta,
+  title: { absolute: technologyMeta.title as string },
+};
 
 /** One Service node per capability — anchored to its real `#slug` address. */
 const capabilitiesJsonLd = graphSchema(
@@ -32,6 +40,19 @@ const capabilitiesJsonLd = graphSchema(
       name: capability.title,
       description: capability.outcome,
       serviceType: capability.title,
+    }),
+  ),
+);
+
+/** One Service node per delivery model — generated from the same data source as the page. */
+const deliveryModelsJsonLd = graphSchema(
+  DELIVERY_MODELS.map((model) =>
+    serviceSchema({
+      slug: "technology",
+      path: `/technology#${model.key}`,
+      name: model.name,
+      description: model.body,
+      serviceType: model.name,
     }),
   ),
 );
@@ -57,6 +78,7 @@ export default function TechnologyPage() {
   return (
     <>
       <JsonLd id="jsonld-technology-services" data={capabilitiesJsonLd} />
+      <JsonLd id="jsonld-technology-delivery" data={deliveryModelsJsonLd} />
       <JsonLd id="jsonld-technology-faq" data={technologyFaqJsonLd} />
 
       <Container>
@@ -70,13 +92,8 @@ export default function TechnologyPage() {
 
       <PageHero
         eyebrow="Shribhuti Technologies"
-        title={
-          <>
-            Intelligent systems for{" "}
-            <em className="font-serif text-[1.06em] font-normal italic">enterprises.</em>
-          </>
-        }
-        description="Six capabilities that move business outcomes — engineered, operated, and supported to an enterprise standard. Every engagement is judged by what the system does in production, not by what it demos."
+        title="Intelligent systems, built to operate."
+        description="Custom software, SaaS products, and managed AI and automation services for businesses, delivered to one engineering standard."
         metrics={[
           { label: "Capabilities", value: "06" },
           { label: "Delivery", value: "Production-first" },
@@ -87,6 +104,7 @@ export default function TechnologyPage() {
       <SectionIndex
         items={[
           { id: "technology", label: "Capabilities" },
+          { id: "how-we-deliver", label: "How We Deliver" },
           { id: "engagement", label: "How We Work" },
           { id: "posture", label: "Posture" },
           { id: "questions", label: "Questions" },
@@ -98,13 +116,28 @@ export default function TechnologyPage() {
         title="What we build."
         description="Each capability ships with a stated business outcome — because technology that cannot name its result is a cost, not an asset."
         href="/contact?intent=enterprise"
-        linkLabel="Discuss a deployment"
+        linkLabel="Start a project"
+      />
+
+      <CapabilityGrid
+        id="how-we-deliver"
+        eyebrow="How We Deliver"
+        title="How we deliver."
+        description="Four delivery models, one engineering standard. Custom software and SaaS products are built; AI-as-a-Service and Automation-as-a-Service are operated as managed services — described, not promised."
+        items={DELIVERY_MODELS.map((model) => ({
+          index: model.index,
+          slug: model.key,
+          title: model.name,
+          outcome: model.body,
+        }))}
+        href="/contact?intent=enterprise"
+        linkLabel="Start a project"
       />
 
       <MidPageCta
         title="Start with one system."
         description="Engagements begin with a single workflow or architecture review — scoped, observed, and proven in production before anything scales."
-        primaryLabel="Discuss a Deployment"
+        primaryLabel="Start a project"
         primaryHref="/contact?intent=enterprise"
         secondaryLabel="See How We Work"
         secondaryHref="#engagement"
@@ -123,10 +156,10 @@ export default function TechnologyPage() {
           {ENGAGEMENT.map((phase, i) => (
             <Reveal key={phase.index} as="li" delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {phase.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {phase.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{phase.body}</p>
@@ -162,7 +195,7 @@ export default function TechnologyPage() {
           {POSTURE.map((item, i) => (
             <Reveal key={item.title} delay={(i % 2) * 80} animation="rise">
               <div className="border-border flex h-full flex-col gap-3 border-t pt-6">
-                <h3 className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {item.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
@@ -184,7 +217,7 @@ export default function TechnologyPage() {
       <GroupCta
         title="Deploy with Shribhuti."
         description="Bring the system, the process, or the problem. We will bring the architecture — and a plan that survives contact with production."
-        primaryLabel="Discuss a Deployment"
+        primaryLabel="Start a project"
         primaryHref="/contact?intent=enterprise"
         secondaryLabel="Our Companies"
         secondaryHref="/companies"

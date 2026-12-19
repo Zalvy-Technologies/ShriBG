@@ -1,4 +1,4 @@
-﻿/* ─────────────────────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────── */
 /* TYPOGRAPHY — A disciplined, fluid type system.                              */
 /* Inspired by Linear/SF Pro/Inter — every override has a reason.             */
 /* ─────────────────────────────────────────────────────────────────────────── */
@@ -150,22 +150,48 @@ dt {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  font-size: 0.6875rem;
+  font-size: var(--text-overline);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgb(var(--token-foreground-muted));
 }
 .t-eyebrow::before {
   content: "";
-  width: 1.75rem;
+  width: 2rem;
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgb(var(--token-accent) / 0.6),
-    rgb(var(--token-foreground-subtle) / 0.6)
+    rgb(var(--token-iris) / 0.85),
+    rgb(var(--token-accent) / 0.35)
   );
   display: inline-block;
+}
+
+/* Luxury atelier surfaces — restrained satin obsidian framing + champagne highlight. */
+.atelier-panel {
+  position: relative;
+  border-color: var(--color-border);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--token-surface-raised) / 0.78) 0%,
+    rgb(var(--token-surface) / 0.92) 100%
+  );
+  box-shadow: var(--shadow-atelier-card);
+}
+.atelier-panel::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: var(--token-champagne-rule);
+}
+
+.atelier-hairline {
+  height: 1px;
+  background: var(--token-champagne-rule);
 }
 
 /* Balance the most important lines visually (better Lighthouse CLS). */

@@ -26,15 +26,15 @@ const buttonVariants = cva(
       variant: {
         primary: [
           "text-accent-foreground bg-accent",
-          "shadow-[0_0_0_1px_rgb(var(--token-accent)/0.2),0_4px_16px_-2px_rgb(var(--token-accent)/0.25)]",
-          "hover:shadow-[0_0_0_1px_rgb(var(--token-accent)/0.3),0_8px_24px_-4px_rgb(var(--token-accent)/0.35)]",
+          "shadow-[0_0_0_1px_rgb(var(--token-accent)/0.22),0_4px_18px_-2px_rgb(var(--token-iris)/0.28)]",
+          "hover:shadow-[0_0_0_1px_rgb(var(--token-iris)/0.4),0_10px_28px_-4px_rgb(var(--token-iris)/0.38)]",
           "hover:brightness-[1.06] active:brightness-[0.97]",
-          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/12 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
+          "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/15 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
         ].join(" "),
         secondary: [
-          "text-foreground surface-raised bg-surface",
+          "text-foreground bg-surface-raised/85",
           "border-border-strong border",
-          "hover:bg-surface-overlay hover:border-border-strong",
+          "hover:bg-surface-overlay hover:border-[var(--token-champagne-hairline)]",
           "shadow-sm hover:shadow-md",
         ].join(" "),
         gradient: [
@@ -60,8 +60,8 @@ const buttonVariants = cva(
         ].join(" "),
       },
       size: {
-        xs: "h-7 rounded-md px-2.5 text-[0.8125rem]",
-        sm: "h-8 rounded-md px-3.5 text-[0.875rem]",
+        xs: "h-7 rounded-md px-2.5 text-sm",
+        sm: "h-8 rounded-md px-3.5 text-sm",
         md: "h-10 rounded-md px-5 text-[0.9375rem]",
         lg: "h-12 rounded-lg px-6 text-base",
         xl: "h-14 rounded-xl px-8 text-base",
@@ -129,7 +129,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const classes = cn(
     buttonVariants({ variant, size, fullWidth }),
-    pulse && "a-pulse-ring [animation:shribhuti-pulse-ring_1.8s_cubic-bezier(0.4,0,0.6,1)_infinite]",
+    pulse && "a-pulse-ring",
     className,
   );
 

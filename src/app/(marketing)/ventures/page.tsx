@@ -16,7 +16,7 @@ import { VENTURES_FAQ } from "@/data/faq";
 export const metadata: Metadata = buildPageMetadata({
   title: "Ventures",
   description:
-    "Shribhuti Ventures founds and backs new companies from proven group capability — systems, talent, and capital supplied by the group.",
+    "Shribhuti Ventures founds and supports new companies from proven capability — systems, talent, and capital supplied by the group.",
   path: "/ventures",
 });
 
@@ -37,7 +37,7 @@ const FORMATION = [
   {
     index: "03",
     title: "Scale",
-    body: "Independence is the point. Ventures run as their own companies — with the group as backer, partner, and long-term home.",
+    body: "Independence is the point. Ventures run as their own companies — with the group as partner and long-term home.",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function VenturesPage() {
             <em className="font-serif text-[1.06em] font-normal italic">companies.</em>
           </>
         }
-        description="Ventures is how the group compounds. It founds and backs new companies from proven capability — supplying systems, talent, and capital, while giving each venture the independence it needs to become its own institution."
+        description="Ventures is how the group compounds. It founds and supports new companies from proven capability — supplying systems, talent, and capital, while giving each venture the independence it needs to become its own institution."
         metrics={[
           { label: "Model", value: "Group-built" },
           { label: "Backing", value: "Systems + capital" },
@@ -99,7 +99,7 @@ export default function VenturesPage() {
 
       {/* ─── Thesis ─── */}
       <Section id="thesis" eyebrow="The Thesis" rhythm="default">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-7">
             <Reveal as="h2" animation="rise" className="t-display-3 text-foreground is-balanced">
               Every company we build starts as something the group already{" "}
@@ -137,10 +137,10 @@ export default function VenturesPage() {
           {FORMATION.map((step, i) => (
             <Reveal key={step.index} as="li" delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {step.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {step.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{step.body}</p>
@@ -171,7 +171,7 @@ export default function VenturesPage() {
           {CRITERIA.map((item, i) => (
             <Reveal key={item.title} delay={(i % 2) * 80} animation="rise">
               <div className="border-border flex h-full flex-col gap-3 border-t pt-6">
-                <h3 className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {item.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
@@ -184,25 +184,20 @@ export default function VenturesPage() {
       {/* ─── Horizon ─── */}
       <Section id="horizon" rhythm="default" surface="veil">
         <Reveal animation="rise">
-          <div className="border-border bg-surface-raised/60 relative overflow-hidden rounded-3xl border p-8 md:p-14">
+          <div className="atelier-panel relative overflow-hidden rounded-3xl border p-8 md:p-14">
             <span
               aria-hidden
-              className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
-            />
-            <span
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_15%_100%,rgb(var(--token-iris)/0.06),transparent_65%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_15%_100%,rgb(var(--token-iris)/0.08),transparent_65%)]"
             />
             <div className="relative mx-auto max-w-[46rem] text-center">
-              <p className="t-overline text-foreground-muted">The Ecosystem Ahead</p>
-              <p className="text-foreground mt-6 font-serif text-[1.5rem] leading-[1.4] italic md:text-[2rem]">
+              <p className="t-overline text-foreground-muted">Built to expand.</p>
+              <p className="text-foreground mt-6 font-serif text-2xl leading-[1.4] italic md:text-[2rem]">
                 “The group exists to make the next company unnecessary to start from zero.”
               </p>
               <p className="t-body-lg t-muted mx-auto mt-7 max-w-[38rem] leading-[1.65]">
-                With an industrial platform on the horizon, ventures become the group&rsquo;s
-                compounding engine: each one inherits the systems, talent, and standards of the last
-                — and returns what it learns to all of them. That is how a business group outlives
-                its founders, and how India builds institutions that last.
+                New ventures inherit the group&rsquo;s systems, talent, and engineering standard
+                on day one — no blank repository, no starting from zero. Each one returns what it
+                learns to the group, so the whole system compounds.
               </p>
             </div>
           </div>
