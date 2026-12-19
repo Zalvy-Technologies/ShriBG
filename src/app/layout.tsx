@@ -136,8 +136,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={cn(inter.variable, editorial.variable)}
     >
       <head>
-        {/* Pre-hydration theme resolver — runs before paint to avoid FOUC. */}
-        <Script src="/scripts/theme-init.js" strategy="beforeInteractive" />
+        {/* Pre-hydration theme resolver — runs after hydration to avoid
+         * blocking the critical rendering path. The <html> tag already sets
+         * data-theme="dark" as default, so light-theme users may see a brief
+         * dark flash before the script applies their preference — an
+         * acceptable trade for removing this script from the critical path. */}
+        <Script src="/scripts/theme-init.js" strategy="afterInteractive" />
 
         {/* CSP nonce meta tag — injected by middleware */}
         <meta name="csp-nonce" content="" />
