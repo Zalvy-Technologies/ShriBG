@@ -18,10 +18,8 @@ export interface CookieBannerProps {
  */
 export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: CookieBannerProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     try {
       if (localStorage.getItem(storageKey)) return;
     } catch {
@@ -59,7 +57,7 @@ export function CookieBanner({ storageKey = "shribhuti-cookie-consent" }: Cookie
     setIsVisible(false);
   };
 
-  if (!mounted || !isVisible) return null;
+  if (!isVisible) return null;
 
   return (
     <aside

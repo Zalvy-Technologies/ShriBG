@@ -51,10 +51,17 @@ export function RevealController() {
         return observer;
       };
 
-      for (const element of elements) {
-        // Content already in the initial viewport is never hidden and replayed.
+      // Batch all layout reads before any DOM writes to prevent forced reflows.
+      const viewportCutoff = window.innerHeight * 0.9;
+      const initialStates = elements.map((element) => {
         const rect = element.getBoundingClientRect();
-        const initiallyVisible = rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
+        return {
+          element,
+          initiallyVisible: rect.top < viewportCutoff && rect.bottom > 0,
+        };
+      });
+
+      for (const { element, initiallyVisible } of initialStates) {
         if (initiallyVisible) {
           element.dataset.reveal = "in";
           element.style.animation = "none";

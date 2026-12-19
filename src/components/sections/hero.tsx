@@ -1,7 +1,4 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -9,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Logo } from "@/components/layout/logo";
+import { HeroParallax } from "@/components/sections/hero-parallax";
 
 /** Proof index — structural, checkable facts. The plate states evidence, not
  *  a repetition of the division list (nav and the companies index own that). */
@@ -28,45 +26,13 @@ const PROOF_STATS = [
  * Scroll parallax and the one-time draw are disabled under reduced motion.
  */
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const section = ref.current;
-    if (
-      !section ||
-      typeof window.matchMedia !== "function" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = section.getBoundingClientRect();
-        const distance = Math.max(section.offsetHeight, 1);
-        const progress = Math.min(Math.max(-rect.top / distance, 0), 1);
-        section.style.setProperty("--hero-content-y", `${String(progress * 36)}px`);
-        section.style.setProperty("--hero-plate-y", `${String(progress * 64)}px`);
-        section.style.setProperty("--hero-bg-opacity", String(1 - Math.min(progress / 0.7, 1)));
-      });
-    };
-
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-    };
-  }, []);
-
   return (
     <section
-      ref={ref}
+      id="hero-section"
       aria-labelledby="hero-headline"
       className="relative isolate flex min-h-[calc(100dvh-var(--header-h))] items-center overflow-hidden lg:min-h-[calc(82dvh-var(--header-h))]"
     >
+      <HeroParallax targetId="hero-section" />
       {/* ─── Atmosphere — gallery light from above, one cool edge ─── */}
       <div
         aria-hidden
@@ -163,7 +129,7 @@ export function Hero() {
                 asChild
                 variant="secondary"
                 size="lg"
-                className="bg-surface-raised/60 hover:border-[var(--token-champagne-hairline)] h-[3.35rem] min-w-[13rem] rounded-xl font-[500] backdrop-blur-md"
+                className="bg-surface-raised/85 hover:border-[var(--token-champagne-hairline)] h-[3.35rem] min-w-[13rem] rounded-xl font-[500]"
               >
                 <Link href="/internships">Apply for an internship</Link>
               </Button>

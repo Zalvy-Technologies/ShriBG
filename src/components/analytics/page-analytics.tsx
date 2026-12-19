@@ -37,9 +37,22 @@ export function PageAnalytics() {
   const pathname = usePathname();
   const seen = useRef<Set<string>>(new Set());
 
-  // 1. Pageview — one per route, re-sent after SPA navigation.
+  // 1. Pageview — one per route, re-sent after SPA navigation (deferred off hydration).
   useEffect(() => {
-    send("pageview", pathname);
+    if ("requestIdleCallback" in window) {
+      const idle = window.requestIdleCallback(() => {
+        send("pageview", pathname);
+      }, { timeout: 2000 });
+      return () => {
+        window.cancelIdleCallback(idle);
+      };
+    }
+    const timer = setTimeout(() => {
+      send("pageview", pathname);
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+    };
   }, [pathname]);
 
   // 2. Delegated named events (`data-analytics-event`), once per pair.
