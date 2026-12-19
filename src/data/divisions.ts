@@ -51,6 +51,8 @@ export const DELIVERY_MODELS: DeliveryModel[] = [
   },
 ];
 
+export type DivisionStatus = "active" | "early";
+
 export interface Division {
   key: DivisionKey;
   index: string;
@@ -63,6 +65,7 @@ export interface Division {
   href: string;
   cta: string;
   icon: LucideIcon;
+  status: DivisionStatus;
 }
 
 /**
@@ -83,6 +86,7 @@ export const DIVISIONS: Division[] = [
     href: "/technology",
     cta: "Explore Technology",
     icon: Cpu,
+    status: "active",
   },
   {
     key: "internships",
@@ -96,6 +100,7 @@ export const DIVISIONS: Division[] = [
     href: "/internships",
     cta: "Apply for an internship",
     icon: GraduationCap,
+    status: "active",
   },
   {
     key: "labs",
@@ -109,6 +114,7 @@ export const DIVISIONS: Division[] = [
     href: "/labs",
     cta: "Visit Labs",
     icon: FlaskConical,
+    status: "active",
   },
   {
     key: "ventures",
@@ -122,5 +128,6 @@ export const DIVISIONS: Division[] = [
     href: "/ventures",
     cta: "Visit Ventures",
     icon: Rocket,
+    status: "active",
   },
 ];

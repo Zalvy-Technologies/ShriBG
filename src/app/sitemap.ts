@@ -2,13 +2,14 @@
 
 import { absoluteUrl } from "@/lib/site-url";
 import { INSIGHTS } from "@/data/insights";
+import { DIVISIONS } from "@/data/divisions";
 
 /**
  * SHRIBHUTI GROUP sitemap — submitted to search engines as
  * `${SITE_URL}/sitemap.xml`.
  *
- * Covers the public institutional surface only: the group, its four
- * divisions, the insights hub and its essays, contact, and legal. Utility
+ * Covers the public institutional surface only: the group, its divisions,
+ * the insights hub and its essays, contact, and legal. Utility
  * surfaces (`/verify`, `/login`) and everything behind auth are
  * intentionally omitted.
  */
@@ -22,11 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/about", priority: 0.9, changeFrequency: "monthly" },
     { path: "/companies", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/technology", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/internships", priority: 0.8, changeFrequency: "monthly" },
+    ...DIVISIONS.map((division) => ({
+      path: division.href,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/brand", priority: 0.4, changeFrequency: "yearly" },
-    { path: "/labs", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/ventures", priority: 0.7, changeFrequency: "monthly" },
     { path: "/insights", priority: 0.7, changeFrequency: "weekly" },
     ...INSIGHTS.map((post) => ({
       path: `/insights/${post.slug}`,
