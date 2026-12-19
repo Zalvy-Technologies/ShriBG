@@ -61,7 +61,6 @@ export const megaNav: NavMega[] = [
 export const navRoutes: NavItem[] = [
   { label: "Technology", href: "/technology" },
   { label: "Education", href: "/education" },
-  { label: "Internships", href: "/internships" },
   { label: "Labs", href: "/labs" },
   { label: "Ventures", href: "/ventures" },
   { label: "Insights", href: "/insights" },

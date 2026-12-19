@@ -31,6 +31,7 @@ const config = tseslint.config(
       "scripts/**",
       "load-tests/**",
       "e2e/**",
+      "brand/**",
       "src/app/api/admin/certificates/**",
       "src/app/api/admin/emails/**",
       "src/components/admin/email-composer.tsx",
