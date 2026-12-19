@@ -32,7 +32,7 @@ const INQUIRIES = [
   {
     index: "02",
     title: "Industrial Systems",
-    body: "Automation and sensing for physical operations — the groundwork of the group's industrial platform.",
+    body: "Automation and sensing for physical operations.",
   },
   {
     index: "03",

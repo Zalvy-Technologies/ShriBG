@@ -206,24 +206,24 @@ export default function CompaniesPage() {
             />
             <div className="relative grid grid-cols-12 gap-6">
               <div className="col-span-12 lg:col-span-5">
-                <p className="t-overline text-foreground-muted">On the Horizon</p>
+                <p className="t-overline text-foreground-muted">Built to expand.</p>
                 <h2 className="text-foreground mt-4 text-2xl font-medium tracking-[-0.02em] md:text-[1.875rem]">
-                  The Industrial Platform
+                  Built to expand.
                 </h2>
               </div>
               <div className="col-span-12 lg:col-span-7">
                 <p className="t-body-lg t-muted leading-[1.65]">
-                  The group&rsquo;s next chapter: an industrial platform that connects intelligent
-                  systems, operational talent, and venture capacity to real-world industry. It
-                  inherits everything the divisions prove first — and it is being built
-                  quietly, until it is ready to be seen.
+                  New companies and capabilities are added under the same engineering standard,
+                  without starting from zero. Each addition inherits the group&rsquo;s systems,
+                  talent, and way of working — and can be added to this directory without a
+                  redesign.
                 </p>
                 <p className="t-caption text-foreground-subtle mt-5 inline-flex items-center gap-2">
                   <span
                     aria-hidden
                     className="inline-block size-1.5 rounded-full bg-[rgb(var(--token-iris))]"
                   />
-                  Currently in development
+                  Under development
                 </p>
               </div>
             </div>

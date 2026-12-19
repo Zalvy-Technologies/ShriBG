@@ -16,7 +16,7 @@ import { VENTURES_FAQ } from "@/data/faq";
 export const metadata: Metadata = buildPageMetadata({
   title: "Ventures",
   description:
-    "Shribhuti Ventures founds and backs new companies from proven group capability — systems, talent, and capital supplied by the group.",
+    "Shribhuti Ventures founds and supports new companies from proven capability — systems, talent, and capital supplied by the group.",
   path: "/ventures",
 });
 
@@ -37,7 +37,7 @@ const FORMATION = [
   {
     index: "03",
     title: "Scale",
-    body: "Independence is the point. Ventures run as their own companies — with the group as backer, partner, and long-term home.",
+    body: "Independence is the point. Ventures run as their own companies — with the group as partner and long-term home.",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function VenturesPage() {
             <em className="font-serif text-[1.06em] font-normal italic">companies.</em>
           </>
         }
-        description="Ventures is how the group compounds. It founds and backs new companies from proven capability — supplying systems, talent, and capital, while giving each venture the independence it needs to become its own institution."
+        description="Ventures is how the group compounds. It founds and supports new companies from proven capability — supplying systems, talent, and capital, while giving each venture the independence it needs to become its own institution."
         metrics={[
           { label: "Model", value: "Group-built" },
           { label: "Backing", value: "Systems + capital" },
@@ -194,15 +194,14 @@ export default function VenturesPage() {
               className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_15%_100%,rgb(var(--token-iris)/0.06),transparent_65%)]"
             />
             <div className="relative mx-auto max-w-[46rem] text-center">
-              <p className="t-overline text-foreground-muted">The Ecosystem Ahead</p>
+              <p className="t-overline text-foreground-muted">Built to expand.</p>
               <p className="text-foreground mt-6 font-serif text-2xl leading-[1.4] italic md:text-[2rem]">
                 “The group exists to make the next company unnecessary to start from zero.”
               </p>
               <p className="t-body-lg t-muted mx-auto mt-7 max-w-[38rem] leading-[1.65]">
-                With an industrial platform on the horizon, ventures become the group&rsquo;s
-                compounding engine: each one inherits the systems, talent, and standards of the last
-                — and returns what it learns to all of them. That is how a business group outlives
-                its founders, and how India builds institutions that last.
+                New ventures inherit the group&rsquo;s systems, talent, and engineering standard
+                on day one — no blank repository, no starting from zero. Each one returns what it
+                learns to the group, so the whole system compounds.
               </p>
             </div>
           </div>
