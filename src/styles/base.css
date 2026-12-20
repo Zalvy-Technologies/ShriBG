@@ -1,4 +1,4 @@
-﻿/* ─────────────────────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────── */
 /* BASE — Cross-cutting element styles; compliant with WCAG 2.2 AA + Apple HIG */
 /* ─────────────────────────────────────────────────────────────────────────── */
 
@@ -28,15 +28,9 @@ body {
   background-image: var(--token-gradient-canvas);
   color: rgb(var(--token-foreground));
   font-family: var(--font-sans);
-  font-feature-settings:
-    "cv11" on,
-    "ss01" on,
-    "ss03" on;
   font-synthesis: none;
-  font-variant-ligatures: contextual;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   letter-spacing: var(--tracking-snug);
   position: relative;
   overflow-x: clip;

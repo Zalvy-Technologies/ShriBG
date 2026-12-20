@@ -76,15 +76,21 @@ export function RevealController() {
       };
     };
 
-    // Reveal setup touches dozens of elements and must not compete with LCP.
-    if ("requestIdleCallback" in window) {
-      const idle = window.requestIdleCallback(initialize, { timeout: 1200 });
-      return () => {
-        window.cancelIdleCallback(idle);
-        disconnect();
-      };
-    }
-    const timer = setTimeout(initialize, 200);
+    // Reveal setup touches dozens of elements and must not compete with LCP/TBT.
+    const timer = setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        const idle = window.requestIdleCallback(initialize, { timeout: 2000 });
+        disconnect = (() => {
+          const prev = disconnect;
+          return () => {
+            window.cancelIdleCallback(idle);
+            prev();
+          };
+        })();
+      } else {
+        initialize();
+      }
+    }, 1000);
     return () => {
       clearTimeout(timer);
       disconnect();

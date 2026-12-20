@@ -8,7 +8,6 @@ import { cn } from "@/lib/cn";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { WebVitalsReporter } from "@/components/analytics/web-vitals";
 import { RoutePrefetch } from "@/components/analytics/route-prefetch";
-import { CspNonceInjector } from "@/components/ui/csp-nonce-injector";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { RevealController } from "@/components/ui/reveal-controller";
 import { site } from "@/lib/site";
@@ -157,7 +156,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ScrollProgress />
           <RevealController />
           {children}
-          <CspNonceInjector />
         </ThemeProvider>
         <WebVitalsReporter />
         <RoutePrefetch />

@@ -335,7 +335,6 @@
 /* IntersectionObserver-triggered reveal (see <Reveal/> component). */
 [data-reveal="out"] {
   opacity: 0;
-  will-change: transform, opacity;
 }
 [data-reveal="in"] {
   animation: shribhuti-blur-in var(--duration-slow) var(--ease-emphasized) both;

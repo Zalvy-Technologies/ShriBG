@@ -56,8 +56,8 @@ export function PageHero({
       )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="a-aurora absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.12),transparent_70%)] opacity-45 motion-reduce:animate-none" />
-        <div className="a-aurora absolute top-[-10%] right-[-15%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.14),transparent_72%)] opacity-45 motion-reduce:animate-none" />
+        <div className="absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.12),transparent_70%)] opacity-45" />
+        <div className="absolute top-[-10%] right-[-15%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.14),transparent_72%)] opacity-45" />
         <div
           aria-hidden
           className="absolute inset-0 h-full opacity-[0.03]"
@@ -299,7 +299,7 @@ export function CtaCard({ title, description, primary, secondary }: CtaCardProps
       <Container>
         <div className="atelier-panel relative overflow-hidden rounded-3xl border p-8 md:p-14">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="a-aurora absolute top-0 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_70%)] opacity-40 motion-reduce:animate-none" />
+            <div className="absolute top-0 left-1/2 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_70%)] opacity-40" />
           </div>
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
             <h2 className="t-h2 text-foreground is-balanced">{title}</h2>

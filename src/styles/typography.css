@@ -34,18 +34,8 @@ h6 {
   font-weight: 600;
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
-  text-wrap: balance;
-  hyphens: auto;
   margin-block-end: 0;
   -webkit-font-smoothing: subpixel-antialiased;
-}
-
-p,
-li,
-dd,
-dt {
-  text-wrap: pretty;
-  hyphens: auto;
 }
 
 /* The product grade ramp — emergent from tokens.css --text-* definitions.    */

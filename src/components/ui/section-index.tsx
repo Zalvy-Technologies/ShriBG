@@ -31,25 +31,31 @@ export function SectionIndex({ items, label = "On this page" }: SectionIndexProp
   const [active, setActive] = useState<string | undefined>(items[0]?.id);
 
   useEffect(() => {
-    const visible = new Map<string, boolean>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visible.set(entry.target.id, entry.isIntersecting);
-        }
-        // First section (in declared order) currently in the reading band wins.
-        const current = items.find((item) => visible.get(item.id));
-        if (current) setActive(current.id);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0 },
-    );
+    let observer: IntersectionObserver | undefined;
+    const init = () => {
+      const visible = new Map<string, boolean>();
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            visible.set(entry.target.id, entry.isIntersecting);
+          }
+          // First section (in declared order) currently in the reading band wins.
+          const current = items.find((item) => visible.get(item.id));
+          if (current) setActive(current.id);
+        },
+        { rootMargin: "-30% 0px -55% 0px", threshold: 0 },
+      );
 
-    for (const item of items) {
-      const element = document.getElementById(item.id);
-      if (element) observer.observe(element);
-    }
+      for (const item of items) {
+        const element = document.getElementById(item.id);
+        if (element) observer.observe(element);
+      }
+    };
+
+    const timer = setTimeout(init, 600);
     return () => {
-      observer.disconnect();
+      clearTimeout(timer);
+      observer?.disconnect();
     };
   }, [items]);
 

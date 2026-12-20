@@ -94,7 +94,7 @@ export function Header() {
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    if (window.scrollY > 12) onScroll();
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
