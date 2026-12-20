@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -80,20 +79,16 @@ const initialFormData: FormData = { name: "", email: "", company: "", reason: ""
  * desk on the first hop — the group answers from the right division, not a
  * shared inbox.
  */
-export function ContactForm() {
+export function ContactForm({ initialIntent }: { initialIntent?: string }) {
   /**
    * Stage-aware preselect (Phase 6): CTAs across the site append
    * `?intent=<stage>` to their `/contact` link, and the form opens with that
    * topic already chosen. The parameter is validated against the reason
    * allow-list — an unknown value leaves the field empty rather than
-   * injecting an arbitrary string into the select. Read once on mount:
-   * navigating between CTAs afterwards never overwrites what the visitor
-   * has already typed.
+   * injecting an arbitrary string into the select.
    */
-  const searchParams = useSearchParams();
   const [formData, setFormData] = useState<FormData>(() => {
-    const intent = searchParams.get("intent");
-    const match = REASONS.find((option) => option.value === intent);
+    const match = REASONS.find((option) => option.value === initialIntent);
     return { ...initialFormData, reason: match ? match.value : "" };
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");

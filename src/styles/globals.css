@@ -1,5 +1,8 @@
 @import "tailwindcss" source("../");
 @source not "../__tests__";
+@source not "../app/admin";
+@source not "../components/admin";
+@source not "../server";
 
 /* The site's theme contract is `data-theme` on <html> (dark | light |
  * high-contrast, set by theme-init.js before paint and ThemeProvider after).

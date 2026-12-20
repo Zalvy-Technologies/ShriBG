@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -29,18 +28,16 @@ const contactFaqJsonLd = faqSchema(CONTACT_FAQ);
  * ignores `export const metadata` inside client components — keeping them
  * apart is what makes `/contact` indexable with its own title.
  */
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ intent?: string }>;
+}) {
+  const { intent } = await searchParams;
   return (
     <>
       <JsonLd id="jsonld-contact-faq" data={contactFaqJsonLd} />
-      {/*
-        The form reads `?intent=` via `useSearchParams`, which must sit
-        behind a Suspense boundary for the static prerender of /contact
-        (Phase 6 stage-aware preselect).
-      */}
-      <Suspense fallback={null}>
-        <ContactForm />
-      </Suspense>
+      <ContactForm initialIntent={intent} />
       <FAQBlock
         id="faq"
         title="Before you write."

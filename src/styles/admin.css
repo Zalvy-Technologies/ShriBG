@@ -1,0 +1,6 @@
+@reference "tailwindcss/theme.css";
+@reference "./tokens.css";
+@import "tailwindcss/utilities.css" source(none);
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@source "../app/admin";
+@source "../components/admin";
