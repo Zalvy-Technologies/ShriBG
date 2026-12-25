@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
-import { Logo } from "@/components/layout/logo";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
 interface GroupCtaProps {
@@ -45,9 +45,16 @@ export function GroupCta({
             />
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.045]"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
             >
-              <Logo markOnly width={420} height={280} strokeWidth={1} className="text-[rgb(var(--token-iris))]" />
+              <Image
+                src="/brand/shribhuti-mark-gold.webp"
+                alt=""
+                width={460}
+                height={191}
+                unoptimized
+                className="w-[26rem] max-w-[85vw] object-contain"
+              />
             </span>
 
             <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { Breadcrumb, PageHero } from "@/components/layout/page-primitives";
@@ -21,14 +22,19 @@ const COLOURS = [
 ];
 
 const DOWNLOADS = [
-  { label: "Mark", href: "/brand/logo-mark.svg" },
+  { label: "Official gold lockup (WebP)", href: "/brand/shribhuti-logo-obsidian.webp" },
+  { label: "Official gold lockup (transparent PNG)", href: "/brand/shribhuti-logo-gold.png" },
+  { label: "Official gold lockup (transparent WebP)", href: "/brand/shribhuti-logo-gold.webp" },
+  { label: "Gold infinity-S emblem (PNG)", href: "/brand/shribhuti-mark-gold.png" },
+  { label: "Gold infinity-S emblem (WebP)", href: "/brand/shribhuti-mark-gold.webp" },
+  { label: "Vector mark (SVG)", href: "/brand/logo-mark.svg" },
   { label: "Mark (small, 16px+)", href: "/brand/logo-mark-small.svg" },
   { label: "Mono dark (small, 16px+)", href: "/brand/logo-mono-dark-small.svg" },
-  { label: "Horizontal", href: "/brand/logo-horizontal.svg" },
-  { label: "Stacked", href: "/brand/logo-stacked.svg" },
-  { label: "Mono light", href: "/brand/logo-mono-light.svg" },
-  { label: "Mono dark", href: "/brand/logo-mono-dark.svg" },
-  { label: "Favicon", href: "/brand/favicon.svg" },
+  { label: "Horizontal (SVG)", href: "/brand/logo-horizontal.svg" },
+  { label: "Stacked (SVG)", href: "/brand/logo-stacked.svg" },
+  { label: "Mono light (SVG)", href: "/brand/logo-mono-light.svg" },
+  { label: "Mono dark (SVG)", href: "/brand/logo-mono-dark.svg" },
+  { label: "Favicon (SVG)", href: "/brand/favicon.svg" },
   { label: "PNG 512", href: "/brand/favicon-512.png" },
   { label: "Apple touch", href: "/brand/apple-touch-icon.png" },
   { label: "OG image", href: "/og/shribhuti-og.png" },
@@ -62,6 +68,29 @@ export default function BrandPage() {
           { label: "Minimum icon", value: "16px" },
         ]}
       />
+
+      <Section
+        id="official-lockup"
+        eyebrow="Official Emblem"
+        title="The metallic gold signature."
+        description="The primary brand lockup pairs the three-dimensional brushed-gold infinity-S emblem with the serif SHRIBHUTI wordmark and tapered champagne hairlines on obsidian."
+        surface="veil"
+      >
+        <Reveal className="atelier-panel relative overflow-hidden rounded-3xl border border-[var(--token-champagne-hairline)] p-8 sm:p-12 md:p-16">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_45%,rgb(var(--token-iris)/0.14),transparent_72%)]"
+          />
+          <Image
+            src="/brand/shribhuti-logo-gold.webp"
+            alt="SHRIBHUTI GROUP — Infinite Possibilities official metallic gold logo"
+            width={1200}
+            height={570}
+            unoptimized
+            className="relative z-10 mx-auto block w-full max-w-3xl object-contain drop-shadow-[0_12px_36px_rgba(201,169,110,0.22)]"
+          />
+        </Reveal>
+      </Section>
 
       <Section
         id="lockups"

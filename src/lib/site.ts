@@ -19,14 +19,14 @@ export const site = {
     phone: "+91 7893356284",
   },
   social: {
-    x: "https://x.com/shribhuti",
+    x: "https://x.com/shribhutigroup",
     linkedin: "https://www.linkedin.com/company/shribhuti",
     github: "https://github.com/shribhuti",
-    youtube: "https://www.youtube.com/@shribhuti",
-    instagram: "https://www.instagram.com/shribhuti/",
+    youtube: "https://www.youtube.com/@shribhutigroup",
+    instagram: "https://www.instagram.com/shribhutigroup/",
   },
   ogImage: "/og/shribhuti-og.png",
-  twitterHandle: "@shribhuti",
+  twitterHandle: "@shribhutigroup",
 } as const;
 
 export type Site = typeof site;

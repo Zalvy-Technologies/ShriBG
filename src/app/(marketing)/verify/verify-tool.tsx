@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   ShieldCheck,
   Search,
@@ -16,7 +17,6 @@ import { Container } from "@/components/ui/container";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/layout/logo";
 
 interface CertificateData {
   id: string;
@@ -136,9 +136,16 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute right-6 bottom-6 opacity-[0.045]"
+                  className="pointer-events-none absolute right-6 bottom-6 opacity-[0.09]"
                 >
-                  <Logo markOnly width={220} height={147} strokeWidth={1.25} className="text-[rgb(var(--token-iris))]" />
+                  <Image
+                    src="/brand/shribhuti-mark-gold-sm.webp"
+                    alt=""
+                    width={220}
+                    height={91}
+                    unoptimized
+                    className="w-52 object-contain"
+                  />
                 </span>
                 <div className="border-hairline relative flex flex-wrap items-center justify-between gap-4 border-b pb-6">
                   <div className="flex items-center gap-3">

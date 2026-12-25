@@ -61,7 +61,7 @@ export function Footer() {
           (11 × 16 = 176px) and the row gap stays 48px. At `md` and up the
           gap is the original 48px, so the desktop layout is untouched.
         */}
-        <div className="grid gap-x-4 gap-y-12 py-16 md:gap-x-12 md:py-20">
+        <div className="grid grid-cols-12 gap-x-4 gap-y-12 py-16 md:gap-x-12 md:py-20">
           <div className="col-span-12 flex flex-col gap-4 md:col-span-5 lg:col-span-4">
             <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus>
               <Logo />

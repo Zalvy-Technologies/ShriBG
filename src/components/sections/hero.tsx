@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -104,12 +105,12 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <Button
                   asChild
                   variant="primary"
                   size="lg"
-                  className="group h-[3.35rem] min-w-[15rem] rounded-xl font-[560] tracking-[-0.01em]"
+                  className="group h-[3.35rem] w-full min-w-[15rem] rounded-xl font-[560] tracking-[-0.01em] sm:w-auto"
                 >
                   <Link href="/contact?intent=enterprise">
                     Start a project
@@ -168,19 +169,33 @@ function GroupPlate() {
         </span>
       </div>
 
-      {/* Monogram vitrine with concentric orbital hairlines */}
-      <div className="hero-signature relative flex aspect-[3/2] items-center justify-center" aria-hidden>
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.14),transparent_72%)]" />
-        <div className="pointer-events-none absolute size-52 rounded-full border border-[rgb(var(--token-iris)/0.14)]" />
+      {/* Monogram vitrine with concentric orbital hairlines + official metallic gold emblem */}
+      <div className="hero-signature relative flex aspect-[3/2] flex-col items-center justify-center gap-3" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgb(var(--token-iris)/0.16),transparent_72%)]" />
+        <div className="pointer-events-none absolute size-52 rounded-full border border-[rgb(var(--token-iris)/0.16)]" />
         <div className="pointer-events-none absolute size-68 rounded-full border border-dashed border-[var(--token-hairline)]" />
+        {/* Architectural construction line retained for semantic geometry; visually hidden behind the gold emblem */}
         <Logo
           markOnly
           width={384}
           height={256}
           animated
           strokeWidth={1.25}
-          className="relative max-w-full text-[rgb(var(--token-iris))] opacity-75 drop-shadow-[0_0_24px_rgb(var(--token-iris)/0.25)]"
+          className="pointer-events-none absolute max-w-full text-[rgb(var(--token-iris))] opacity-0"
         />
+        {/* Official metallic gold infinity-S emblem */}
+        <Image
+          src="/brand/shribhuti-mark-gold.webp"
+          alt=""
+          width={320}
+          height={133}
+          unoptimized
+          priority
+          className="relative z-10 w-[82%] max-w-[19.5rem] object-contain drop-shadow-[0_12px_28px_rgba(201,169,110,0.28)]"
+        />
+        <span className="t-overline relative z-10 pt-1 text-xs tracking-[0.28em] text-[rgb(var(--token-iris))]">
+          Infinite Possibilities
+        </span>
       </div>
 
       <dl
