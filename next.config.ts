@@ -107,6 +107,24 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/brand/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/og/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
 
       // Fonts — immutable, CORS-friendly for CDN edge serving.
       {
