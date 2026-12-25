@@ -34,7 +34,9 @@ function generateCorrelationId(): string {
   return `corr-${timestamp}-${randomPart}`;
 }
 
-async function validateRequestBody(request: Request): Promise<unknown> {
+async function validateRequestBody(
+  request: Pick<Request, "headers" | "json" | "formData">,
+): Promise<unknown> {
   const contentType = request.headers.get("content-type") ?? "";
 
   if (contentType.includes("application/json")) {

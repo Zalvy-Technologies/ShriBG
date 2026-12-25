@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
  * Middleware also injects CSRF tokens, rate limits, and security headers.
  */
 const isVercel = Boolean(process.env.VERCEL);
+const isVinext = Boolean(process.env.VINEXT || process.env.CF_PAGES || process.env.WORKERS_CI);
 
 // Fail the build immediately if SITE_URL or another required environment value
 // is malformed. `.env.production` supplies the non-secret deployment origin.
@@ -28,10 +29,10 @@ const nextConfig: NextConfig = {
   env: { SITE_URL: process.env.SITE_URL },
   // Produces a minimal self-contained server used by the production Docker image.
   // Disabled on Vercel as Vercel manages its own serverless output tracing.
-  output: isVercel ? undefined : "standalone",
+  output: isVercel || isVinext ? undefined : "standalone",
   // Anchor standalone tracing to this project — avoids workspace-root inference
   // when sibling lockfiles exist outside the repo.
-  outputFileTracingRoot: isVercel ? undefined : dirname(fileURLToPath(import.meta.url)),
+  outputFileTracingRoot: isVercel || isVinext ? undefined : dirname(fileURLToPath(import.meta.url)),
   reactStrictMode: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,

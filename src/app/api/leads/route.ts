@@ -11,6 +11,16 @@ import {
 import { logAuditEvent } from "@/lib/security/audit-logger";
 import { createErrorResponse } from "@/lib/security/api-error";
 import { CSRF_COOKIE_NAME, CSRF_HEADER_NAME, verifyCsrfToken } from "@/lib/security/csrf";
+import { NOTIFICATION_EMAILS, sendEmail } from "@/lib/email/client";
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 
 export const runtime = "nodejs";
 
@@ -90,7 +100,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   if (contentType.includes("application/json")) {
     try {
-      const json = (await request.json()) as Record<string, unknown>;
+      const parsed: unknown = await request.json();
+      const json = (parsed && typeof parsed === "object" ? parsed : {}) as Record<string, unknown>;
       rawIntent = typeof json.intent === "string" ? json.intent : null;
       rawName = typeof json.name === "string" ? json.name : null;
       rawEmail = typeof json.email === "string" ? json.email : null;
@@ -173,6 +184,35 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       messageLength: sanitizedMessage.length,
     },
   });
+
+  // 7. Forward full inquiry details to official notification emails (if Resend is configured)
+  if (process.env.RESEND_API_KEY) {
+    await sendEmail({
+      to: NOTIFICATION_EMAILS,
+      replyTo: sanitizedEmail,
+      subject: `[Shribhuti Inquiry · ${intentResult.data}] ${sanitizedName}`,
+      text: [
+        `Intent: ${intentResult.data}`,
+        `Name: ${sanitizedName}`,
+        `Email: ${sanitizedEmail}`,
+        `Company: ${company ?? "—"}`,
+        "",
+        "Message:",
+        sanitizedMessage,
+      ].join("\n"),
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #111216;">
+          <h2 style="margin: 0 0 12px;">New Website Inquiry</h2>
+          <p style="margin: 4px 0;"><strong>Intent:</strong> ${escapeHtml(intentResult.data)}</p>
+          <p style="margin: 4px 0;"><strong>Name:</strong> ${escapeHtml(sanitizedName)}</p>
+          <p style="margin: 4px 0;"><strong>Email:</strong> ${escapeHtml(sanitizedEmail)}</p>
+          <p style="margin: 4px 0;"><strong>Company:</strong> ${escapeHtml(company ?? "—")}</p>
+          <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
+          <p style="white-space: pre-wrap; margin: 0;">${escapeHtml(sanitizedMessage)}</p>
+        </div>
+      `,
+    });
+  }
 
   return NextResponse.json(
     { ok: true, message: "Inquiry received successfully." },

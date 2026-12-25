@@ -13,9 +13,9 @@ export const site = {
   themeColorLight: "#F7F3EA",
   founder: "Manikanta Suryasai Sunkara",
   contact: {
-    email: "hello@shribhuti.com",
-    enterprise: "partners@shribhuti.com",
-    education: "talent@shribhuti.com",
+    email: "shribhutigroup@gmail.com",
+    enterprise: "shribhutigroup@gmail.com",
+    education: "shribhuti@gmail.com",
     phone: "+91 7893356284",
   },
   social: {

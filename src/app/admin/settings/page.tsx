@@ -5,7 +5,7 @@ import { Settings, Shield, AlertTriangle, Save, CheckCircle2 } from "lucide-reac
 
 export default function AdminSettingsPage() {
   const [platformName, setPlatformName] = useState("Shribhuti Platform");
-  const [supportEmail, setSupportEmail] = useState("support@shribhuti.com");
+  const [supportEmail, setSupportEmail] = useState("shribhutigroup@gmail.com");
   const [rateLimit, setRateLimit] = useState(100);
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [savedBanner, setSavedBanner] = useState(false);

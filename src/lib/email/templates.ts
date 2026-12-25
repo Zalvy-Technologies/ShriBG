@@ -81,7 +81,7 @@ function wrapTemplate(content: string, preheader = ""): string {
               <a href="${SITE_URL}">Website</a>
               <a href="${absoluteUrl("/legal/privacy")}">Privacy</a>
               <a href="${absoluteUrl("/legal/terms")}">Terms</a>
-              <a href="mailto:hello@shribhuti.com">Contact</a>
+              <a href="mailto:shribhutigroup@gmail.com">Contact</a>
             </div>
           </div>
         </div>

@@ -46,8 +46,8 @@ The brand is enforced in code, so this section is mostly a sign-off rather than 
       (§"Identity governance").
 - [ ] **Founder name and role are accurate** where they appear (`src/lib/site.ts`
       records `founder` and `founded`). Confirm both with the founder before launch.
-- [ ] **Contact details are live**: the three addresses in `src/lib/site.ts`
-      (`hello@`, `partners@`, `talent@` at `shribhuti.com`) must receive mail, and
+- [ ] **Contact details are live**: the addresses in `src/lib/site.ts`
+      (`shribhutigroup@gmail.com` and `shribhuti@gmail.com`) must receive mail, and
       the phone number must be answered. A wrong number on an institutional site is
       a credibility failure, and it is not machine-checkable.
 
@@ -93,7 +93,8 @@ The runtime contract lives in `src/lib/env.ts`; `.env.example` is the template.
 | `POSTGRES_PASSWORD` | yes | The Compose stack refuses to start without it; the default is for local development only |
 | `RESEND_API_KEY` | yes | The contact form accepts submissions but **sends no notification** — leads arrive with nobody alerted |
 | `EMAIL_FROM` | recommended | Defaults to `noreply@shribhuti.com`; set a real sending domain |
-| `EMAIL_REPLY_TO` | recommended | Defaults to `hello@shribhuti.com`; set a monitored address |
+| `EMAIL_REPLY_TO` | recommended | Defaults to `shribhutigroup@gmail.com`; set a monitored address |
+| `NOTIFICATION_EMAIL` | recommended | Comma-separated inbox list for contact & internship notifications; defaults to `shribhutigroup@gmail.com,shribhuti@gmail.com` |
 | `AI_DEFAULT_PROVIDER` | recommended | AI career tools fail; the marketing site is unaffected |
 | `AI_DEFAULT_MODEL` | recommended | The AI adapter falls back to a provider default |
 | `GOOGLE_GENAI_API_KEY` | if Gemini | Gemini requests fail |

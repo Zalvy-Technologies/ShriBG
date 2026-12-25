@@ -50,7 +50,7 @@ const OPERATIONAL_FILES = [
 ];
 
 /** Variables the platform sets for us — never part of the operator's contract. */
-const PLATFORM_PROVIDED = new Set(["NODE_ENV", "VERCEL"]);
+const PLATFORM_PROVIDED = new Set(["NODE_ENV", "VERCEL", "VINEXT", "CF_PAGES", "WORKERS_CI"]);
 
 /** The 14 current-canon documents (the V10 phase records are derived below). */
 const CURRENT_CANON = [

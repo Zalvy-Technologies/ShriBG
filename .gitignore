@@ -41,3 +41,6 @@ test-results/
 playwright-report/
 .lighthouseci/
 .vercel
+/dist/
+.vinext/
+.cloudflare/

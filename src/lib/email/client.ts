@@ -13,7 +13,12 @@ function getResend(): Resend {
 }
 
 export const EMAIL_FROM = process.env.EMAIL_FROM || "Shribhuti <noreply@shribhuti.com>";
-export const EMAIL_REPLY_TO = process.env.EMAIL_REPLY_TO || "hello@shribhuti.com";
+export const EMAIL_REPLY_TO = process.env.EMAIL_REPLY_TO || "shribhutigroup@gmail.com";
+export const NOTIFICATION_EMAILS: string[] = process.env.NOTIFICATION_EMAIL
+  ? process.env.NOTIFICATION_EMAIL.split(",")
+      .map((email) => email.trim())
+      .filter(Boolean)
+  : ["shribhutigroup@gmail.com", "shribhuti@gmail.com"];
 
 export interface EmailOptions {
   to: string | string[];
