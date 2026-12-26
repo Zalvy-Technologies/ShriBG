@@ -48,10 +48,10 @@ function collectEmittedIntents(): Set<string> {
   const found = new Set<string>();
   for (const file of walkSource(SRC)) {
     const source = readFileSync(file, "utf8");
-    for (const match of source.matchAll(/\?intent=([a-z]+)/g)) {
+    for (const match of source.matchAll(/\?intent=([a-z-]+)/g)) {
       if (match[1]) found.add(match[1]);
     }
-    for (const match of source.matchAll(/\bintent: "([a-z]+)"/g)) {
+    for (const match of source.matchAll(/\bintent: "([a-z-]+)"/g)) {
       if (match[1]) found.add(match[1]);
     }
   }
@@ -73,6 +73,8 @@ describe("funnel — stage routing", () => {
     // Division stages match their prefix, at any depth.
     ["/technology", "enterprise"],
     ["/technology/engagement-model", "enterprise"],
+    ["/technology/ai-consulting", "ai-consulting"],
+    ["/technology/ai-consulting/scope", "ai-consulting"],
     ["/internships", "education"],
     ["/internships/apply", "education"],
     ["/labs", "partnership"],
@@ -80,6 +82,7 @@ describe("funnel — stage routing", () => {
     ["/ventures/criteria", "ventures"],
     // Boundary safety: a longer unknown route must not borrow a stage.
     ["/technologyx", "partnership"],
+    ["/technology-ai-consulting", "partnership"],
     ["/labs-and-ventures", "partnership"],
   ];
 
@@ -126,7 +129,7 @@ describe("funnel — intent parity with the server and the form", () => {
     const enumBlock = /z\.enum\(\[([^\]]+)\]\)/.exec(route);
     expect(enumBlock, "leads route z.enum([...]) not found").toBeTruthy();
     const serverIntents = new Set(
-      [...(enumBlock?.[1] ?? "").matchAll(/"([a-z]+)"/g)].map((m) => m[1]),
+      [...(enumBlock?.[1] ?? "").matchAll(/"([a-z-]+)"/g)].map((m) => m[1]),
     );
     for (const intent of collectEmittedIntents()) {
       expect(serverIntents.has(intent), `intent "${intent}" rejected by the API`).toBe(true);
@@ -136,7 +139,7 @@ describe("funnel — intent parity with the server and the form", () => {
   it("emits only intents the contact form can preselect", () => {
     const form = read("app/(marketing)/contact/contact-form.tsx");
     const formOptions = new Set(
-      [...form.matchAll(/value: "([a-z]+)"/g)].map((m) => m[1]),
+      [...form.matchAll(/value: "([a-z-]+)"/g)].map((m) => m[1]),
     );
     expect(formOptions.size, "contact form reason options not found").toBeGreaterThan(0);
     for (const intent of collectEmittedIntents()) {

@@ -17,6 +17,11 @@ import { site } from "@/lib/site";
 
 const REASONS = [
   {
+    value: "ai-consulting",
+    label: "AI Consulting",
+    hint: "Where AI fits in your workflows — assessment, pilot, integration",
+  },
+  {
     value: "enterprise",
     label: "Enterprise deployment",
     hint: "AI systems, software, automation, integration",
@@ -67,9 +72,17 @@ interface FormData {
   company: string;
   reason: string;
   message: string;
+  tools?: string;
 }
 
-const initialFormData: FormData = { name: "", email: "", company: "", reason: "", message: "" };
+const initialFormData: FormData = {
+  name: "",
+  email: "",
+  company: "",
+  reason: "",
+  message: "",
+  tools: "",
+};
 
 /**
  * CONTACT — luxury minimal, enterprise-first.
@@ -93,6 +106,7 @@ export function ContactForm({ initialIntent }: { initialIntent?: string }) {
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Partial<FormData>>({});
+  const isAiConsulting = formData.reason === "ai-consulting";
 
   const validateForm = (): boolean => {
     const next: Partial<FormData> = {};
@@ -122,8 +136,9 @@ export function ContactForm({ initialIntent }: { initialIntent?: string }) {
           intent: formData.reason,
           name: formData.name,
           email: formData.email,
-          company: formData.company || undefined,
+          company: formData.company,
           message: formData.message,
+          tools: formData.tools,
         }),
       });
       if (response.ok) {
@@ -280,9 +295,13 @@ export function ContactForm({ initialIntent }: { initialIntent?: string }) {
                     className="flex flex-col gap-6"
                   >
                     <div>
-                      <h2 className="t-h3 text-foreground">Tell us what you&rsquo;re building.</h2>
+                      <h2 className="t-h3 text-foreground">
+                        {isAiConsulting ? "Book an AI consultation." : "Tell us what you&rsquo;re building."}
+                      </h2>
                       <p className="t-body-sm t-muted mt-2">
-                        The more specific the brief, the sharper the first reply.
+                        {isAiConsulting
+                          ? "No obligation. We will reply to arrange a discovery conversation."
+                          : "The more specific the brief, the sharper the first reply."}
                       </p>
                     </div>
 
@@ -314,7 +333,7 @@ export function ContactForm({ initialIntent }: { initialIntent?: string }) {
 
                     <Field
                       id="company"
-                      label="Organization"
+                      label="Company"
                       placeholder="Company, institution, or fund"
                       value={formData.company}
                       onChange={(v) => {
@@ -353,25 +372,74 @@ export function ContactForm({ initialIntent }: { initialIntent?: string }) {
                       />
                     </div>
 
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="message" className="t-body-sm text-foreground font-medium">
-                        Message
-                        <span aria-hidden className="text-foreground-muted ml-0.5">
-                          *
-                        </span>
-                      </label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        rows={6}
-                        placeholder="Context, scope, timeline — whatever helps us route you correctly."
-                        value={formData.message}
-                        onChange={(e) => {
-                          handleChange("message", e.target.value);
-                        }}
-                        error={errors.message}
-                      />
-                    </div>
+                    {isAiConsulting ? (
+                      <>
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="workflow"
+                            className="t-body-sm text-foreground font-medium"
+                          >
+                            Which workflow would you like to improve?
+                            <span aria-hidden className="text-foreground-muted ml-0.5">
+                              *
+                            </span>
+                          </label>
+                          <Textarea
+                            id="workflow"
+                            name="message"
+                            rows={6}
+                            placeholder="Describe the workflow you want to improve."
+                            value={formData.message}
+                            onChange={(e) => {
+                              handleChange("message", e.target.value);
+                            }}
+                            error={errors.message}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <label
+                            htmlFor="tools"
+                            className="t-body-sm text-foreground font-medium"
+                          >
+                            Tools you use today
+                          </label>
+                          <p className="t-caption t-subtle">Optional.</p>
+                          <Textarea
+                            id="tools"
+                            name="tools"
+                            rows={3}
+                            placeholder="e.g. CRM, ERP, email, spreadsheets"
+                            value={formData.tools}
+                            onChange={(e) => {
+                              handleChange("tools", e.target.value);
+                            }}
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex flex-col gap-1.5">
+                        <label
+                          htmlFor="message"
+                          className="t-body-sm text-foreground font-medium"
+                        >
+                          Message
+                          <span aria-hidden className="text-foreground-muted ml-0.5">
+                            *
+                          </span>
+                        </label>
+                        <Textarea
+                          id="message"
+                          name="message"
+                          rows={6}
+                          placeholder="Context, scope, timeline — whatever helps us route you correctly."
+                          value={formData.message}
+                          onChange={(e) => {
+                            handleChange("message", e.target.value);
+                          }}
+                          error={errors.message}
+                        />
+                      </div>
+                    )}
 
                     <div className="border-border flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
                       <p className="t-caption t-subtle max-w-[22rem] leading-snug">

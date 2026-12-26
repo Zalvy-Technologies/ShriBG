@@ -15,7 +15,13 @@ import {
 import { sanitizeText, sanitizeEmail } from "@/lib/security/sanitization";
 
 export type LeadIntent =
-  "enterprise" | "partnership" | "education" | "ventures" | "media" | "internship";
+  | "ai-consulting"
+  | "enterprise"
+  | "partnership"
+  | "education"
+  | "ventures"
+  | "media"
+  | "internship";
 
 export interface CreateLeadDtoInput {
   intent?: unknown;
@@ -47,6 +53,7 @@ export interface LeadResponseDto {
 }
 
 const ALLOWED_INTENTS: readonly LeadIntent[] = [
+  "ai-consulting",
   "enterprise",
   "partnership",
   "education",

@@ -25,6 +25,7 @@ function escapeHtml(value: string): string {
 export const runtime = "nodejs";
 
 const ALLOWED_INTENTS = [
+  "ai-consulting",
   "enterprise",
   "partnership",
   "education",

@@ -15,7 +15,13 @@
  */
 
 /** Lead intents this config is allowed to emit. */
-export type FunnelIntent = "enterprise" | "partnership" | "education" | "ventures" | "media";
+export type FunnelIntent =
+  | "ai-consulting"
+  | "enterprise"
+  | "partnership"
+  | "education"
+  | "ventures"
+  | "media";
 
 export interface Stage {
   /** Lead intent carried to `/contact` from this stage. */
@@ -40,6 +46,7 @@ export const DEFAULT_STAGE: Stage = { intent: "partnership" };
  * | `/ventures` | `ventures` | venture idea, market, or investment |
  */
 const STAGES: Record<string, Stage> = {
+  "/technology/ai-consulting": { intent: "ai-consulting" },
   "/technology": { intent: "enterprise" },
   "/education": { intent: "education" },
   "/internships": { intent: "education" },
