@@ -3,6 +3,7 @@ import { Cpu, FlaskConical, GraduationCap, Rocket, type LucideIcon } from "lucid
 export type DivisionKey = "technology" | "internships" | "labs" | "ventures";
 
 export type DeliveryModelKey =
+  | "ai-consulting"
   | "custom-software"
   | "saas-products"
   | "ai-as-a-service"
@@ -16,38 +17,74 @@ export interface DeliveryModel {
 }
 
 /**
- * The group's four delivery models — the same typed source that feeds the
+ * The group's delivery models — the same typed source that feeds the
  * `/technology` "How we deliver" cards and the Service JSON-LD, so the models
- * can grow without copy edits elsewhere.
+ * can grow without copy edits elsewhere. AI Consulting leads as the entry
+ * point; the other four models keep their existing copy, only reindexed.
  */
 export const DELIVERY_MODELS: DeliveryModel[] = [
   {
-    key: "custom-software",
+    key: "ai-consulting",
     index: "01",
+    name: "AI Consulting",
+    body:
+      "Assessment, roadmap, and pilot. Find where AI genuinely helps your business before you build.",
+  },
+  {
+    key: "custom-software",
+    index: "02",
     name: "Custom Software",
     body:
       "Applications shaped around how your business actually works, engineered for the decade, not the demo.",
   },
   {
     key: "saas-products",
-    index: "02",
+    index: "03",
     name: "SaaS Products",
     body:
       "Subscription products from the group, built once and refined in production with real users.",
   },
   {
     key: "ai-as-a-service",
-    index: "03",
+    index: "04",
     name: "AI-as-a-Service",
     body:
       "Agents, retrieval, and decision support delivered as a managed service, with audit trails, cost lines, and human oversight.",
   },
   {
     key: "automation-as-a-service",
-    index: "04",
+    index: "05",
     name: "Automation-as-a-Service",
     body:
       "Workflows designed, run, and monitored for you, from request to resolution across the systems you already own.",
+  },
+];
+
+export interface Service {
+  slug: string;
+  name: string;
+  line: string;
+  body: string;
+  tags: string[];
+  href: string;
+  order: number;
+}
+
+/**
+ * SHRIBHUTI TECHNOLOGIES services — the single typed source for the entry
+ * service page, cards, nav, footer, sitemap, JSON-LD and links. Every
+ * consumer reads from here; nothing is hard-coded twice.
+ */
+export const SERVICES: Service[] = [
+  {
+    slug: "ai-consulting",
+    name: "AI Consulting",
+    line: "Find where AI genuinely helps, then pilot and integrate it.",
+    body:
+      "We help businesses decide where AI fits in their operations, then design, pilot, and integrate it into the systems they already run — with clear controls and human oversight throughout.",
+    tags: ["AI Consulting", "Assessment", "Roadmap", "Pilot", "Integration"],
+    href: "/technology/ai-consulting",
+    order: 1,
   },
 ];
 
