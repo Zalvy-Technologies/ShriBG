@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             We collect information you voluntarily provide when you communicate with us &mdash;
             including when you submit a contact form, sign up for a workspace, apply for the
             internship program, or email us. This may include your name, email address, company
-            name, role, and the content of your message.
+            name, role, and the content of your message. For AI consultation requests we additionally collect the workflow you would like to improve and the tools you use today, solely to scope the discovery conversation.
           </p>
           <h3 className="t-h4 text-foreground mt-6">2.2 Information Collected Automatically</h3>
           <p>

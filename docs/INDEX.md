@@ -25,7 +25,7 @@ or history?*
 
 ---
 
-## 2. Current canon — 15 documents
+## 2. Current canon — 16 documents
 
 These are authoritative. If one of them and the code disagree, the code is the
 truth and the document is a bug.
@@ -47,6 +47,7 @@ truth and the document is a bug.
 | [`DOMAIN.md`](DOMAIN.md) | Active domain (`shribhuti.me`), Namecheap DNS records, `SITE_URL` policy, domain-switch steps, and email DNS checklist |
 | [`V10_ROADMAP.md`](V10_ROADMAP.md) | The closing report of the V10 programme: what shipped, what was deliberately not built, what comes next and on what trigger |
 | [`OFFERING_MODEL_OWNER_CONFIRMATION.md`](OFFERING_MODEL_OWNER_CONFIRMATION.md) | Outstanding owner confirmations for the four delivery models — which SaaS products exist today, pricing tiers, and managed-service support commitments |
+| [`AI_CONSULTING_OWNER_CONFIRMATION.md`](AI_CONSULTING_OWNER_CONFIRMATION.md) | Outstanding owner confirmations for the AI Consulting entry service — pricing model, engagement length, delivery responsibility, data-handling commitments, named platforms, and contract/invoicing process |
 | [`PROOF_COLLECTION_SYSTEM.md`](PROOF_COLLECTION_SYSTEM.md) | How real case studies, testimonials, and logos enter the site — and why the arrays ship empty |
 | [`PROOF_GAP.md`](PROOF_GAP.md) | *(Superseded pointer)* the historical gap list; points to the system above |
 

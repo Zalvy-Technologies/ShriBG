@@ -54,6 +54,7 @@ const PLATFORM_PROVIDED = new Set(["NODE_ENV", "VERCEL", "VERCEL_ENV", "VINEXT",
 
 /** The 15 current-canon documents (the V10 phase records are derived below). */
 const CURRENT_CANON = [
+  "AI_CONSULTING_OWNER_CONFIRMATION.md",
   "DOMAIN.md",
   "INDEX.md",
   "LAUNCH_CHECKLIST.md",
