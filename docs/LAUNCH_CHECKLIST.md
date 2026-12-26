@@ -95,6 +95,7 @@ The runtime contract lives in `src/lib/env.ts`; `.env.example` is the template.
 | `EMAIL_FROM` | recommended | Defaults to `noreply@shribhuti.com`; set a real sending domain |
 | `EMAIL_REPLY_TO` | recommended | Defaults to `shribhutigroup@gmail.com`; set a monitored address |
 | `NOTIFICATION_EMAIL` | recommended | Comma-separated inbox list for contact & internship notifications; defaults to `shribhutigroup@gmail.com,shribhuti@gmail.com` |
+| `GOOGLE_SHEETS_WEBHOOK_URL` | optional | Google Apps Script Web App URL; appends full Contact & Internship submissions directly to a Google Sheet |
 | `AI_DEFAULT_PROVIDER` | recommended | AI career tools fail; the marketing site is unaffected |
 | `AI_DEFAULT_MODEL` | recommended | The AI adapter falls back to a provider default |
 | `GOOGLE_GENAI_API_KEY` | if Gemini | Gemini requests fail |

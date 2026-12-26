@@ -12,6 +12,7 @@ import { logAuditEvent } from "@/lib/security/audit-logger";
 import { createErrorResponse } from "@/lib/security/api-error";
 import { CSRF_COOKIE_NAME, CSRF_HEADER_NAME, verifyCsrfToken } from "@/lib/security/csrf";
 import { NOTIFICATION_EMAILS, sendEmail } from "@/lib/email/client";
+import { appendToGoogleSheet } from "@/lib/integrations/google-sheets";
 
 function escapeHtml(value: string): string {
   return value
@@ -186,22 +187,39 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     },
   });
 
-  // 7. Forward full inquiry details to official notification emails (if Resend is configured)
+  // 7. Forward full inquiry details to Google Sheets and/or Resend email (when configured)
+  const tasks: Promise<unknown>[] = [];
+
+  if (process.env.GOOGLE_SHEETS_WEBHOOK_URL) {
+    tasks.push(
+      appendToGoogleSheet({
+        type: "lead",
+        timestamp: new Date().toISOString(),
+        intent: intentResult.data,
+        name: sanitizedName,
+        email: sanitizedEmail,
+        organization: company ?? "",
+        message: sanitizedMessage,
+      }),
+    );
+  }
+
   if (process.env.RESEND_API_KEY) {
-    await sendEmail({
-      to: NOTIFICATION_EMAILS,
-      replyTo: sanitizedEmail,
-      subject: `[Shribhuti Inquiry · ${intentResult.data}] ${sanitizedName}`,
-      text: [
-        `Intent: ${intentResult.data}`,
-        `Name: ${sanitizedName}`,
-        `Email: ${sanitizedEmail}`,
-        `Company: ${company ?? "—"}`,
-        "",
-        "Message:",
-        sanitizedMessage,
-      ].join("\n"),
-      html: `
+    tasks.push(
+      sendEmail({
+        to: NOTIFICATION_EMAILS,
+        replyTo: sanitizedEmail,
+        subject: `[Shribhuti Inquiry · ${intentResult.data}] ${sanitizedName}`,
+        text: [
+          `Intent: ${intentResult.data}`,
+          `Name: ${sanitizedName}`,
+          `Email: ${sanitizedEmail}`,
+          `Company: ${company ?? "—"}`,
+          "",
+          "Message:",
+          sanitizedMessage,
+        ].join("\n"),
+        html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #111216;">
           <h2 style="margin: 0 0 12px;">New Website Inquiry</h2>
           <p style="margin: 4px 0;"><strong>Intent:</strong> ${escapeHtml(intentResult.data)}</p>
@@ -212,7 +230,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           <p style="white-space: pre-wrap; margin: 0;">${escapeHtml(sanitizedMessage)}</p>
         </div>
       `,
-    });
+      }),
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.allSettled(tasks);
   }
 
   return NextResponse.json(
