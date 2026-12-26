@@ -70,4 +70,28 @@ describe("POST /api/leads", () => {
     expect(json.ok).toBe(true);
     expect(json.message).toBe("Inquiry received successfully.");
   });
+
+  it("accepts valid ai-consulting inquiry with HTTP 200", async () => {
+    const formData = new FormData();
+    formData.append("intent", "ai-consulting");
+    formData.append("name", "Alex Operator");
+    formData.append("email", "alice@coffee.com");
+    formData.append("company", "Corner Roasters");
+    formData.append(
+      "message",
+      "We want to assess where AI could help our roastery scheduling workflow.",
+    );
+
+    const request = new NextRequest("http://localhost:3000/api/leads", {
+      method: "POST",
+      body: formData,
+    });
+
+    const response = await POST(request);
+    expect(response.status).toBe(200);
+
+    const json = (await response.json()) as LeadResponseBody;
+    expect(json.ok).toBe(true);
+    expect(json.message).toBe("Inquiry received successfully.");
+  });
 });

@@ -15,6 +15,7 @@ import HomePage from "@/app/(marketing)/page";
 import AboutPage from "@/app/(marketing)/about/page";
 import CompaniesPage from "@/app/(marketing)/companies/page";
 import TechnologyPage from "@/app/(marketing)/technology/page";
+import AiConsultingPage from "@/app/(marketing)/technology/ai-consulting/page";
 
 /** `Reveal` observes its element with IntersectionObserver; jsdom ships none. */
 class StubIntersectionObserver implements IntersectionObserver {
@@ -52,6 +53,7 @@ function renderedText(node: ReactElement): string {
 const SURFACES: [string, () => ReactElement][] = [
   ["/companies", () => <CompaniesPage />],
   ["/technology", () => <TechnologyPage />],
+  ["/technology/ai-consulting", () => <AiConsultingPage />],
 ];
 
 describe("rendered output contains no 'AaaS'", () => {

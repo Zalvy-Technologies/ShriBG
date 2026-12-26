@@ -12,6 +12,7 @@ const PAGES = [
   { path: "/about", name: "about" },
   { path: "/companies", name: "companies" },
   { path: "/technology", name: "technology" },
+  { path: "/technology/ai-consulting", name: "ai-consulting" },
   { path: "/internships", name: "internships" },
   { path: "/brand", name: "brand" },
   { path: "/labs", name: "labs" },

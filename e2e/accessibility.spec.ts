@@ -13,6 +13,7 @@ const PUBLIC_ROUTES = [
   "/about",
   "/companies",
   "/technology",
+  "/technology/ai-consulting",
   "/internships",
   "/brand",
   "/labs",
