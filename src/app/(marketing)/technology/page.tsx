@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { faqSchema, graphSchema, serviceSchema } from "@/lib/json-ld";
@@ -7,6 +8,9 @@ import { Breadcrumb, PageHero } from "@/components/layout/page-primitives";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Link } from "@/components/ui/link";
 import { CapabilityGrid, CAPABILITIES } from "@/components/sections/capability-grid";
 import { DELIVERY_MODELS } from "@/data/divisions";
 import { FAQBlock } from "@/components/sections/faq-block";
@@ -111,6 +115,38 @@ export default function TechnologyPage() {
         ]}
       />
 
+      {/* ─── AI Consulting teaser (entry service) ─── */}
+      <Section
+        id="ai-consulting-teaser"
+        eyebrow="AI Consulting"
+        title="Start with AI Consulting."
+        description="The entry point to Shribhuti Technologies: find where AI genuinely helps your business before you build — assessment, roadmap, and pilot."
+        rhythm="default"
+        surface="panel"
+      >
+        <div className="flex flex-col items-center gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="t-body t-muted max-w-[34rem] text-center md:text-left">
+            Assessment, roadmap, and pilot — find where AI genuinely helps before you build.
+          </p>
+          <Button
+            asChild
+            variant="primary"
+            size="lg"
+            className="group h-12 min-w-[13.5rem] rounded-xl"
+          >
+            <Link href="/technology/ai-consulting">
+              Explore AI Consulting
+              <Icon
+                icon={ArrowRight}
+                size="xs"
+                aria-hidden
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </Button>
+        </div>
+      </Section>
+
       <CapabilityGrid
         eyebrow="Capabilities"
         title="What we build."
@@ -123,7 +159,7 @@ export default function TechnologyPage() {
         id="how-we-deliver"
         eyebrow="How We Deliver"
         title="How we deliver."
-        description="Four delivery models, one engineering standard. Custom software and SaaS products are built; AI-as-a-Service and Automation-as-a-Service are operated as managed services — described, not promised."
+        description="Five delivery models, one engineering standard. AI Consulting is the entry point; custom software and SaaS products are built, and AI-as-a-Service and Automation-as-a-Service are operated as managed services — described, not promised."
         items={DELIVERY_MODELS.map((model) => ({
           index: model.index,
           slug: model.key,
