@@ -119,7 +119,7 @@ export const DIVISIONS: Division[] = [
     headline: "AI software and intelligent automation for business.",
     mandate: "Intelligent systems, built to operate.",
     body: "AI software, SaaS, AI-as-a-Service, and Automation-as-a-Service for businesses and individuals, engineered for production with clear controls and human oversight.",
-    capabilities: ["AI Software", "SaaS", "AI-as-a-Service", "Automation-as-a-Service", "Integration"],
+    capabilities: ["AI Consulting", "AI Software", "SaaS", "AI-as-a-Service", "Automation-as-a-Service", "Integration"],
     href: "/technology",
     cta: "Explore Technology",
     icon: Cpu,

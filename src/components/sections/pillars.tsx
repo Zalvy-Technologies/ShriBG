@@ -5,9 +5,8 @@ import { Section } from "@/components/ui/section";
 
 const PILLARS = [
   {
-    title: "AI and Automation Services",
-    description:
-      "AI-as-a-Service and Automation-as-a-Service — agents, retrieval, decision support, and workflows operated as managed services, with audit trails, cost lines, and human oversight.",
+    title: "AI Consulting and Automation",
+    description: "Find where AI helps, then build and integrate it into your workflows.",
     icon: Cpu,
   },
   {
