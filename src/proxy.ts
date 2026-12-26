@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CSRF_COOKIE_NAME, generateCsrfToken, verifyCsrfToken } from "@/lib/security/csrf";
 import { checkRateLimitSync } from "@/lib/security/rate-limit";
+import { SITE_HOST, SITE_URL } from "@/lib/site-url";
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 const RATE_LIMITED_PATHS = new Set(["/api/", "/api/v1/"]);
@@ -44,6 +45,27 @@ function buildCspHeader(nonce: string): string {
 }
 
 export function proxy(request: NextRequest) {
+  const requestHost = (request.headers.get("host") ?? request.nextUrl.host).split(":")[0]?.toLowerCase() ?? "";
+  const isVercelHost = requestHost.endsWith(".vercel.app");
+  const isLocalHost = requestHost === "localhost" || requestHost === "127.0.0.1";
+  const isCanonicalHost = requestHost === SITE_HOST.toLowerCase();
+
+  // Redirect legacy production *.vercel.app host to canonical SITE_URL once a custom domain is active.
+  if (
+    process.env.VERCEL_ENV === "production" &&
+    isVercelHost &&
+    !SITE_HOST.endsWith(".vercel.app") &&
+    !isCanonicalHost
+  ) {
+    const destination = new URL(
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+      `${SITE_URL}/`,
+    );
+    const redirectResponse = NextResponse.redirect(destination, 301);
+    redirectResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return redirectResponse;
+  }
+
   const cspNonce = generateCspNonce();
   const csp = buildCspHeader(cspNonce);
   // QA sweep (Phase 13): `upgrade-insecure-requests` is an enforcing-only
@@ -93,8 +115,17 @@ export function proxy(request: NextRequest) {
   if (process.env.NODE_ENV === "production") {
     response.headers.set(
       "Strict-Transport-Security",
-      "max-age=31536000; includeSubDomains; preload",
+      "max-age=31536000; includeSubDomains",
     );
+  }
+
+  // Prevent indexing of preview deployments and non-canonical hosts.
+  if (
+    process.env.VERCEL_ENV === "preview" ||
+    (isVercelHost && !isCanonicalHost) ||
+    (!isLocalHost && requestHost !== "" && !isCanonicalHost && !SITE_HOST.endsWith(".test"))
+  ) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 
   // Rate Limiting for API routes (sync version for middleware)
